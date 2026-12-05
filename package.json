@@ -1,0 +1,22 @@
+{
+  "name": "ahmad-hanif-portfolio-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3D Interactive Portfolio Web Application for Ahmad Hanif Habib Annafi (React + Three.js/R3F + Express)",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,green \"node scripts/run-in-dir.mjs server run dev\" \"node scripts/run-in-dir.mjs client run dev\"",
+    "dev:server": "node scripts/run-in-dir.mjs server run dev",
+    "dev:client": "node scripts/run-in-dir.mjs client run dev",
+    "build": "node scripts/run-in-dir.mjs client run build",
+    "start": "node scripts/run-in-dir.mjs server run start",
+    "test": "node scripts/run-in-dir.mjs --each server,client test",
+    "install:all": "node scripts/run-in-dir.mjs --each .,server,client install"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

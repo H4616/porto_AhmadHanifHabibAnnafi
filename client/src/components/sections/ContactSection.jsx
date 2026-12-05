@@ -1,0 +1,478 @@
+import { useState } from 'react';
+import {
+  AlertTriangle,
+  Check,
+  CheckCircle2,
+  Clock,
+  Copy,
+  Mail,
+  Phone,
+  Send,
+} from 'lucide-react';
+import { fallbackProfile } from '../../data/fallbackSnapshot';
+import { submitContactForm } from '../../services/apiClient';
+
+function LinkedInMark({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+    </svg>
+  );
+}
+
+function GitHubMark({ className }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+    </svg>
+  );
+}
+
+const INITIAL_FORM = {
+  name: '',
+  email: '',
+  company: '',
+  inquiryType: 'hiring',
+  subject: '',
+  message: '',
+};
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validateContactFields(values) {
+  const errors = {};
+
+  if (!values.name || values.name.trim().length < 2) {
+    errors.name = 'Please enter your name (at least 2 characters).';
+  }
+  if (!values.email || !EMAIL_REGEX.test(values.email.trim())) {
+    errors.email = 'Please enter a valid email address.';
+  }
+  if (!values.subject || values.subject.trim().length < 3) {
+    errors.subject = 'Please enter a subject (at least 3 characters).';
+  }
+  if (!values.message || values.message.trim().length < 10) {
+    errors.message = 'Message must be at least 10 characters.';
+  }
+
+  return errors;
+}
+
+export function ContactSection({
+  profile = fallbackProfile,
+  onSubmit = submitContactForm,
+  onSuccess,
+}) {
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [status, setStatus] = useState('idle');
+  const [feedback, setFeedback] = useState(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+    if (status === 'error' || status === 'success') {
+      setStatus('idle');
+      setFeedback(null);
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard?.writeText(profile.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard API unavailable in restricted contexts
+    }
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    const validationErrors = validateContactFields(form);
+    if (Object.keys(validationErrors).length > 0) {
+      setFieldErrors(validationErrors);
+      setStatus('error');
+      setFeedback({
+        kind: 'validation',
+        message: 'Please correct the highlighted fields before sending.',
+      });
+      return;
+    }
+
+    setFieldErrors({});
+    setStatus('submitting');
+    setFeedback(null);
+
+    const payload = {
+      name: form.name.trim(),
+      email: form.email.trim(),
+      subject: form.subject.trim(),
+      company: form.company.trim(),
+      inquiryType: form.inquiryType,
+      message: form.message.trim(),
+    };
+
+    try {
+      const response = await onSubmit(payload);
+      const confirmationId = response?.data?.id || response?.id || null;
+
+      setStatus('success');
+      setFeedback({
+        kind: 'success',
+        message: confirmationId
+          ? `Message transmitted successfully (Ref: ${confirmationId}). I will respond shortly.`
+          : 'Message transmitted successfully. I will respond shortly.',
+      });
+      setForm(INITIAL_FORM);
+
+      if (typeof onSuccess === 'function') {
+        onSuccess(response?.data ?? response);
+      }
+    } catch (err) {
+      setStatus('error');
+      const isRateLimited = err?.status === 429 || err?.code === 'RATE_LIMITED';
+
+      if (isRateLimited) {
+        const retryMsg = err?.retryAfter
+          ? ` Please retry in ${err.retryAfter} seconds or reach out directly via email/WhatsApp.`
+          : ' Please wait a moment before sending another message.';
+        setFeedback({
+          kind: 'rate_limit',
+          message: `Rate limit reached: ${err?.message || 'Too many requests.'}${retryMsg}`,
+        });
+        return;
+      }
+
+      if (Array.isArray(err?.details)) {
+        const mappedErrors = {};
+        for (const issue of err.details) {
+          if (issue?.field && issue?.message && !mappedErrors[issue.field]) {
+            mappedErrors[issue.field] = issue.message;
+          }
+        }
+        if (Object.keys(mappedErrors).length > 0) {
+          setFieldErrors(mappedErrors);
+        }
+      } else if (err?.details && typeof err.details === 'object') {
+        setFieldErrors(err.details);
+      }
+
+      const baseError =
+        err?.message ||
+        'Unable to reach the backend server. Please use direct email or WhatsApp.';
+      const isServerOrNetwork =
+        err?.status === 0 || (typeof err?.status === 'number' && err.status >= 500);
+
+      setFeedback({
+        kind: 'error',
+        message:
+          isServerOrNetwork && !baseError.includes(profile.email)
+            ? `${baseError} You can also reach me directly at ${profile.email} or WhatsApp ${profile.phone}.`
+            : baseError,
+      });
+    }
+  };
+
+  return (
+    <section id="contact" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mb-10">
+        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1 font-mono text-sm uppercase tracking-wider text-emerald-300">
+          Direct Contact
+        </span>
+        <h2 className="mt-3 font-display text-3xl font-bold text-slate-50 sm:text-4xl">
+          Get in <span className="text-gradient-cyber">Touch</span>
+        </h2>
+        <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-200">
+          Open to AI / ML Engineer and Software Developer (Node.js · React) roles, project
+          collaborations, and technical consulting.
+        </p>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-12">
+        {/* Direct Contact Card */}
+        <aside className="glass-panel flex flex-col justify-between rounded-2xl p-6 lg:col-span-5">
+          <div className="space-y-6">
+            <div>
+              <p className="font-mono text-sm uppercase tracking-wider text-cyan-300">
+                Direct Channels
+              </p>
+              <h3 className="mt-1 font-display text-xl font-semibold text-slate-50">
+                {profile.name}
+              </h3>
+              <p className="mt-1.5 text-base leading-relaxed text-slate-200">
+                {profile.availability}
+              </p>
+            </div>
+
+            <div className="space-y-3.5">
+              {/* Email */}
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#060913]/85 p-4">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="cyber-focus-ring flex min-w-0 items-center gap-3 rounded text-base text-slate-100 transition hover:text-cyan-300"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
+                    <Mail className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block font-mono text-sm text-slate-300">Email</span>
+                    <span className="block truncate font-medium text-slate-100">
+                      {profile.email}
+                    </span>
+                  </div>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email"
+                  className="cyber-focus-ring shrink-0 rounded-lg border border-slate-700/80 p-2.5 text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-300"
+                >
+                  {copiedEmail ? (
+                    <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              </div>
+
+              {/* Phone / WhatsApp */}
+              <a
+                href={profile.whatsappUrl || `tel:${profile.phone}`}
+                target="_blank"
+                rel="noreferrer"
+                className="cyber-focus-ring flex items-center gap-3 rounded-xl border border-slate-800 bg-[#060913]/85 p-4 text-base text-slate-100 transition hover:border-emerald-400/40 hover:text-emerald-300"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
+                  <Phone className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <span className="block font-mono text-sm text-slate-300">Phone / WhatsApp</span>
+                  <span className="block font-medium text-slate-100">{profile.phone}</span>
+                </div>
+              </a>
+
+              {/* LinkedIn */}
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="cyber-focus-ring flex items-center gap-3 rounded-xl border border-slate-800 bg-[#060913]/85 p-4 text-base text-slate-100 transition hover:border-indigo-400/40 hover:text-indigo-300"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-indigo-400/30 bg-indigo-500/10 text-indigo-300">
+                  <LinkedInMark className="h-5 w-5" />
+                </span>
+                <div>
+                  <span className="block font-mono text-sm text-slate-300">LinkedIn</span>
+                  <span className="block font-medium text-slate-100">
+                    linkedin.com/in/habib-annafi
+                  </span>
+                </div>
+              </a>
+
+              {/* GitHub */}
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="cyber-focus-ring flex items-center gap-3 rounded-xl border border-slate-800 bg-[#060913]/85 p-4 text-base text-slate-100 transition hover:border-cyan-400/40 hover:text-cyan-300"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/70 text-slate-100">
+                  <GitHubMark className="h-5 w-5" />
+                </span>
+                <div>
+                  <span className="block font-mono text-sm text-slate-300">GitHub</span>
+                  <span className="block font-medium text-slate-100">github.com/H4616</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-6 rounded-xl border border-slate-800/90 bg-[#060913]/75 p-4 font-mono text-sm text-slate-200">
+            Location: <span className="text-slate-100">{profile.location}</span>
+          </div>
+        </aside>
+
+        {/* Contact Form */}
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="glass-panel rounded-2xl p-6 sm:p-8 lg:col-span-7"
+        >
+          {feedback && (
+            <div
+              role="alert"
+              className={`mb-6 flex items-start gap-3 rounded-xl border p-4 text-base leading-relaxed ${
+                feedback.kind === 'success'
+                  ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-100'
+                  : feedback.kind === 'rate_limit'
+                    ? 'border-amber-500/45 bg-amber-500/12 text-amber-100'
+                    : 'border-rose-500/45 bg-rose-500/10 text-rose-100'
+              }`}
+            >
+              {feedback.kind === 'success' ? (
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
+              ) : feedback.kind === 'rate_limit' ? (
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+              ) : (
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+              )}
+              <span>{feedback.message}</span>
+            </div>
+          )}
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="block text-sm font-medium text-slate-200"
+              >
+                Full Name *
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                value={form.name}
+                onChange={handleChange}
+                aria-invalid={Boolean(fieldErrors.name)}
+                placeholder="e.g., Nadia Pratama"
+                className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
+              />
+              {fieldErrors.name && (
+                <p className="mt-1.5 text-sm text-rose-300">{fieldErrors.name}</p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-email"
+                className="block text-sm font-medium text-slate-200"
+              >
+                Email Address *
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                value={form.email}
+                onChange={handleChange}
+                aria-invalid={Boolean(fieldErrors.email)}
+                placeholder="you@company.com"
+                className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
+              />
+              {fieldErrors.email && (
+                <p className="mt-1.5 text-sm text-rose-300">{fieldErrors.email}</p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-company"
+                className="block text-sm font-medium text-slate-200"
+              >
+                Company / Organization
+              </label>
+              <input
+                id="contact-company"
+                name="company"
+                type="text"
+                value={form.company}
+                onChange={handleChange}
+                placeholder="Optional"
+                className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-inquiryType"
+                className="block text-sm font-medium text-slate-200"
+              >
+                Inquiry Type
+              </label>
+              <select
+                id="contact-inquiryType"
+                name="inquiryType"
+                value={form.inquiryType}
+                onChange={handleChange}
+                className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 transition focus:border-cyan-400"
+              >
+                <option value="hiring">Full-Time / Internship Role</option>
+                <option value="collaboration">Project / Research Collaboration</option>
+                <option value="freelance">Freelance / Consulting</option>
+                <option value="general">General Inquiry</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="mt-5">
+            <label
+              htmlFor="contact-subject"
+              className="block text-sm font-medium text-slate-200"
+            >
+              Subject *
+            </label>
+            <input
+              id="contact-subject"
+              name="subject"
+              type="text"
+              value={form.subject}
+              onChange={handleChange}
+              aria-invalid={Boolean(fieldErrors.subject)}
+              placeholder="e.g., AI / ML Engineer or Software Developer Role"
+              className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
+            />
+            {fieldErrors.subject && (
+              <p className="mt-1.5 text-sm text-rose-300">{fieldErrors.subject}</p>
+            )}
+          </div>
+
+          <div className="mt-5">
+            <label
+              htmlFor="contact-message"
+              className="block text-sm font-medium text-slate-200"
+            >
+              Message *
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={5}
+              value={form.message}
+              onChange={handleChange}
+              aria-invalid={Boolean(fieldErrors.message)}
+              placeholder="Share role details, project scope, or collaboration goals..."
+              className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base leading-relaxed text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
+            />
+            {fieldErrors.message && (
+              <p className="mt-1.5 text-sm text-rose-300">{fieldErrors.message}</p>
+            )}
+          </div>
+
+          <div className="mt-6 flex justify-end">
+            <button
+              type="submit"
+              disabled={status === 'submitting'}
+              className="cyber-focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-6 py-3.5 text-base font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <Send className="h-4 w-4" aria-hidden="true" />
+              <span>{status === 'submitting' ? 'Transmitting...' : 'Send Message'}</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+export default ContactSection;
