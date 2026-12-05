@@ -1,15 +1,17 @@
 # Deployment & container configs (not needed on Vercel)
-deploy/
+/deploy/
 
 # Test suites & coverage
 server/tests/
 client/src/tests/
 client/src/three/__tests__/
-coverage/
+/coverage/
 
-# Ephemeral runtime storage & logs
+# Ephemeral runtime storage & logs (anchored to avoid affecting .git/logs/*)
 server/storage/*.json
-logs/
+/logs/
+/server/logs/
+/client/logs/
 *.log
 
 # Local environment secrets

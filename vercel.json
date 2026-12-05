@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "installCommand": "npm install --no-audit --no-fund && npm --prefix server install --no-audit --no-fund && npm --prefix client install --no-audit --no-fund",
+  "installCommand": "npm install --omit=dev --no-audit --no-fund && npm --prefix server install --omit=dev --no-audit --no-fund && npm --prefix client install --include=dev --no-audit --no-fund",
   "buildCommand": "npm run build",
   "outputDirectory": "client/dist",
   "functions": {
     "api/index.js": {
-      "includeFiles": "server/src/**"
+      "includeFiles": "server/**"
     }
   },
   "rewrites": [
@@ -19,7 +19,7 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/((?!api/|assets/|.*\\..*).*)",
+      "source": "/((?!api/|assets/).*)",
       "destination": "/index.html"
     }
   ]
