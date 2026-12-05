@@ -35,8 +35,6 @@ Portofolo/
 │   │   └── services/           # Atomic queue-serialized JSON storage, analytics & contact services
 │   ├── storage/                # Runtime JSON persistence (analytics.json, messages.json)
 │   └── tests/                  # Node native test runner + Supertest integration tests
-├── api/
-│   └── index.js                # Vercel serverless entrypoint wrapping Express `server/src/app.js`
 ├── scripts/
 │   └── run-in-dir.mjs          # Cross-platform canonical cwd runner (fs.realpathSync.native) for Windows drive-casing safety
 ├── deploy/
@@ -44,7 +42,7 @@ Portofolo/
 │   ├── nginx.conf.example      # Nginx static SPA + /api reverse proxy template
 │   ├── Dockerfile              # Multi-stage build (client-builder, api, web targets)
 │   └── docker-compose.yml      # Orchestrated web (Nginx) + api (Express) containers
-├── vercel.json                 # Vercel build, SPA/API rewrites, and serverless function bundling
+├── vercel.json                 # Vercel Multi-Service config (`services.client` Vite + `services.server` Express) & rewrites
 ├── .vercelignore               # Excludes tests, deploy/, coverage/, logs, and local env files from Vercel
 ├── .env.example                # Root environment template
 └── package.json                # Cross-platform monorepo scripts (ESM + Node 22.x engine)
@@ -197,15 +195,20 @@ docker compose -f deploy/docker-compose.yml up --build -d
 
 > **Production Note**: In `NODE_ENV=production`, `server/src/config/env.js` rejects wildcard `CORS_ORIGIN=*` and requires explicit origin(s) via `CORS_ORIGIN`.
 
-### Option 3: Deploy to Vercel
+### Option 3: Deploy to Vercel (Multi-Service `services`)
 
-The repository is preconfigured for Vercel via `vercel.json`, `api/index.js`, and `.vercelignore` (static `client/dist` SPA + Express serverless `/api/*` handler):
+The repository is configured for **Vercel Multi-Service** via `vercel.json` and `.vercelignore` — no manual `api/index.js` wrapper or `bindings` block is needed because `client` is a static browser SPA consuming same-origin `/api/*` routes via top-level `rewrites`:
+
+- **`services.client`**: `root: "client"`, `framework: "vite"`, `installCommand: "npm install --include=dev --no-audit --no-fund"`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`.
+- **`services.server`**: `root: "server"`, `framework: "express"`, `entrypoint: "src/app.js"`, `installCommand: "npm install --omit=dev --no-audit --no-fund"`.
+- **Top-level `rewrites`**: `/api` and `/api/(.*)` route to `{ "service": "server" }`, and `/(.*)` routes to `{ "service": "client" }`.
 
 1. **Import or deploy via CLI**:
-   - **Git Import**: Import the repository in the Vercel Dashboard (`vercel.json` automatically configures `installCommand`, `buildCommand: "npm run build"`, `outputDirectory: "client/dist"`, and `/api` + SPA rewrites).
-   - **Vercel CLI**:
+   - **Git Import**: Import the repository in the Vercel Dashboard with **Root Directory** set to the repository root (empty / `.`) and no manual Build/Install/Output overrides.
+   - **Vercel CLI** (local multi-service check & production deploy):
      ```bash
-     npx vercel --prod
+     npx vercel dev      # Optional: test multi-service routing locally if Vercel CLI is installed
+     npx vercel --prod   # Deploy client + server services to Vercel
      ```
 2. **Optional Environment Variables** (Project Settings → Environment Variables):
    - `CORS_ORIGIN`: Set to your explicit production origin(s), e.g., `https://your-portfolio.vercel.app` (never `*`).

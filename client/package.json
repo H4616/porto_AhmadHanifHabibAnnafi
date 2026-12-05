@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "React + Three.js/R3F 3D Portfolio Frontend for Ahmad Hanif Habib Annafi",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

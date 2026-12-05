@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Backend API server for Ahmad Hanif Habib Annafi 3D Portfolio",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",

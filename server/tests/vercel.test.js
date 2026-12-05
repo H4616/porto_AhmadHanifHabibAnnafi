@@ -1,12 +1,17 @@
 import { describe, it, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import request from 'supertest';
-import { createApp } from '../src/app.js';
+import defaultApp, { createApp } from '../src/app.js';
 import { loadEnv } from '../src/config/env.js';
 import { createStorageService } from '../src/services/storageService.js';
+
+const TESTS_DIR = path.dirname(fileURLToPath(import.meta.url));
+const SERVER_DIR = path.resolve(TESTS_DIR, '..');
 
 describe('Vercel Serverless Compatibility', () => {
   const tempDirs = [];
@@ -214,5 +219,60 @@ describe('Vercel Serverless Compatibility', () => {
     assert.equal(res.status, 201);
     assert.equal(res.body.success, true);
     assert.equal(webhookCalls, 1);
+  });
+
+  it('exports a valid Express app from src/app.js and src/index.js without calling listen() under VERCEL=1', async () => {
+    const appRes = await request(defaultApp).get('/api/health');
+    assert.equal(appRes.status, 200);
+    assert.equal(appRes.body.success, true);
+
+    const script = `
+      import http from 'node:http';
+      import assert from 'node:assert/strict';
+      import request from 'supertest';
+
+      let listenCalls = 0;
+      const originalListen = http.Server.prototype.listen;
+      http.Server.prototype.listen = function patchedListen(...args) {
+        listenCalls += 1;
+        return originalListen.apply(this, args);
+      };
+
+      const { default: indexApp } = await import('./src/index.js');
+      http.Server.prototype.listen = originalListen;
+
+      assert.equal(typeof indexApp, 'function');
+      assert.equal(listenCalls, 0);
+
+      const res = await request(indexApp).get('/api/health');
+      assert.equal(res.status, 200);
+      assert.equal(res.body.success, true);
+      assert.equal(res.body.data.runtime, 'vercel-serverless');
+      assert.equal(res.body.data.storageMode, 'ephemeral-tmp');
+    `;
+
+    const child = spawnSync(
+      process.execPath,
+      ['--input-type=module', '-e', script],
+      {
+        cwd: SERVER_DIR,
+        env: {
+          ...process.env,
+          VERCEL: '1',
+          VERCEL_ENV: 'preview',
+          NODE_ENV: 'production',
+          CORS_ORIGIN: '',
+          PORT: '5000',
+        },
+        encoding: 'utf8',
+        timeout: 4000,
+      }
+    );
+
+    assert.equal(
+      child.status,
+      0,
+      `Importing src/index.js under VERCEL=1 failed (status=${child.status}, stderr=${child.stderr})`
+    );
   });
 });
