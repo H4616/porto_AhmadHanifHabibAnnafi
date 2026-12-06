@@ -126,20 +126,45 @@ describe('Portfolio & Showcase Endpoints', () => {
       );
     }
 
-    assert.equal(experiences.length, 6);
-    assert.equal(experiences[0].id, 'exp-nawasena-avsec');
-    assert.equal(experiences[0].organization, 'InJourney Airports – Yogyakarta International Airport (YIA)');
-    assert.equal(experiences[0].role, 'Backend Engineer & DevOps');
-    assert.equal(experiences[0].period, '2026 – Present (On Develop)');
-    assert.equal(experiences[0].status, 'On Develop');
-    assert.equal(experiences[0].projectSlug, 'nawasena-avsec-ecosystem');
-    assert.match(JSON.stringify(experiences[0]), /Portal SSO/);
-    assert.match(JSON.stringify(experiences[0]), /APRS Perimeter/);
-    assert.match(JSON.stringify(experiences[0]), /e-Logbook & Walking Patrol/);
+    assert.equal(experiences.length, 5);
+    assert.equal(
+      experiences.find((e) => e.id === 'exp-nawasena-avsec'),
+      undefined,
+      'exp-nawasena-avsec must be merged into exp-injourney-yia'
+    );
+    assert.deepEqual(
+      experiences.map((e) => e.id),
+      [
+        'exp-injourney-yia',
+        'exp-kkn-duwet',
+        'exp-bangkit-2024-cc',
+        'exp-bangkit-2023-md',
+        'exp-gateball-upn',
+      ]
+    );
 
-    assert.equal(experiences[1].id, 'exp-injourney-yia');
-    assert.match(JSON.stringify(experiences[1]), /safire\.yia\.co\.id/);
-    assert.match(JSON.stringify(experiences[1]), /care\.yia\.co\.id/);
+    const yiaExp = experiences[0];
+    assert.equal(yiaExp.id, 'exp-injourney-yia');
+    assert.equal(yiaExp.organization, 'InJourney Airports – Kacab YIA');
+    assert.equal(yiaExp.role, 'Software Developer Intern');
+    assert.equal(yiaExp.period, 'August 2026 – Present');
+    assert.match(yiaExp.status, /On Develop/);
+    assert.equal(yiaExp.projectSlug, 'safire-arff-yia');
+    assert.deepEqual(yiaExp.projectSlugs, [
+      'nawasena-avsec-ecosystem',
+      'safire-arff-yia',
+      'yia-care-complaints',
+    ]);
+    assert.equal(yiaExp.highlights.length, 3);
+    const yiaExpJson = JSON.stringify(yiaExp);
+    assert.match(yiaExpJson, /Nawasena/);
+    assert.match(yiaExpJson, /SAFIRE/);
+    assert.match(yiaExpJson, /YIA Care/);
+    assert.match(yiaExpJson, /safire\.yia\.co\.id/);
+    assert.match(yiaExpJson, /care\.yia\.co\.id/);
+    assert.match(yiaExpJson, /Portal SSO/);
+    assert.match(yiaExpJson, /APRS Perimeter/);
+    assert.match(yiaExpJson, /e-Logbook & Walking Patrol/);
 
     const gateballExp = experiences.find((e) => e.id === 'exp-gateball-upn');
     assert.ok(gateballExp);
@@ -266,7 +291,7 @@ describe('Portfolio & Showcase Endpoints', () => {
     for (const airportSlug of ['safire-arff-yia', 'yia-care-complaints', 'nawasena-avsec-ecosystem']) {
       assert.equal(
         bySlug[airportSlug].organization,
-        'InJourney Airports – Yogyakarta International Airport (YIA)'
+        'InJourney Airports – Kacab YIA'
       );
       assert.equal(bySlug[airportSlug].enterpriseAccess, 'private-internal');
     }
@@ -285,6 +310,10 @@ describe('Portfolio & Showcase Endpoints', () => {
 
     assert.equal(bySlug['nawasena-avsec-ecosystem'].category, 'fullstack');
     assert.equal(bySlug['nawasena-avsec-ecosystem'].scenePreset, 'perimeter-security');
+    assert.equal(
+      bySlug['nawasena-avsec-ecosystem'].role,
+      'Software Developer Intern (Backend & DevOps — AVSEC)'
+    );
     assert.equal(bySlug['nawasena-avsec-ecosystem'].status, 'On Develop');
     assert.deepEqual(bySlug['nawasena-avsec-ecosystem'].links, {});
 
@@ -313,6 +342,9 @@ describe('Portfolio & Showcase Endpoints', () => {
     const listRes = await request(app).get('/api/projects?lang=id');
     assert.equal(listRes.status, 200);
     const yiaCare = listRes.body.data.find((p) => p.slug === 'yia-care-complaints');
+    const nawasena = listRes.body.data.find((p) => p.slug === 'nawasena-avsec-ecosystem');
+    assert.equal(yiaCare.organization, 'InJourney Airports – Kacab YIA');
+    assert.equal(nawasena.organization, 'InJourney Airports – Kacab YIA');
     assert.match(yiaCare.title, /Keluhan & Aspirasi/i);
     assert.doesNotMatch(JSON.stringify(listRes.body.data), /"translations"\s*:/);
 

@@ -110,6 +110,11 @@ export const UI_COPY = {
       detailsShow: 'Details',
       detailsHide: 'Hide Details',
       inspectProject: 'Inspect Project',
+      projectInspectLabels: {
+        'nawasena-avsec-ecosystem': 'Inspect Nawasena',
+        'safire-arff-yia': 'Inspect SAFIRE',
+        'yia-care-complaints': 'Inspect YIA Care',
+      },
     },
     contact: {
       badge: 'Direct Contact',
@@ -296,6 +301,11 @@ export const UI_COPY = {
       detailsShow: 'Detail',
       detailsHide: 'Tutup Detail',
       inspectProject: 'Lihat Proyek',
+      projectInspectLabels: {
+        'nawasena-avsec-ecosystem': 'Lihat Nawasena',
+        'safire-arff-yia': 'Lihat SAFIRE',
+        'yia-care-complaints': 'Lihat YIA Care',
+      },
     },
     contact: {
       badge: 'Kontak Langsung',

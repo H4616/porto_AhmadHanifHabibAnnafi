@@ -76,7 +76,7 @@ The frontend is organized into **5 concise sections** with bilingual **`EN | ID`
        7. **EMPAQ** (`empaq-bangkit-android`) — Kotlin Android application designed in Figma with REST API integration.
        8. **RUVY Wheeled Robotics** (`ruvy-wheel-robot`) — Wheeled robotics division engineering at UPN "Veteran" Yogyakarta.
 4. **Education & Experience (`#experience` — `ExperienceTimeline`)**:
-   - Academic background (S.Kom Informatics, UPN "Veteran" Yogyakarta, GPA 3.6; SMA Negeri 1 Pengasih), 6 Work & Programs experiences (including `exp-nawasena-avsec` & National Gateball Championship DIY), and Organization leadership (`KSL` & `RUVY`).
+   - Academic background (S.Kom Informatics, UPN "Veteran" Yogyakarta, GPA 3.6; SMA Negeri 1 Pengasih), 5 Work & Programs experiences (`exp-injourney-yia` covering Nawasena, SAFIRE, and YIA Care, alongside Duwet Village IoT, Bangkit 2024/2023, & National Gateball Championship DIY), and Organization leadership (`KSL` & `RUVY`).
 5. **Contact & Telemetry (`#contact` — `ContactSection`)**:
    - Hardened `POST /api/contact` submission with Zod validation, HTML/control-character sanitization, strict per-IP rate limiting (5 requests / 15 minutes), atomic JSON persistence (`server/storage/messages.json`), and direct Email / **WhatsApp** (`whatsappUrl`) contact options.
    - Background privacy-safe visitor telemetry (`page_view`, `section_view`, `project_select`, `domain_focus`, `3d_toggle`, `ai_stage_select`) via non-PII session IDs, plus resilient offline fallback (`client/src/data/fallbackSnapshot.js`).
@@ -90,7 +90,7 @@ All endpoints return a consistent JSON envelope (`{ success: true, data: ... }` 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Service health status, version, uptime, and storage readiness |
-| `GET` | `/api/portfolio?lang=en\|id` | Localized CV bundle (`profile` with `availability`, `workMode`, `whatsappUrl`; `education`, `skills` `{ roles, frameworks }`, 6 `experiences`, `organizations`) |
+| `GET` | `/api/portfolio?lang=en\|id` | Localized CV bundle (`profile` with `availability`, `workMode`, `whatsappUrl`; `education`, `skills` `{ roles, frameworks }`, 5 `experiences` with consolidated `exp-injourney-yia`, `organizations`) |
 | `GET` | `/api/projects?lang=en\|id` | Localized list of 8 curated projects (`4` `featured: true` flagship + `4` `featured: false` earlier) with `financialImpact`, `enterpriseAccess`, `status`, & `links` (supports optional `?category=`) |
 | `GET` | `/api/projects/:slug?lang=en\|id` | Localized single project details by slug (supports `arff-injourney-yia` alias resolving to `safire-arff-yia`) |
 | `GET` | `/api/skills/matrix?lang=en\|id` | Localized 5-axis `radarScores`, 4 `clusters`, 6 `timelineSeries`, `methodologyNote`, and `evidenceCatalog` |

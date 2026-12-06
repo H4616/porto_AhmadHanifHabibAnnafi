@@ -15,7 +15,6 @@ import { getLocalizedFallbackSnapshot } from '../../data/fallbackSnapshot';
 import { getUiCopy } from '../../i18n/uiCopy';
 
 const PROJECT_BY_ENTRY_ID = {
-  'exp-nawasena-avsec': 'nawasena-avsec-ecosystem',
   'exp-injourney-yia': 'safire-arff-yia',
   'exp-kkn-duwet': 'duwet-iot-ph-monitoring',
   'exp-bangkit-2024-cc': 'telabatik-bangkit-gcp',
@@ -24,7 +23,6 @@ const PROJECT_BY_ENTRY_ID = {
 };
 
 const DOMAIN_BY_ENTRY_ID = {
-  'exp-nawasena-avsec': 'Backend & DevOps',
   'exp-injourney-yia': 'Full-Stack',
   'exp-kkn-duwet': 'IoT & Robotics',
   'exp-bangkit-2024-cc': 'Cloud Computing',
@@ -214,13 +212,18 @@ export function ExperienceTimeline({
           {resolvedExperiences.map((exp) => {
             const domain = exp.domain || DOMAIN_BY_ENTRY_ID[exp.id] || 'Engineering';
             const projectSlug = exp.projectSlug ?? PROJECT_BY_ENTRY_ID[exp.id] ?? null;
+            const projectSlugs =
+              Array.isArray(exp.projectSlugs) && exp.projectSlugs.length > 0
+                ? exp.projectSlugs
+                : projectSlug
+                  ? [projectSlug]
+                  : [];
             const domainBadge =
               DOMAIN_BADGE_STYLES[domain] ||
               'border-slate-700 bg-slate-800/60 text-slate-200';
             const highlights = Array.isArray(exp.highlights) ? exp.highlights : [];
             const isExpanded = Boolean(expandedIds[exp.id]);
-            const defaultVisibleCount =
-              exp.id === 'exp-nawasena-avsec' || exp.id === 'exp-injourney-yia' ? 3 : 1;
+            const defaultVisibleCount = exp.id === 'exp-injourney-yia' ? 3 : 1;
             const visibleHighlights = isExpanded
               ? highlights
               : highlights.slice(0, defaultVisibleCount);
@@ -296,16 +299,22 @@ export function ExperienceTimeline({
                     )}
                   </button>
 
-                  {projectSlug && typeof onSelectProject === 'function' && (
-                    <button
-                      type="button"
-                      onClick={() => onSelectProject(projectSlug)}
-                      className="cyber-focus-ring inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-3.5 py-2 font-mono text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/22"
-                    >
-                      <span>{copy.inspectProject}</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  )}
+                  {typeof onSelectProject === 'function' &&
+                    projectSlugs.map((slug) => (
+                      <button
+                        key={slug}
+                        type="button"
+                        onClick={() => onSelectProject(slug)}
+                        className="cyber-focus-ring inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-3.5 py-2 font-mono text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/22"
+                      >
+                        <span>
+                          {projectSlugs.length > 1
+                            ? copy.projectInspectLabels?.[slug] || copy.inspectProject
+                            : copy.inspectProject}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    ))}
                 </div>
               </article>
             );

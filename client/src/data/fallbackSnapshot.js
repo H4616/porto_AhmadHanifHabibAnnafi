@@ -158,45 +158,33 @@ const SKILLS_ID = {
 
 const EXPERIENCES_EN = [
   {
-    id: 'exp-nawasena-avsec',
-    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
-    period: '2026 – Present (On Develop)',
-    status: 'On Develop',
-    role: 'Backend Engineer & DevOps',
+    id: 'exp-injourney-yia',
+    organization: 'InJourney Airports – Kacab YIA',
+    period: 'August 2026 – Present',
+    status: 'Live Production & On Develop',
+    role: 'Software Developer Intern',
     location: 'Kulon Progo, D.I Yogyakarta',
-    domain: 'Backend & DevOps',
-    projectSlug: 'nawasena-avsec-ecosystem',
+    domain: 'Full-Stack',
+    projectSlug: 'safire-arff-yia',
+    projectSlugs: ['nawasena-avsec-ecosystem', 'safire-arff-yia', 'yia-care-complaints'],
     highlights: [
-      'Architected the unified avsec_db backend on Next.js 16 / TypeScript, PostgreSQL, Drizzle ORM, and Better Auth (scrypt + timingSafeEqual).',
-      'Built API routes across 3 integrated AVSEC modules (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) including batch approval and digital signature uploads.',
-      'Implemented multi-stage Dockerfiles (node:22-alpine & node:24-alpine), GitHub Actions CI/CD to GHCR, PostgreSQL dump backups, and Internal Root CA TLS.',
+      'Nawasena (AVSEC Ecosystem — On Develop, Backend & DevOps): Architected unified avsec_db backend (Next.js 16, TypeScript, PostgreSQL, Drizzle ORM, Better Auth scrypt + timingSafeEqual) across Portal SSO, APRS Perimeter, and e-Logbook & Walking Patrol with multi-stage Docker GHCR CI/CD and Internal Root CA TLS.',
+      'SAFIRE (ARFF YIA — Live Production): Delivered https://safire.yia.co.id/login with refactored & tested Node.js/MySQL REST APIs, Staff & Admin React dashboards, geolocation verification, and Linux/Nginx/PM2 deployment.',
+      'YIA Care (Customer Complaint Portal — Live Production): Built https://care.yia.co.id/ with React + Vite frontend and MySQL yia_complaints ticket sequencing, attachments, and status history tracking.',
     ],
     techStack: [
       'Node.js',
       'Next.js 16',
       'TypeScript',
+      'React',
       'PostgreSQL',
+      'MySQL',
       'Drizzle ORM',
       'Better Auth',
       'Docker',
-      'GitHub Actions',
+      'Nginx',
+      'PM2',
     ],
-  },
-  {
-    id: 'exp-injourney-yia',
-    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
-    period: 'August 2026 – Present',
-    status: 'Live Production',
-    role: 'Software Developer Intern',
-    location: 'Kulon Progo, D.I Yogyakarta',
-    domain: 'Full-Stack',
-    projectSlug: 'safire-arff-yia',
-    highlights: [
-      'Delivered the SAFIRE ARFF inspection reporting system (https://safire.yia.co.id/login) with Node.js & MySQL REST APIs, Staff & Admin React dashboards, and geolocation.',
-      'Built the YIA Care customer complaint portal (https://care.yia.co.id/) featuring React + Vite UI, MySQL yia_complaints ticket sequencing, attachments, and status history tracking.',
-      'Operated Linux production servers using Nginx, PM2, code refactoring, functional testing, and automated Git/GitHub updates.',
-    ],
-    techStack: ['Node.js', 'React', 'Vite', 'MySQL', 'Linux', 'Nginx', 'PM2', 'Git/GitHub'],
   },
   {
     id: 'exp-kkn-duwet',
@@ -258,24 +246,15 @@ const EXPERIENCES_EN = [
 const EXPERIENCES_ID = [
   {
     ...EXPERIENCES_EN[0],
-    period: '2026 – Sekarang (On Develop)',
+    period: 'Agustus 2026 – Sekarang',
     highlights: [
-      'Merancang arsitektur backend terpadu avsec_db berbasis Next.js 16 / TypeScript, PostgreSQL, Drizzle ORM, dan Better Auth (scrypt + timingSafeEqual).',
-      'Membangun API routes untuk 3 modul AVSEC terintegrasi (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) mencakup batch approval serta unggah tanda tangan digital.',
-      'Menyiapkan multi-stage Dockerfile (node:22-alpine & node:24-alpine), GitHub Actions CI/CD ke GHCR, backup dump PostgreSQL, dan Internal Root CA TLS.',
+      'Nawasena (Ekosistem AVSEC — On Develop, Backend & DevOps): Merancang backend terpadu avsec_db (Next.js 16, TypeScript, PostgreSQL, Drizzle ORM, Better Auth scrypt + timingSafeEqual) untuk Portal SSO, APRS Perimeter, dan e-Logbook & Walking Patrol dengan multi-stage Docker GHCR CI/CD serta Internal Root CA TLS.',
+      'SAFIRE (ARFF YIA — Live Production): Mengembangkan https://safire.yia.co.id/login dengan REST API Node.js/MySQL ter-refaktor & teruji, dashboard React Staff & Admin, verifikasi geolokasi, serta deployment Linux/Nginx/PM2.',
+      'YIA Care (Portal Keluhan Pelanggan — Live Production): Membangun https://care.yia.co.id/ dengan frontend React + Vite dan penomoran tiket MySQL yia_complaints, lampiran berkas, serta pelacakan riwayat status.',
     ],
   },
   {
     ...EXPERIENCES_EN[1],
-    period: 'Agustus 2026 – Sekarang',
-    highlights: [
-      'Mengembangkan sistem pelaporan inspeksi ARFF SAFIRE (https://safire.yia.co.id/login) dengan REST API Node.js & MySQL, dashboard React Staff & Admin, serta geolokasi.',
-      'Membangun portal keluhan pelanggan YIA Care (https://care.yia.co.id/) dengan antarmuka React + Vite, penomoran tiket MySQL yia_complaints, lampiran, dan pelacakan riwayat status.',
-      'Mengelola server produksi Linux menggunakan Nginx, PM2, refactoring & pengujian kode, serta otomasi pembaruan Git/GitHub.',
-    ],
-  },
-  {
-    ...EXPERIENCES_EN[2],
     period: 'Desember 2024 – Januari 2025',
     role: 'Developer IoT & Web',
     highlights: [
@@ -284,7 +263,7 @@ const EXPERIENCES_ID = [
     ],
   },
   {
-    ...EXPERIENCES_EN[3],
+    ...EXPERIENCES_EN[2],
     period: 'September 2024 – Januari 2025',
     highlights: [
       'Merancang backend cloud-native TELABATIK di GCP beserta REST API yang menghubungkan layanan FE, BE, dan ML.',
@@ -292,7 +271,7 @@ const EXPERIENCES_ID = [
     ],
   },
   {
-    ...EXPERIENCES_EN[4],
+    ...EXPERIENCES_EN[3],
     period: 'Agustus 2023 – Januari 2024',
     highlights: [
       'Membangun aplikasi Android EMPAQ menggunakan Kotlin & Android Studio dari desain UI/UX Figma.',
@@ -300,7 +279,7 @@ const EXPERIENCES_ID = [
     ],
   },
   {
-    ...EXPERIENCES_EN[5],
+    ...EXPERIENCES_EN[4],
     role: 'Asisten Dosen | UPN Veteran Yogyakarta',
     highlights: [
       'Mengoordinasikan tim entri data turnamen dan memvalidasi integritas data pertandingan mewakili UPN Veteran Yogyakarta.',
@@ -361,7 +340,7 @@ const PROJECTS_EN = [
     category: 'fullstack',
     period: 'August 2026 – Present',
     role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+    organization: 'InJourney Airports – Kacab YIA',
     summary:
       'Production ARFF inspection reporting and monitoring platform serving YIA operations. Combines Node.js & MySQL REST APIs with Staff & Admin React dashboards, geolocation verification, and automated Linux/Nginx/PM2 deployment.',
     problem:
@@ -406,7 +385,7 @@ const PROJECTS_EN = [
     category: 'fullstack',
     period: 'August 2026 – Present',
     role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+    organization: 'InJourney Airports – Kacab YIA',
     summary:
       'Live passenger complaint and aspiration intake portal for YIA. Combines a fast React + Vite interface with REST API persistence into the MySQL yia_complaints schema supporting ticket sequencing, file attachments, and status history tracking.',
     problem:
@@ -450,8 +429,8 @@ const PROJECTS_EN = [
       'Unified 3-module AVSEC backend (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) on Next.js 16, PostgreSQL (avsec_db), Drizzle ORM, Better Auth, and Docker CI/CD.',
     category: 'fullstack',
     period: '2026 – Present (On Develop)',
-    role: 'Backend Engineer & DevOps',
-    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+    role: 'Software Developer Intern (Backend & DevOps — AVSEC)',
+    organization: 'InJourney Airports – Kacab YIA',
     summary:
       'Integrated 3-module Airport Security (AVSEC) ecosystem uniting Portal SSO, APRS Perimeter, and e-Logbook & Walking Patrol on Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, and Better Auth. Automated via multi-stage Docker builds, GHCR CI/CD, PostgreSQL dump backups, and Internal Root CA TLS.',
     problem:

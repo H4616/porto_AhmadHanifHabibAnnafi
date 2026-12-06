@@ -21,7 +21,7 @@ export const projectShowcases = [
     category: 'fullstack',
     period: 'August 2026 – Present',
     role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+    organization: 'InJourney Airports – Kacab YIA',
     summary:
       'Production ARFF inspection reporting and monitoring platform serving YIA operations. Combines Node.js & MySQL REST APIs with Staff & Admin React dashboards, geolocation verification, and automated Linux/Nginx/PM2 deployment.',
     problem:
@@ -95,25 +95,25 @@ export const projectShowcases = [
     enterpriseAccess: 'private-internal',
     title: 'YIA Care — Customer Complaint & Aspiration Portal',
     subtitle:
-      'Public passenger complaint portal featuring ticket sequencing, attachments, and status history tracking on React + Vite and MySQL yia_complaints.',
+      'Public passenger complaint & admin portal featuring ticket sequencing, attachments, and status history tracking on React + Vite and MySQL yia_complaints.',
     category: 'fullstack',
     period: 'August 2026 – Present',
     role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+    organization: 'InJourney Airports – Kacab YIA',
     summary:
-      'Live passenger complaint and aspiration intake portal for YIA. Combines a fast React + Vite interface with REST API persistence into the MySQL yia_complaints schema supporting ticket sequencing, file attachments, and status history tracking.',
+      'Live passenger complaint intake and admin portal for YIA. Combines a fast React + Vite interface with REST API persistence into the MySQL yia_complaints schema supporting ticket sequencing, file attachments, and status history tracking.',
     problem:
-      'Passenger service feedback needs a responsive intake channel with traceable ticket numbering, supporting evidence attachments, and clear resolution history.',
+      'Passenger service feedback needs a responsive intake and admin tracking channel with traceable ticket numbering, supporting attachments, and clear resolution history.',
     solution:
-      'Built the React + Vite portal integrated via REST API with the MySQL yia_complaints schema for ticket sequencing, attachment handling, and status history tracking.',
+      'Built the React + Vite portal and admin workflow integrated via REST API with the MySQL yia_complaints schema for ticket sequencing, attachment handling, and status history tracking.',
     architectureHighlights: [
-      'Responsive React + Vite passenger intake UI for rapid mobile submission.',
+      'Responsive React + Vite passenger intake UI and admin tracking portal.',
       'MySQL yia_complaints relational schema with ticket sequencing, attachments, and status history tracking.',
       'REST API submission pipeline connecting public intake directly to customer service logs.',
     ],
     impactMetrics: [
       'Live public portal at care.yia.co.id',
-      'Ticket sequencing, attachments & status history tracking',
+      'Ticket sequencing, attachments, status histories & admin portal',
       'Structured MySQL yia_complaints schema',
     ],
     financialImpact: {
@@ -134,10 +134,10 @@ export const projectShowcases = [
       id: {
         title: 'YIA Care — Formulir Keluhan & Aspirasi Pelanggan YIA',
         subtitle:
-          'Portal keluhan penumpang dengan penomoran tiket, lampiran, dan pelacakan riwayat status berbasis React + Vite serta skema MySQL yia_complaints.',
+          'Portal keluhan penumpang & portal admin dengan penomoran tiket, lampiran, dan pelacakan riwayat status berbasis React + Vite serta skema MySQL yia_complaints.',
         period: 'Agustus 2026 – Sekarang',
         summary:
-          'Portal publik keluhan dan aspirasi penumpang YIA yang aktif di produksi. Menggabungkan antarmuka React + Vite dengan REST API dan skema MySQL yia_complaints untuk penomoran tiket, lampiran, dan riwayat status.',
+          'Portal publik keluhan, aspirasi penumpang, dan portal admin YIA yang aktif di produksi. Menggabungkan antarmuka React + Vite dengan REST API dan skema MySQL yia_complaints untuk penomoran tiket, lampiran, dan riwayat status.',
         problem:
           'Masukan layanan penumpang membutuhkan kanal pengaduan yang cepat dengan nomor tiket terlacak, lampiran bukti, dan riwayat penyelesaian yang jelas.',
         solution:
@@ -176,8 +176,8 @@ export const projectShowcases = [
       'Unified 3-module AVSEC backend (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) on Next.js 16, PostgreSQL (avsec_db), Drizzle ORM, Better Auth, and Docker CI/CD.',
     category: 'fullstack',
     period: '2026 – Present (On Develop)',
-    role: 'Backend Engineer & DevOps',
-    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+    role: 'Software Developer Intern (Backend & DevOps — AVSEC)',
+    organization: 'InJourney Airports – Kacab YIA',
     summary:
       'Integrated 3-module Airport Security (AVSEC) ecosystem uniting Portal SSO, APRS Perimeter, and e-Logbook & Walking Patrol on Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, and Better Auth. Automated via multi-stage Docker builds, GHCR CI/CD, PostgreSQL dump backups, and Internal Root CA TLS.',
     problem:
@@ -222,6 +222,7 @@ export const projectShowcases = [
         subtitle:
           'Backend terpadu 3 modul AVSEC (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) berbasis Next.js 16, PostgreSQL (avsec_db), Drizzle ORM, Better Auth, dan Docker CI/CD.',
         period: '2026 – Sekarang (On Develop)',
+        role: 'Software Developer Intern (Backend & DevOps — AVSEC)',
         summary:
           'Ekosistem terpadu keamanan bandara (AVSEC) dengan 3 modul utama: Portal SSO, APRS Perimeter, serta e-Logbook & Walking Patrol di atas Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, dan Better Auth. Dilengkapi multi-stage Docker, GHCR CI/CD, backup dump PostgreSQL, dan Internal Root CA TLS.',
         problem:

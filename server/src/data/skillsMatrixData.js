@@ -3,7 +3,7 @@
  * Grounded exclusively in Ahmad Hanif Habib Annafi's verified academic profile
  * (Universitas Pembangunan Nasional "Veteran" Yogyakarta, B.Sc. Informatics 2021 - 2026, GPA 3.6, S.Kom),
  * S.Kom Computer Vision thesis outcomes (YOLOv8m + ViT Weighted Score Fusion + StyleGAN3-ADA),
- * and engineering projects at InJourney Airports - Yogyakarta International Airport (YIA).
+ * and engineering projects during the InJourney Airports – Kacab YIA internship.
  */
 
 export const skillsMatrixData = {
@@ -22,7 +22,7 @@ export const skillsMatrixData = {
         'exp-gateball-upn',
       ],
       summary:
-        'Full-stack production delivery across InJourney Airports - Yogyakarta International Airport (YIA): Nawasena AVSEC Ecosystem (On Develop), SAFIRE (safire.yia.co.id/login), YIA Care (care.yia.co.id), Duwet Village web deployment, and Gateball Data Operations.',
+        'Full-stack production delivery during the InJourney Airports – Kacab YIA internship—spanning SAFIRE (safire.yia.co.id/login), YIA Care (care.yia.co.id), and Nawasena AVSEC Ecosystem (On Develop)—alongside Duwet Village web and Gateball Data Operations.',
     },
     {
       id: 'nodejs',
@@ -145,9 +145,9 @@ export const skillsMatrixData = {
       domains: ['software-dev', 'react', 'nodejs', 'data-db', 'ai-ml'],
       highlights: [
         'Completed Bachelor\'s Degree in Informatics (S.Kom, GPA 3.6) at UPN "Veteran" Yogyakarta (2021 - 2026) with thesis on YOLOv8m + ViT Weighted Score Fusion + StyleGAN3-ADA achieving +27.4% mAP@0.5 YOLOv8m, +55.0% mAP@0.5-0.95, +8.49% ViT accuracy, +8.19% ViT F1, and +39.9% mAP@0.5 Fusion.',
-        'Engineered SAFIRE (safire.yia.co.id/login) during Software Developer Internship at InJourney Airports - Yogyakarta International Airport (YIA) (August 2026 - Present): ARFF inspection & monitoring platform using React, Node.js REST APIs, MySQL, geolocation, Nginx, and PM2.',
-        'Built and shipped YIA Care (care.yia.co.id) at InJourney Airports - Yogyakarta International Airport (YIA) (August 2026 - Present): passenger complaint portal powered by React, Vite, and the MySQL yia_complaints schema.',
-        'Backend Engineer & DevOps for Nawasena AVSEC Ecosystem (Status: On Develop) at InJourney Airports - Yogyakarta International Airport (YIA): architected Next.js 16 + React 19 / TypeScript backend with PostgreSQL (avsec_db), Drizzle ORM, Better Auth, multi-stage Docker, GitHub Actions CI/CD, and Internal Root CA TLS.',
+        'Engineered SAFIRE (safire.yia.co.id/login) during Software Developer Internship at InJourney Airports – Kacab YIA (August 2026 - Present): ARFF inspection & monitoring platform using React, Node.js REST APIs, MySQL, geolocation, Nginx, and PM2.',
+        'Built and shipped YIA Care (care.yia.co.id) within the InJourney Airports – Kacab YIA internship (August 2026 - Present): passenger complaint portal powered by React, Vite, and the MySQL yia_complaints schema.',
+        'Developed Nawasena AVSEC Ecosystem (Status: On Develop) as Software Developer Intern (Backend & DevOps — AVSEC) at InJourney Airports – Kacab YIA (August 2026 - Present): Next.js 16 + React 19 / TypeScript backend with PostgreSQL (avsec_db), Drizzle ORM, Better Auth, multi-stage Docker, GitHub Actions CI/CD, and Internal Root CA TLS.',
       ],
     },
   ],
@@ -239,14 +239,16 @@ export const skillsMatrixData = {
   ],
 
   methodologyNote:
-    'Evidence Index (0-100 scale): Competency axis scores reflect documented engineering depth across verified production and active development systems at InJourney Airports - Yogyakarta International Airport (YIA) (SAFIRE, YIA Care, and Nawasena AVSEC Ecosystem [On Develop]), validated S.Kom thesis gains (YOLOv8m + ViT Weighted Score Fusion + StyleGAN3-ADA), Bangkit Academy capstones (TELABATIK & EMPAQ), and operational/organizational execution (KSL, RUVY, KKN Duwet Village 2, and National Gateball Championship DIY Data Operations).',
+    'Evidence Index (0-100 scale): Competency axis scores reflect documented engineering depth across verified systems built during the InJourney Airports – Kacab YIA internship (SAFIRE, YIA Care, and Nawasena AVSEC Ecosystem [On Develop]), validated S.Kom thesis gains (YOLOv8m + ViT Weighted Score Fusion + StyleGAN3-ADA), Bangkit Academy capstones (TELABATIK & EMPAQ), and operational/organizational execution (KSL, RUVY, KKN Duwet Village 2, and National Gateball Championship DIY Data Operations).',
 
   evidenceCatalog: {
     'safire-arff-yia': {
       id: 'safire-arff-yia',
+      experienceId: 'exp-injourney-yia',
+      organization: 'InJourney Airports – Kacab YIA',
       title: 'SAFIRE — ARFF Inspection & Monitoring System (safire.yia.co.id/login)',
       period: 'August 2026 - Present',
-      role: 'Software Developer Intern | InJourney Airports – Yogyakarta International Airport (YIA)',
+      role: 'Software Developer Intern',
       status: 'Production',
       artifacts: [
         'Live production deployment accessible at https://safire.yia.co.id/login',
@@ -256,9 +258,11 @@ export const skillsMatrixData = {
     },
     'yia-care-complaints': {
       id: 'yia-care-complaints',
+      experienceId: 'exp-injourney-yia',
+      organization: 'InJourney Airports – Kacab YIA',
       title: 'YIA Care — Passenger Complaint Management Portal (care.yia.co.id)',
       period: 'August 2026 - Present',
-      role: 'Software Developer Intern | InJourney Airports – Yogyakarta International Airport (YIA)',
+      role: 'Software Developer Intern',
       status: 'Production',
       artifacts: [
         'Live public passenger portal accessible at https://care.yia.co.id/',
@@ -267,9 +271,11 @@ export const skillsMatrixData = {
     },
     'nawasena-avsec-ecosystem': {
       id: 'nawasena-avsec-ecosystem',
+      experienceId: 'exp-injourney-yia',
+      organization: 'InJourney Airports – Kacab YIA',
       title: 'Nawasena — Integrated Airport Security (AVSEC) Ecosystem',
-      period: '2026 - Present',
-      role: 'Backend Engineer & DevOps | InJourney Airports – Yogyakarta International Airport (YIA)',
+      period: 'August 2026 - Present',
+      role: 'Software Developer Intern (Backend & DevOps — AVSEC)',
       status: 'On Develop',
       artifacts: [
         'Unified Next.js 16 + React 19 / TypeScript architecture backed by PostgreSQL (avsec_db) and Drizzle ORM',

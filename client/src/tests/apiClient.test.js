@@ -240,7 +240,7 @@ describe('apiClient', () => {
       expect(bundleRes.data.profile.email).toBe('habibannafi40@gmail.com');
       expect(bundleRes.data.skills.roles).toHaveLength(2);
       expect(bundleRes.data.skills.frameworks).toHaveLength(2);
-      expect(bundleRes.data.experiences).toHaveLength(6);
+      expect(bundleRes.data.experiences).toHaveLength(5);
       expect(JSON.stringify(fallbackSnapshot)).not.toMatch(/\b(?:kpps|kpu)\b/i);
 
       expect(skillsRes.isFallback).toBe(true);

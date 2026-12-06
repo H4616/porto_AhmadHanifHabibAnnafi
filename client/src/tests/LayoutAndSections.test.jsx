@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
@@ -70,7 +70,7 @@ describe('Layout and Independent Sections (Wave S2)', () => {
   });
 
   describe('ExperienceTimeline (Education + Experience + Organizations)', () => {
-    it('displays Education, 6 Work & Programs items with Details toggle, zero KPPS/KPU, and switches to Organizations tab', () => {
+    it('displays Education, 5 merged Work & Programs items with 3 YIA highlights & 3 inspect buttons, zero KPPS/KPU, and switches to Organizations tab', () => {
       const onSelectProject = vi.fn();
       const { container } = render(
         <ExperienceTimeline
@@ -95,19 +95,16 @@ describe('Layout and Independent Sections (Wave S2)', () => {
       const orgTab = screen.getByRole('tab', { name: /organizations/i });
       expect(workTab).toHaveAttribute('aria-selected', 'true');
       expect(orgTab).toHaveAttribute('aria-selected', 'false');
+      expect(within(workTab).getByText('5')).toBeInTheDocument();
 
-      expect(
-        screen.getByRole('heading', { name: /backend engineer & devops/i })
-      ).toBeInTheDocument();
-      expect(
-        screen.getAllByText('InJourney Airports – Yogyakarta International Airport (YIA)')
-      ).toHaveLength(2);
+      expect(screen.getByText('InJourney Airports – Kacab YIA')).toBeInTheDocument();
       expect(screen.getByText(/national gateball championship/i)).toBeInTheDocument();
       expect(container.textContent).not.toMatch(/\b(?:kpps|kpu)\b/i);
 
-      // Nawasena & YIA show 3 highlights directly visible without clicking Details
-      expect(screen.getByText(/multi-stage dockerfiles/i)).toBeInTheDocument();
-      expect(screen.getByText(/linux production servers/i)).toBeInTheDocument();
+      // InJourney Airports – Kacab YIA shows all 3 highlights (Nawasena, SAFIRE, YIA Care) directly without clicking Details
+      expect(screen.getByText(/nawasena \(avsec ecosystem/i)).toBeInTheDocument();
+      expect(screen.getByText(/safire \(arff yia/i)).toBeInTheDocument();
+      expect(screen.getByText(/yia care \(customer complaint portal/i)).toBeInTheDocument();
 
       // Expand Details on first experience entry
       const detailButtons = screen.getAllByRole('button', { name: /^details$/i });
@@ -118,9 +115,12 @@ describe('Layout and Independent Sections (Wave S2)', () => {
         'true'
       );
 
-      const inspectButtons = screen.getAllByRole('button', { name: /inspect project/i });
-      fireEvent.click(inspectButtons[0]);
+      fireEvent.click(screen.getByRole('button', { name: /inspect nawasena/i }));
       expect(onSelectProject).toHaveBeenCalledWith('nawasena-avsec-ecosystem');
+      fireEvent.click(screen.getByRole('button', { name: /inspect safire/i }));
+      expect(onSelectProject).toHaveBeenCalledWith('safire-arff-yia');
+      fireEvent.click(screen.getByRole('button', { name: /inspect yia care/i }));
+      expect(onSelectProject).toHaveBeenCalledWith('yia-care-complaints');
 
       fireEvent.click(orgTab);
       expect(workTab).toHaveAttribute('aria-selected', 'false');
