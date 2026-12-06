@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
-import { ArrowDownRight, Code2, Layers, Mail, Server, Sparkles } from 'lucide-react';
-import { fallbackProfile } from '../../data/fallbackSnapshot';
+import { ArrowDownRight, Briefcase, Code2, Globe, Layers, Mail, Server, Sparkles } from 'lucide-react';
+import { getLocalizedFallbackSnapshot } from '../../data/fallbackSnapshot';
+import { getUiCopy } from '../../i18n/uiCopy';
 import { WebGLFallbackCard } from '../common/WebGLFallbackCard';
 
 const LazyPortfolioCanvas = lazy(() => import('../../three/PortfolioCanvas'));
@@ -9,36 +10,28 @@ const LazyHeroNeuralCore = lazy(() => import('../../three/HeroNeuralCore'));
 const DOMAIN_ITEMS = [
   {
     id: 'ai-ml',
-    label: 'AI / ML',
-    fullTitle: 'AI / ML Engineer',
     accent: 'border-cyan-400/55 bg-cyan-400/15 text-cyan-200',
     icon: Sparkles,
   },
   {
     id: 'software-dev',
-    label: 'Software Dev',
-    fullTitle: 'Software Developer',
     accent: 'border-amber-400/55 bg-amber-500/15 text-amber-200',
     icon: Code2,
   },
   {
     id: 'react',
-    label: 'React',
-    fullTitle: 'React Ecosystem',
     accent: 'border-sky-400/55 bg-sky-500/15 text-sky-200',
     icon: Layers,
   },
   {
     id: 'nodejs',
-    label: 'Node.js',
-    fullTitle: 'Node.js & Backend',
     accent: 'border-emerald-400/55 bg-emerald-500/15 text-emerald-200',
     icon: Server,
   },
 ];
 
 export function HeroSection({
-  profile = fallbackProfile,
+  profile,
   activeDomain = 'ai-ml',
   onSelectDomain,
   is3DEnabled = true,
@@ -48,22 +41,31 @@ export function HeroSection({
   onEnable3D,
   onExploreProjects,
   onContactClick,
+  lang = 'en',
 }) {
+  const copy = getUiCopy(lang).hero;
+  const resolvedProfile = profile || getLocalizedFallbackSnapshot(lang).profile;
+  const domainItems = DOMAIN_ITEMS.map((item) => ({
+    ...item,
+    label: copy.domains[item.id]?.label || item.id,
+    fullTitle: copy.domains[item.id]?.fullTitle || item.id,
+  }));
   const activeDomainMeta =
-    DOMAIN_ITEMS.find((item) => item.id === activeDomain) || DOMAIN_ITEMS[0];
+    domainItems.find((item) => item.id === activeDomain) || domainItems[0];
 
   const fallbackElement = (
     <WebGLFallbackCard
-      title="Interactive Core"
-      subtitle={`Focus: ${activeDomainMeta.fullTitle}`}
+      lang={lang}
+      title={copy.fallbackTitle}
+      subtitle={`${copy.fallbackFocusPrefix}: ${activeDomainMeta.fullTitle}`}
       preset={activeDomainMeta.id}
       reason={fallbackReason || 'user-eco-mode'}
       supportsWebGL={supportsWebGL}
       onEnable3D={onEnable3D}
       metrics={[
-        { label: 'Focus', value: activeDomainMeta.fullTitle },
-        { label: 'Education', value: 'S.Kom · GPA 3.6' },
-        { label: 'Core Stack', value: 'Node.js · React' },
+        { label: copy.focusLabel.replace(':', ''), value: activeDomainMeta.fullTitle },
+        { label: copy.fallbackThesisLabel, value: copy.fallbackThesisValue },
+        { label: copy.fallbackStackLabel, value: copy.fallbackStackValue },
       ]}
       className="h-full min-h-[380px]"
     />
@@ -88,19 +90,35 @@ export function HeroSection({
         <div className="space-y-6 lg:col-span-6">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-400/35 bg-[#0D1324]/90 px-4 py-1.5 font-mono text-sm text-cyan-300">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-telemetry-pulse" />
-            <span>AI / ML Engineer · Software Developer</span>
+            <span>{copy.badge}</span>
           </div>
 
           <div>
             <h1 className="font-display text-4xl font-bold tracking-tight text-slate-50 sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-              {profile.name}
+              {resolvedProfile.name}
             </h1>
             <p className="mt-4 text-xl font-medium text-gradient-cyber sm:text-2xl">
-              Node.js &amp; React · Computer Vision (YOLO + ViT + StyleGAN3-ADA)
+              {copy.subheadline}
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-              {profile.summary}
+              {resolvedProfile.summary}
             </p>
+          </div>
+
+          {/* Availability & Work Mode Badges */}
+          <div className="flex flex-wrap items-center gap-3">
+            {resolvedProfile.availability && (
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/12 px-4 py-1.5 font-mono text-sm font-medium text-emerald-200">
+                <Briefcase className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+                <span>{resolvedProfile.availability}</span>
+              </span>
+            )}
+            {resolvedProfile.workMode && (
+              <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/40 bg-indigo-500/12 px-4 py-1.5 font-mono text-sm font-medium text-indigo-200">
+                <Globe className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+                <span>{copy.workModeLabel}: {resolvedProfile.workMode}</span>
+              </span>
+            )}
           </div>
 
           {/* Primary CTAs */}
@@ -110,7 +128,7 @@ export function HeroSection({
               onClick={() => onExploreProjects?.()}
               className="cyber-focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-6 py-3.5 text-base font-semibold text-slate-950 shadow-[0_0_28px_rgba(34,211,238,0.28)] transition hover:brightness-110"
             >
-              <span>View Projects</span>
+              <span>{copy.viewProjects}</span>
               <ArrowDownRight className="h-5 w-5" aria-hidden="true" />
             </a>
 
@@ -120,15 +138,15 @@ export function HeroSection({
               className="cyber-focus-ring inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#0D1324]/90 px-6 py-3.5 text-base font-semibold text-slate-100 transition hover:border-cyan-400/50 hover:text-cyan-200"
             >
               <Mail className="h-5 w-5 text-cyan-400" aria-hidden="true" />
-              <span>Contact Me</span>
+              <span>{copy.contactMe}</span>
             </a>
           </div>
 
           {/* 4 Roomy Pill Buttons Synced with HeroNeuralCore */}
           <div className="space-y-3 pt-1">
-            <p className="font-mono text-sm text-slate-300">Focus Area:</p>
+            <p className="font-mono text-sm text-slate-300">{copy.focusLabel}</p>
             <div className="flex flex-wrap gap-3">
-              {DOMAIN_ITEMS.map((domain) => {
+              {domainItems.map((domain) => {
                 const Icon = domain.icon;
                 const isSelected = activeDomain === domain.id;
                 return (
@@ -173,7 +191,7 @@ export function HeroSection({
             )}
 
             <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-slate-800/80 bg-[#060913]/85 px-4 py-2 font-mono text-sm text-slate-200 backdrop-blur">
-              <span>{is3DEnabled ? 'Drag or click 3D nodes' : '2D View Active'}</span>
+              <span>{is3DEnabled ? copy.canvasHint3D : copy.canvasHint2D}</span>
               <span className="text-cyan-300">{activeDomainMeta.fullTitle}</span>
             </div>
           </div>

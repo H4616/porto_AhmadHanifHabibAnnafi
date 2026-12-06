@@ -6,9 +6,11 @@ import {
   ExternalLink,
   Filter,
   Layers,
+  Lock,
   TrendingUp,
 } from 'lucide-react';
-import { fallbackProjects } from '../../data/fallbackSnapshot';
+import { getLocalizedFallbackSnapshot } from '../../data/fallbackSnapshot';
+import { getUiCopy } from '../../i18n/uiCopy';
 
 export const PROJECT_FILTER_OPTIONS = [
   { id: 'all', label: 'All' },
@@ -28,21 +30,26 @@ const CATEGORY_ACCENTS = {
 };
 
 export function ProjectsSection({
-  projects = fallbackProjects,
+  projects,
   selectedCategory = 'all',
   onSelectCategory,
   onSelectProject,
   loading = false,
+  lang = 'en',
 }) {
   const [showEarlier, setShowEarlier] = useState(false);
+  const copy = getUiCopy(lang).projects;
+  const resolvedProjects = Array.isArray(projects)
+    ? projects
+    : getLocalizedFallbackSnapshot(lang).projects;
 
   const isAllCategory = selectedCategory === 'all';
-  const featuredProjects = projects.filter((p) => p.featured !== false);
-  const earlierCount = Math.max(0, projects.length - featuredProjects.length);
+  const featuredProjects = resolvedProjects.filter((p) => p.featured !== false);
+  const earlierCount = Math.max(0, resolvedProjects.length - featuredProjects.length);
   const canToggleEarlier = isAllCategory && earlierCount > 0 && featuredProjects.length > 0;
 
   const visibleProjects =
-    canToggleEarlier && !showEarlier ? featuredProjects : projects;
+    canToggleEarlier && !showEarlier ? featuredProjects : resolvedProjects;
 
   return (
     <section
@@ -53,14 +60,13 @@ export function ProjectsSection({
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-1 font-mono text-sm uppercase tracking-wider text-cyan-300">
             <Layers className="h-4 w-4" aria-hidden="true" />
-            Featured Engineering Work
+            {copy.badge}
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold text-slate-50 sm:text-4xl">
-            Selected <span className="text-gradient-cyber">Projects &amp; 3D Demos</span>
+            {copy.headingLead} <span className="text-gradient-cyber">{copy.headingAccent}</span>
           </h2>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-200">
-            Highlighted production deployments and AI research. Open any project card for full
-            architecture details and an interactive 3D showcase.
+            {copy.subtitle}
           </p>
         </div>
 
@@ -72,7 +78,7 @@ export function ProjectsSection({
         >
           <span className="mr-1 inline-flex items-center gap-1.5 font-mono text-sm text-slate-300">
             <Filter className="h-4 w-4 text-cyan-400" aria-hidden="true" />
-            Filter:
+            {copy.filterLabel}
           </span>
           {PROJECT_FILTER_OPTIONS.map((option) => {
             const isSelected = selectedCategory === option.id;
@@ -88,7 +94,7 @@ export function ProjectsSection({
                     : 'border-slate-800 bg-[#0D1324] text-slate-200 hover:border-slate-700 hover:text-slate-50'
                 }`}
               >
-                {option.label}
+                {copy.filters[option.id] || option.label}
               </button>
             );
           })}
@@ -103,7 +109,7 @@ export function ProjectsSection({
         </div>
       ) : visibleProjects.length === 0 ? (
         <div className="glass-panel rounded-2xl p-10 text-center text-base text-slate-200">
-          No projects matched the selected category filter.
+          {copy.emptyState}
         </div>
       ) : (
         <>
@@ -112,9 +118,11 @@ export function ProjectsSection({
               const categoryBadge =
                 CATEGORY_ACCENTS[project.category] ||
                 'border-slate-700 bg-slate-800/70 text-slate-200';
-              const isInProgress =
-                String(project.period || '').toLowerCase().includes('in progress') &&
-                !project.links?.live;
+              const isPrivateEnterprise = project.enterpriseAccess === 'private-internal';
+              const isOnDevelop =
+                String(project.status || '').toLowerCase() === 'on develop' ||
+                (String(project.period || '').toLowerCase().includes('in progress') &&
+                  !project.links?.live);
 
               return (
                 <article
@@ -129,16 +137,26 @@ export function ProjectsSection({
                         >
                           {project.category}
                         </span>
-                        {isInProgress && (
+                        {isPrivateEnterprise && (
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/40 bg-indigo-500/12 px-3 py-1 font-mono text-sm text-indigo-200">
+                            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{copy.privateBadge}</span>
+                          </span>
+                        )}
+                        {isOnDevelop && (
                           <span className="rounded-full border border-amber-400/40 bg-amber-500/12 px-3 py-1 font-mono text-sm text-amber-200">
-                            Active / In Progress
+                            {copy.onDevelopBadge}
                           </span>
                         )}
                       </div>
                       <span className="font-mono text-sm text-slate-300">{project.period}</span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-xl font-semibold leading-snug text-slate-50">
+                    {project.organization && (
+                      <p className="mt-3 font-mono text-sm text-cyan-300">{project.organization}</p>
+                    )}
+
+                    <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-slate-50">
                       {project.title}
                     </h3>
                     <p className="mt-2.5 text-base leading-relaxed text-slate-200">
@@ -149,7 +167,7 @@ export function ProjectsSection({
                       <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5">
                         <div className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-emerald-300">
                           <TrendingUp className="h-4 w-4 shrink-0" aria-hidden="true" />
-                          <span>Financial Impact</span>
+                          <span>{copy.costImpactLabel}</span>
                         </div>
                         <p className="mt-1 text-base font-medium leading-snug text-emerald-100">
                           {project.financialImpact.headline}
@@ -177,7 +195,7 @@ export function ProjectsSection({
                         rel="noopener noreferrer"
                         className="cyber-focus-ring inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/45 bg-emerald-500/12 px-4 py-2.5 font-mono text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/22"
                       >
-                        <span>Open Live App</span>
+                        <span>{copy.openLiveApp}</span>
                         <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       </a>
                     )}
@@ -187,7 +205,7 @@ export function ProjectsSection({
                       onClick={() => onSelectProject?.(project)}
                       className="cyber-focus-ring inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/45 bg-cyan-400/14 px-4 py-2.5 font-mono text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/24"
                     >
-                      <span>View Details &amp; 3D</span>
+                      <span>{copy.viewDetails3D}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
@@ -206,12 +224,12 @@ export function ProjectsSection({
                 {showEarlier ? (
                   <>
                     <ChevronUp className="h-4 w-4 text-cyan-300" aria-hidden="true" />
-                    <span>Show Featured Only ({featuredProjects.length})</span>
+                    <span>{copy.showFeaturedOnly(featuredProjects.length)}</span>
                   </>
                 ) : (
                   <>
                     <ChevronDown className="h-4 w-4 text-cyan-300" aria-hidden="true" />
-                    <span>Show Earlier Projects ({earlierCount})</span>
+                    <span>{copy.showEarlier(earlierCount)}</span>
                   </>
                 )}
               </button>

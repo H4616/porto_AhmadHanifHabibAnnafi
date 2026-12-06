@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { fallbackProjects } from './data/fallbackSnapshot';
+import { getLocalizedFallbackSnapshot } from './data/fallbackSnapshot';
 import { useAnalytics } from './hooks/useAnalytics';
 import { useDeviceCapability } from './hooks/useDeviceCapability';
 import { usePortfolioData } from './hooks/usePortfolioData';
@@ -15,8 +15,30 @@ import { SkillsSection } from './components/sections/SkillsSection';
 
 const HERO_DOMAIN_IDS = new Set(['ai-ml', 'software-dev', 'react', 'nodejs']);
 const TRACKED_SECTION_IDS = ['hero', 'skills', 'projects', 'experience', 'contact'];
+const LANG_STORAGE_KEY = 'portfolio_lang';
+
+function getInitialLanguage() {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === 'id' || saved === 'en') {
+      return saved;
+    }
+  }
+  return 'en';
+}
 
 export function App() {
+  const [lang, setLang] = useState(getInitialLanguage);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
+    }
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    }
+  }, [lang]);
+
   const {
     profile,
     education,
@@ -28,7 +50,7 @@ export function App() {
     selectedCategory,
     loading: portfolioLoading,
     filterProjectsByCategory,
-  } = usePortfolioData();
+  } = usePortfolioData({ lang });
 
   const {
     trackSectionView,
@@ -137,15 +159,16 @@ export function App() {
 
   const handleOpenProject = useCallback(
     async (projectOrSlug) => {
+      const localizedFallbackProjects = getLocalizedFallbackSnapshot(lang).projects;
       let projectObj =
         typeof projectOrSlug === 'string'
           ? projects.find((item) => item.slug === projectOrSlug) ||
-            fallbackProjects.find((item) => item.slug === projectOrSlug)
+            localizedFallbackProjects.find((item) => item.slug === projectOrSlug)
           : projectOrSlug;
 
       if (!projectObj && typeof projectOrSlug === 'string') {
         try {
-          const res = await fetchProjectBySlug(projectOrSlug);
+          const res = await fetchProjectBySlug(projectOrSlug, { lang });
           projectObj = res.data;
         } catch {
           return;
@@ -157,8 +180,12 @@ export function App() {
       setSelectedProject(projectObj);
       await trackProjectSelect(projectObj.slug, { category: projectObj.category });
     },
-    [projects, trackProjectSelect]
+    [projects, lang, trackProjectSelect]
   );
+
+  const activeSelectedProject = selectedProject
+    ? projects.find((item) => item.slug === selectedProject.slug) || selectedProject
+    : null;
 
   const handleAiArchitectureOpen = useCallback(
     async (stageId) => {
@@ -186,6 +213,8 @@ export function App() {
         onToggle3D={handleToggle3D}
         activeSection={activeSection}
         onNavigate={handleNavigateSection}
+        lang={lang}
+        onChangeLang={setLang}
       />
 
       <main id="main-content">
@@ -200,6 +229,7 @@ export function App() {
           onEnable3D={handleEnable3D}
           onExploreProjects={() => handleNavigateSection('projects')}
           onContactClick={() => handleNavigateSection('contact')}
+          lang={lang}
         />
 
         <SkillsSection
@@ -208,6 +238,7 @@ export function App() {
           activeCategory={activeSkillCategory}
           onSelectCategory={handleSkillCategorySelect}
           onOpenAiArchitecture={handleAiArchitectureOpen}
+          lang={lang}
         />
 
         <ProjectsSection
@@ -216,6 +247,7 @@ export function App() {
           onSelectCategory={handleProjectCategoryFilter}
           onSelectProject={handleOpenProject}
           loading={portfolioLoading && projects.length === 0}
+          lang={lang}
         />
 
         <ExperienceTimeline
@@ -223,22 +255,24 @@ export function App() {
           experiences={experiences}
           organizations={organizations}
           onSelectProject={handleOpenProject}
+          lang={lang}
         />
 
-        <ContactSection profile={profile} onSuccess={handleContactSuccess} />
+        <ContactSection profile={profile} onSuccess={handleContactSuccess} lang={lang} />
       </main>
 
-      <Footer profile={profile} />
+      <Footer profile={profile} lang={lang} />
 
       <ProjectDetailModal
-        project={selectedProject}
-        isOpen={Boolean(selectedProject)}
+        project={activeSelectedProject}
+        isOpen={Boolean(activeSelectedProject)}
         onClose={() => setSelectedProject(null)}
         is3DEnabled={is3DEnabled}
         supportsWebGL={supportsWebGL}
         prefersReducedMotion={prefersReducedMotion}
         fallbackReason={fallbackReason}
         onEnable3D={handleEnable3D}
+        lang={lang}
       />
     </div>
   );

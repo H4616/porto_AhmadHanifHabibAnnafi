@@ -36,7 +36,7 @@ describe('Portfolio & Showcase Endpoints', () => {
     }
   });
 
-  it('GET /api/portfolio returns updated CV profile, 6 experiences (no KPPS/KPU), and focused roles/frameworks skills', async () => {
+  it('GET /api/portfolio defaults to clean English, strips raw translations, and preserves verified CV & ATS skills', async () => {
     const app = await createTestApp();
     const res = await request(app).get('/api/portfolio');
 
@@ -51,9 +51,9 @@ describe('Portfolio & Showcase Endpoints', () => {
     assert.equal(profile.phone, '082137757978');
     assert.equal(profile.linkedin, 'https://www.linkedin.com/in/habib-annafi');
     assert.equal(profile.github, 'https://github.com/H4616');
-    assert.match(profile.summary, /Nawasena/);
-    assert.match(profile.summary, /SAFIRE/);
-    assert.match(profile.summary, /YIA Care/);
+    assert.equal(profile.availability, 'Open to new opportunities');
+    assert.equal(profile.workMode, 'Onsite · Hybrid · Remote');
+    assert.equal(profile.whatsappUrl, 'https://wa.me/6282137757978');
 
     assert.equal(education.length, 2);
     assert.match(education[0].institution, /Universitas Pembangunan Nasional/i);
@@ -70,10 +70,43 @@ describe('Portfolio & Showcase Endpoints', () => {
       skills.roles.map((r) => r.id),
       ['ai-ml', 'software-dev']
     );
+    assert.deepEqual(skills.roles[0].items, [
+      'Computer Vision',
+      'Machine Learning',
+      'YOLOv8m',
+      'Vision Transformer (ViT)',
+      'StyleGAN3-ADA',
+      'Weighted Score Fusion',
+      'Python',
+    ]);
+    assert.deepEqual(skills.roles[1].items, [
+      'TypeScript',
+      'Next.js 16',
+      'PostgreSQL',
+      'MySQL',
+      'Drizzle ORM',
+      'Docker',
+      'GitHub Actions',
+      'RESTful APIs',
+      'Linux, Nginx & PM2',
+    ]);
     assert.deepEqual(
       skills.frameworks.map((f) => f.id),
       ['nodejs', 'react']
     );
+    assert.deepEqual(skills.frameworks[0].highlights, [
+      'Express.js',
+      'Better Auth & Security',
+      'MySQL / PostgreSQL Integration',
+      'PM2 & Linux Service Ops',
+    ]);
+    assert.deepEqual(skills.frameworks[1].highlights, [
+      'Vite SPA & Next.js 16',
+      'Tailwind CSS',
+      'Three.js / R3F 3D',
+      'Operational Dashboards & Geolocation',
+    ]);
+
     const serializedSkills = JSON.stringify(skills);
     for (const removedSkill of [
       'PHP',
@@ -95,12 +128,26 @@ describe('Portfolio & Showcase Endpoints', () => {
 
     assert.equal(experiences.length, 6);
     assert.equal(experiences[0].id, 'exp-nawasena-avsec');
+    assert.equal(experiences[0].organization, 'InJourney Airports – Yogyakarta International Airport (YIA)');
     assert.equal(experiences[0].role, 'Backend Engineer & DevOps');
-    assert.equal(experiences[0].period, '2026 – Present (In Progress)');
+    assert.equal(experiences[0].period, '2026 – Present (On Develop)');
+    assert.equal(experiences[0].status, 'On Develop');
     assert.equal(experiences[0].projectSlug, 'nawasena-avsec-ecosystem');
+    assert.match(JSON.stringify(experiences[0]), /Portal SSO/);
+    assert.match(JSON.stringify(experiences[0]), /APRS Perimeter/);
+    assert.match(JSON.stringify(experiences[0]), /e-Logbook & Walking Patrol/);
+
     assert.equal(experiences[1].id, 'exp-injourney-yia');
     assert.match(JSON.stringify(experiences[1]), /safire\.yia\.co\.id/);
     assert.match(JSON.stringify(experiences[1]), /care\.yia\.co\.id/);
+
+    const gateballExp = experiences.find((e) => e.id === 'exp-gateball-upn');
+    assert.ok(gateballExp);
+    assert.equal(gateballExp.role, 'Teaching Assistant (Asisten Dosen) | UPN Veteran Yogyakarta');
+
+    const bangkit2023 = experiences.find((e) => e.id === 'exp-bangkit-2023-md');
+    assert.equal(bangkit2023.period, 'August 2023 – January 2024');
+
     for (const exp of experiences) {
       assert.ok(Array.isArray(exp.highlights));
       assert.ok(exp.highlights.length >= 1 && exp.highlights.length <= 3, `Experience ${exp.id} should have 1-3 concise highlights`);
@@ -108,13 +155,35 @@ describe('Portfolio & Showcase Endpoints', () => {
 
     const serializedPortfolio = JSON.stringify(res.body.data);
     assert.doesNotMatch(serializedPortfolio, /\bKPPS\b|\bKPU\b/i);
+    assert.doesNotMatch(serializedPortfolio, /"translations"\s*:/);
+    assert.doesNotMatch(serializedPortfolio, /\bAgustus\b|\bJanuari\b|\bJuli\b|\bDesember\b|\bMei\b/i);
 
     assert.equal(organizations.length, 2);
     assert.equal(organizations[0].organization, 'Linux Study Group (KSL)');
     assert.equal(organizations[1].organization, 'Robotics Study Group (RUVY)');
+    assert.equal(organizations[1].period, 'July 2023 – May 2024');
   });
 
-  it('GET /api/projects returns 8 curated projects with required schema, financialImpact, and live links', async () => {
+  it('GET /api/portfolio?lang=id returns localized Indonesian content without raw translations wrapper', async () => {
+    const app = await createTestApp();
+    const res = await request(app).get('/api/portfolio?lang=id');
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+
+    const { profile, experiences, organizations } = res.body.data;
+    assert.equal(profile.availability, 'Terbuka menerima peluang baru');
+    assert.equal(profile.workMode, 'Onsite · Hybrid · Remote');
+    assert.equal(profile.whatsappUrl, 'https://wa.me/6282137757978');
+    assert.equal(
+      experiences.find((e) => e.id === 'exp-bangkit-2023-md').period,
+      'Agustus 2023 – Januari 2024'
+    );
+    assert.equal(organizations[1].period, 'Juli 2023 – Mei 2024');
+    assert.doesNotMatch(JSON.stringify(res.body.data), /"translations"\s*:/);
+  });
+
+  it('GET /api/projects returns 8 curated English projects with 0 links.github, enterpriseAccess, and real CV metrics', async () => {
     const app = await createTestApp();
     const res = await request(app).get('/api/projects');
 
@@ -161,6 +230,7 @@ describe('Portfolio & Showcase Endpoints', () => {
         assert.ok(Object.hasOwn(project, key), `Project ${project.slug} missing key ${key}`);
       }
       assert.equal(typeof project.featured, 'boolean', `Project ${project.slug} featured must be boolean`);
+      assert.equal(project.links.github, undefined, `Project ${project.slug} must not expose links.github`);
       assert.ok(Array.isArray(project.impactMetrics));
       assert.ok(project.impactMetrics.length >= 1 && project.impactMetrics.length <= 3, `Project ${project.slug} impactMetrics must be <= 3 items`);
       assert.equal(typeof project.financialImpact.headline, 'string');
@@ -192,34 +262,69 @@ describe('Portfolio & Showcase Endpoints', () => {
     ]);
 
     const bySlug = Object.fromEntries(res.body.data.map((p) => [p.slug, p]));
+
+    for (const airportSlug of ['safire-arff-yia', 'yia-care-complaints', 'nawasena-avsec-ecosystem']) {
+      assert.equal(
+        bySlug[airportSlug].organization,
+        'InJourney Airports – Yogyakarta International Airport (YIA)'
+      );
+      assert.equal(bySlug[airportSlug].enterpriseAccess, 'private-internal');
+    }
+
     assert.equal(bySlug['safire-arff-yia'].category, 'fullstack');
     assert.equal(bySlug['safire-arff-yia'].scenePreset, 'airport-radar');
-    assert.equal(bySlug['safire-arff-yia'].repoLabel, 'Project_Magang_Kemenaker_YIA');
+    assert.equal(bySlug['safire-arff-yia'].status, 'Live Production');
     assert.equal(bySlug['safire-arff-yia'].links.live, 'https://safire.yia.co.id/login');
 
     assert.equal(bySlug['yia-care-complaints'].category, 'fullstack');
     assert.equal(bySlug['yia-care-complaints'].scenePreset, 'service-ticket');
-    assert.equal(bySlug['yia-care-complaints'].repoLabel, 'Customer_Complain_Form');
+    assert.equal(bySlug['yia-care-complaints'].status, 'Live Production');
+    assert.equal(bySlug['yia-care-complaints'].title, 'YIA Care — Customer Complaint & Aspiration Portal');
     assert.equal(bySlug['yia-care-complaints'].links.live, 'https://care.yia.co.id/');
     assert.deepEqual(bySlug['yia-care-complaints'].techStack, ['React', 'Vite', 'MySQL', 'REST API']);
 
     assert.equal(bySlug['nawasena-avsec-ecosystem'].category, 'fullstack');
     assert.equal(bySlug['nawasena-avsec-ecosystem'].scenePreset, 'perimeter-security');
-    assert.equal(bySlug['nawasena-avsec-ecosystem'].repoLabel, 'nawasena');
+    assert.equal(bySlug['nawasena-avsec-ecosystem'].status, 'On Develop');
     assert.deepEqual(bySlug['nawasena-avsec-ecosystem'].links, {});
 
-    assert.equal(bySlug['pothole-yolo-vit-stylegan3'].category, 'ai-cv');
-    assert.equal(bySlug['pothole-yolo-vit-stylegan3'].scenePreset, 'cv-pothole');
-    assert.equal(bySlug['telabatik-bangkit-gcp'].category, 'cloud');
-    assert.equal(bySlug['telabatik-bangkit-gcp'].scenePreset, 'cloud-mesh');
-    assert.equal(bySlug['duwet-iot-ph-monitoring'].category, 'iot');
-    assert.equal(bySlug['duwet-iot-ph-monitoring'].scenePreset, 'iot-sensor');
-    assert.equal(bySlug['empaq-bangkit-android'].category, 'mobile');
-    assert.equal(bySlug['empaq-bangkit-android'].scenePreset, 'mobile-node');
-    assert.equal(bySlug['ruvy-wheel-robot'].category, 'iot');
-    assert.equal(bySlug['ruvy-wheel-robot'].scenePreset, 'robotics-rover');
+    const thesisProj = bySlug['pothole-yolo-vit-stylegan3'];
+    assert.equal(thesisProj.category, 'ai-cv');
+    assert.equal(thesisProj.scenePreset, 'cv-pothole');
+    const thesisJson = JSON.stringify(thesisProj);
+    assert.match(thesisJson, /YOLOv8m/);
+    assert.match(thesisJson, /Weighted Score Fusion/i);
+    assert.match(thesisJson, /\+27\.4%/);
+    assert.match(thesisJson, /\+55\.0%/);
+    assert.match(thesisJson, /\+8\.49%/);
+    assert.match(thesisJson, /\+8\.19%/);
+    assert.match(thesisJson, /\+39\.9%/);
+    assert.doesNotMatch(thesisJson, /\b0\.781\b|\b0\.613\b/);
 
-    assert.doesNotMatch(JSON.stringify(res.body.data), /\bKPPS\b|\bKPU\b/i);
+    const serializedProjects = JSON.stringify(res.body.data);
+    assert.doesNotMatch(serializedProjects, /\bKPPS\b|\bKPU\b/i);
+    assert.doesNotMatch(serializedProjects, /"translations"\s*:/);
+    assert.doesNotMatch(serializedProjects, /\bAgustus\b|\bJanuari\b|\bJuli\b|\bKeluhan\b|\bMenekan\b/i);
+  });
+
+  it('GET /api/projects?lang=id and GET /api/projects/:slug?lang=id return Indonesian translations cleanly', async () => {
+    const app = await createTestApp();
+
+    const listRes = await request(app).get('/api/projects?lang=id');
+    assert.equal(listRes.status, 200);
+    const yiaCare = listRes.body.data.find((p) => p.slug === 'yia-care-complaints');
+    assert.match(yiaCare.title, /Keluhan & Aspirasi/i);
+    assert.doesNotMatch(JSON.stringify(listRes.body.data), /"translations"\s*:/);
+
+    const detailRes = await request(app).get('/api/projects/arff-injourney-yia?lang=id');
+    assert.equal(detailRes.status, 200);
+    assert.equal(detailRes.body.data.slug, 'safire-arff-yia');
+    assert.match(detailRes.body.data.financialImpact.headline, /Inspeksi ARFF/i);
+    assert.doesNotMatch(JSON.stringify(detailRes.body.data), /"translations"\s*:/);
+
+    const badLangRes = await request(app).get('/api/projects?lang=fr');
+    assert.equal(badLangRes.status, 400);
+    assert.equal(badLangRes.body.error.code, 'VALIDATION_ERROR');
   });
 
   it('GET /api/projects filters by category and rejects invalid category', async () => {
@@ -287,21 +392,60 @@ describe('Portfolio & Showcase Endpoints', () => {
     assert.deepEqual(res.body.data, fixture);
   });
 
-  it('GET /api/ai-showcase/pipeline serves aiShowcaseData with standard envelope', async () => {
+  it('GET /api/ai-showcase/pipeline serves aiShowcaseData and supports ?lang=en|id localization cleanly', async () => {
+    const localizedFixture = {
+      researchShowcase: {
+        summary: 'English research summary',
+        stages: [
+          {
+            id: 'stylegan3-ada',
+            name: 'StyleGAN3-ADA',
+            role: 'Synthetic Data Generation',
+            translations: {
+              id: {
+                role: 'Generasi Data Sintetis',
+              },
+            },
+          },
+        ],
+        translations: {
+          id: {
+            summary: 'Ringkasan riset Indonesia',
+          },
+        },
+      },
+    };
+
+    const customApp = await createTestApp({ loadAiShowcase: async () => localizedFixture });
+    const enRes = await request(customApp).get('/api/ai-showcase/pipeline?lang=en');
+    assert.equal(enRes.status, 200);
+    assert.equal(enRes.body.data.researchShowcase.summary, 'English research summary');
+    assert.equal(enRes.body.data.researchShowcase.stages[0].role, 'Synthetic Data Generation');
+    assert.doesNotMatch(JSON.stringify(enRes.body.data), /"translations"\s*:/);
+
+    const idRes = await request(customApp).get('/api/ai-showcase/pipeline?lang=id');
+    assert.equal(idRes.status, 200);
+    assert.equal(idRes.body.data.researchShowcase.summary, 'Ringkasan riset Indonesia');
+    assert.equal(idRes.body.data.researchShowcase.stages[0].role, 'Generasi Data Sintetis');
+    assert.doesNotMatch(JSON.stringify(idRes.body.data), /"translations"\s*:/);
+
     if (existsSync(AI_SHOWCASE_PATH)) {
       const app = await createTestApp();
-      const res = await request(app).get('/api/ai-showcase/pipeline');
-      assert.equal(res.status, 200);
-      assert.equal(res.body.success, true);
-      assert.equal(res.body.data.researchShowcase?.stages?.length, 3);
-      return;
-    }
+      const realEnRes = await request(app).get('/api/ai-showcase/pipeline');
+      assert.equal(realEnRes.status, 200);
+      assert.equal(realEnRes.body.success, true);
+      assert.equal(realEnRes.body.data.researchShowcase?.stages?.length, 3);
+      assert.doesNotMatch(JSON.stringify(realEnRes.body.data), /"translations"\s*:/);
 
-    const fixture = { stages: [{ id: 'stylegan3', name: 'StyleGAN3-ADA' }] };
-    const app = await createTestApp({ loadAiShowcase: async () => fixture });
-    const res = await request(app).get('/api/ai-showcase/pipeline');
-    assert.equal(res.status, 200);
-    assert.equal(res.body.success, true);
-    assert.deepEqual(res.body.data, fixture);
+      const realIdRes = await request(app).get('/api/ai-showcase/pipeline?lang=id');
+      assert.equal(realIdRes.status, 200);
+      assert.equal(realIdRes.body.success, true);
+      assert.equal(realIdRes.body.data.researchShowcase?.stages?.length, 3);
+      assert.doesNotMatch(JSON.stringify(realIdRes.body.data), /"translations"\s*:/);
+      assert.notEqual(
+        realIdRes.body.data.researchShowcase.summary,
+        realEnRes.body.data.researchShowcase.summary
+      );
+    }
   });
 });

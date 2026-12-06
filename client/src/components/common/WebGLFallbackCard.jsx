@@ -1,13 +1,5 @@
 import { Box, Cpu, Layers, ShieldAlert } from 'lucide-react';
-
-const REASON_COPY = {
-  'webgl-unavailable':
-    'WebGL rendering context is unavailable on this device. Showing the clean 2D architecture view instead.',
-  'reduced-motion':
-    'System reduced-motion preference is active. Switched to calm 2D view for comfortable reading.',
-  'user-eco-mode':
-    '2D View is active to keep performance lightweight while keeping all architecture details readable.',
-};
+import { getUiCopy } from '../../i18n/uiCopy';
 
 const PRESET_BADGES = {
   'airport-radar': { label: 'SAFIRE ARFF Radar', accent: 'text-cyan-300 border-cyan-400/40 bg-cyan-500/10' },
@@ -25,17 +17,21 @@ const PRESET_BADGES = {
 };
 
 export function WebGLFallbackCard({
-  title = 'Architecture Overview',
-  subtitle = '2D View Mode',
+  title,
+  subtitle,
   reason = 'user-eco-mode',
   preset = 'ai-ml',
   metrics = [],
   supportsWebGL = true,
   onEnable3D,
   className = '',
+  lang = 'en',
 }) {
+  const copy = getUiCopy(lang).fallbackCard;
+  const resolvedTitle = title || copy.defaultTitle;
+  const resolvedSubtitle = subtitle || copy.defaultSubtitle;
   const effectiveReason = !supportsWebGL ? 'webgl-unavailable' : reason;
-  const reasonDescription = REASON_COPY[effectiveReason] || REASON_COPY['user-eco-mode'];
+  const reasonDescription = copy.reasons[effectiveReason] || copy.reasons['user-eco-mode'];
   const presetMeta = PRESET_BADGES[preset] || {
     label: 'Architecture Schematic',
     accent: 'text-cyan-300 border-cyan-400/40 bg-cyan-500/10',
@@ -45,7 +41,7 @@ export function WebGLFallbackCard({
     <div
       className={`glass-panel telemetry-grid relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 ${className}`}
       role="region"
-      aria-label={title}
+      aria-label={resolvedTitle}
     >
       <div
         aria-hidden="true"
@@ -71,13 +67,13 @@ export function WebGLFallbackCard({
             ) : (
               <ShieldAlert className="h-4 w-4 text-amber-300" aria-hidden="true" />
             )}
-            2D View
+            {copy.badge2D}
           </span>
         </div>
 
         <div>
-          <h3 className="font-display text-xl font-semibold text-slate-50">{title}</h3>
-          <p className="mt-1 font-mono text-sm text-cyan-300">{subtitle}</p>
+          <h3 className="font-display text-xl font-semibold text-slate-50">{resolvedTitle}</h3>
+          <p className="mt-1 font-mono text-sm text-cyan-300">{resolvedSubtitle}</p>
         </div>
 
         <div className="rounded-xl border border-slate-800/90 bg-[#060913]/80 p-4">
@@ -155,7 +151,7 @@ export function WebGLFallbackCard({
             className="cyber-focus-ring inline-flex items-center gap-2 rounded-lg border border-cyan-400/45 bg-cyan-400/12 px-4 py-2.5 font-mono text-sm font-medium text-cyan-200 transition hover:bg-cyan-400/20"
           >
             <Box className="h-4 w-4" aria-hidden="true" />
-            Enable 3D View
+            {copy.enable3D}
           </button>
         </div>
       )}

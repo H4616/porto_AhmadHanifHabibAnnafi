@@ -76,6 +76,8 @@ describe('Wave S2 Section Components', () => {
       expect(
         screen.getByRole('heading', { name: /ahmad hanif habib annafi/i, level: 1 })
       ).toBeInTheDocument();
+      expect(screen.getByText(fallbackProfile.availability)).toBeInTheDocument();
+      expect(screen.getByText(/onsite · hybrid · remote/i)).toBeInTheDocument();
 
       fireEvent.click(screen.getByRole('link', { name: /view projects/i }));
       expect(onExploreProjects).toHaveBeenCalledTimes(1);
@@ -133,9 +135,9 @@ describe('Wave S2 Section Components', () => {
       }
 
       // Compact 3-step strip
-      expect(screen.getByText('StyleGAN3-ADA')).toBeInTheDocument();
-      expect(screen.getByText('YOLO')).toBeInTheDocument();
-      expect(screen.getByText('ViT')).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'StyleGAN3-ADA' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'YOLOv8m' })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'ViT Fusion' })).toBeInTheDocument();
 
       // Open AI Architecture Pop-up
       fireEvent.click(screen.getByRole('button', { name: /view ai architecture/i }));
@@ -143,6 +145,11 @@ describe('Wave S2 Section Components', () => {
 
       const dialog = screen.getByRole('dialog');
       expect(within(dialog).getByText('Interactive Architecture Simulation')).toBeInTheDocument();
+      expect(within(dialog).getByText(/verified thesis performance gains/i)).toBeInTheDocument();
+      for (const pct of ['+27.4%', '+55.0%', '+8.49%', '+8.19%', '+39.9%']) {
+        expect(within(dialog).getByText(pct)).toBeInTheDocument();
+      }
+      expect(dialog.textContent).not.toMatch(/0\.781|0\.613/);
       expect(within(dialog).getByText(/engineering & financial efficiency impact/i)).toBeInTheDocument();
 
       fireEvent.keyDown(document, { key: 'Escape' });
@@ -170,6 +177,10 @@ describe('Wave S2 Section Components', () => {
       expect(screen.getByText(/nawasena/i)).toBeInTheDocument();
       expect(screen.getByText(/hybrid pothole detection/i)).toBeInTheDocument();
       expect(screen.queryByText(/telabatik/i)).not.toBeInTheDocument();
+      expect(screen.getAllByText('Cost & Operational Impact')).toHaveLength(4);
+      expect(screen.getAllByText('Private / Internal Enterprise')).toHaveLength(3);
+      expect(screen.getByText('On Develop')).toBeInTheDocument();
+      expect(screen.queryByRole('link', { name: /github|view repository/i })).not.toBeInTheDocument();
 
       // Toggle Show Earlier Projects (4) -> 8 projects
       fireEvent.click(screen.getByRole('button', { name: /show earlier projects \(4\)/i }));
@@ -207,12 +218,14 @@ describe('Wave S2 Section Components', () => {
 
       const dialog = screen.getByRole('dialog');
       expect(dialog.textContent).not.toMatch(/\bpreset:/i);
-      expect(within(dialog).getByText('Financial & Cost Impact')).toBeInTheDocument();
-      expect(within(dialog).getByText('Customer_Complain_Form')).toBeInTheDocument();
+      expect(within(dialog).getByText('Operational & Financial Cost Impact')).toBeInTheDocument();
+      expect(within(dialog).getByText('Private / Internal Enterprise')).toBeInTheDocument();
+      expect(within(dialog).getAllByText(/yia_complaints/i).length).toBeGreaterThan(0);
       expect(within(dialog).getByRole('link', { name: /open live app/i })).toHaveAttribute(
         'href',
         'https://care.yia.co.id/'
       );
+      expect(within(dialog).queryByRole('link', { name: /view repository/i })).not.toBeInTheDocument();
       expect(await screen.findByTestId('mock-domain-showcase')).toHaveAttribute(
         'data-preset',
         'service-ticket'
@@ -228,8 +241,10 @@ describe('Wave S2 Section Components', () => {
         />
       );
 
-      expect(within(screen.getByRole('dialog')).getByText('Active / In Progress')).toBeInTheDocument();
-      expect(within(screen.getByRole('dialog')).getByText('nawasena')).toBeInTheDocument();
+      expect(within(screen.getByRole('dialog')).getByText('On Develop')).toBeInTheDocument();
+      expect(
+        within(screen.getByRole('dialog')).getByText('Private / Internal Enterprise')
+      ).toBeInTheDocument();
       expect(await screen.findByTestId('mock-domain-showcase')).toHaveAttribute(
         'data-preset',
         'perimeter-security'

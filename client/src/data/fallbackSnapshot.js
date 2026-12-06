@@ -1,4 +1,4 @@
-export const fallbackProfile = {
+const PROFILE_EN = {
   name: 'Ahmad Hanif Habib Annafi',
   shortName: 'Hanif Annafi',
   handle: 'H4616',
@@ -10,12 +10,22 @@ export const fallbackProfile = {
   whatsappUrl: 'https://wa.me/6282137757978',
   linkedin: 'https://www.linkedin.com/in/habib-annafi',
   github: 'https://github.com/H4616',
-  availability: 'Available for AI / ML Engineer & Software Developer Roles',
+  availability: 'Open to new opportunities',
+  workMode: 'Onsite · Hybrid · Remote',
   summary:
-    'AI / ML Engineer and Software Developer (Node.js & React) holding an S.Kom in Informatics (GPA 3.6) with thesis research on YOLO, Vision Transformer (ViT), and StyleGAN3-ADA. Currently shipping production systems at InJourney Airports – Kacab YIA (SAFIRE & YIA Care) and serving as Backend Engineer & DevOps on the Nawasena AVSEC ecosystem.',
+    'AI / ML Engineer and Software Developer (Node.js & React) holding an S.Kom in Informatics (GPA 3.6) with thesis research on YOLOv8m, Vision Transformer (ViT) Weighted Score Fusion, and StyleGAN3-ADA. Building enterprise aviation systems at InJourney Airports – YIA (SAFIRE & YIA Care) and serving as Backend Engineer & DevOps on the Nawasena AVSEC ecosystem.',
 };
 
-export const fallbackEducation = [
+const PROFILE_ID = {
+  ...PROFILE_EN,
+  degree: 'S.Kom — S1 Informatika',
+  availability: 'Terbuka menerima peluang baru',
+  workMode: 'Onsite · Hybrid · Remote',
+  summary:
+    'AI / ML Engineer dan Software Developer (Node.js & React) lulusan S1 Informatika (S.Kom, IPK 3,6) dengan riset skripsi YOLOv8m, Vision Transformer (ViT) Weighted Score Fusion, dan StyleGAN3-ADA. Berpengalaman membangun sistem operasional bandara di InJourney Airports – YIA (SAFIRE & YIA Care) serta berperan sebagai Backend Engineer & DevOps pada ekosistem Nawasena AVSEC.',
+};
+
+const EDUCATION_EN = [
   {
     id: 'edu-upn-yk',
     institution: 'Universitas Pembangunan Nasional “Veteran” Yogyakarta',
@@ -37,7 +47,18 @@ export const fallbackEducation = [
   },
 ];
 
-export const fallbackSkills = {
+const EDUCATION_ID = [
+  {
+    ...EDUCATION_EN[0],
+    degree: 'S1 Informatika',
+  },
+  {
+    ...EDUCATION_EN[1],
+    degree: 'SMA | Ilmu Pengetahuan Alam (IPA)',
+  },
+];
+
+const SKILLS_EN = {
   roles: [
     {
       id: 'ai-ml',
@@ -47,9 +68,10 @@ export const fallbackSkills = {
       items: [
         'Computer Vision',
         'Machine Learning',
-        'YOLO (Object Detection)',
+        'YOLOv8m',
         'Vision Transformer (ViT)',
-        'StyleGAN3-ADA (Synthetic Data)',
+        'StyleGAN3-ADA',
+        'Weighted Score Fusion',
         'Python',
       ],
     },
@@ -59,11 +81,15 @@ export const fallbackSkills = {
       subtitle:
         'Full-Stack Web Engineering, API Design, Relational Databases & Linux DevOps',
       items: [
-        'RESTful API Architecture',
-        'Full-Stack Web Engineering',
-        'Relational Database (MySQL / PostgreSQL)',
-        'Linux, Docker, Nginx & PM2',
-        'Git & GitHub',
+        'TypeScript',
+        'Next.js 16',
+        'PostgreSQL',
+        'MySQL',
+        'Drizzle ORM',
+        'Docker',
+        'GitHub Actions',
+        'RESTful APIs',
+        'Linux, Nginx & PM2',
       ],
     },
   ],
@@ -73,10 +99,10 @@ export const fallbackSkills = {
       name: 'Node.js',
       role: 'Backend Runtime & API Services',
       highlights: [
-        'Express.js & RESTful APIs',
-        'Authentication & Session Security',
-        'MySQL / PostgreSQL Data Processing',
-        'PM2 Process & Linux Service Management',
+        'Express.js',
+        'Better Auth & Security',
+        'MySQL / PostgreSQL Integration',
+        'PM2 & Linux Service Ops',
       ],
     },
     {
@@ -84,28 +110,66 @@ export const fallbackSkills = {
       name: 'React',
       role: 'Frontend & Interactive 3D Web',
       highlights: [
-        'Vite SPA & Next.js App Architecture',
-        'Operational Admin & Staff Dashboards',
-        'Geolocation & Mapping UI',
-        'Interactive 3D / Three.js Web',
+        'Vite SPA & Next.js 16',
+        'Tailwind CSS',
+        'Three.js / R3F 3D',
+        'Operational Dashboards & Geolocation',
       ],
     },
   ],
 };
 
-export const fallbackExperiences = [
+const SKILLS_ID = {
+  roles: [
+    {
+      ...SKILLS_EN.roles[0],
+      subtitle:
+        'Selaras dengan Skripsi S1: Deteksi Lubang Jalan Menggunakan YOLO dengan Verifikasi Vision Transformer (ViT) Berbasis Data Sintetis StyleGAN3-ADA',
+    },
+    {
+      ...SKILLS_EN.roles[1],
+      subtitle:
+        'Pengembangan Web Full-Stack, Perancangan API, Basis Data Relasional & Linux DevOps',
+    },
+  ],
+  frameworks: [
+    {
+      ...SKILLS_EN.frameworks[0],
+      role: 'Runtime Backend & Layanan API',
+      highlights: [
+        'Express.js',
+        'Better Auth & Keamanan',
+        'Integrasi MySQL / PostgreSQL',
+        'Operasional Layanan PM2 & Linux',
+      ],
+    },
+    {
+      ...SKILLS_EN.frameworks[1],
+      role: 'Frontend & Web 3D Interaktif',
+      highlights: [
+        'Vite SPA & Next.js 16',
+        'Tailwind CSS',
+        'Three.js / R3F 3D',
+        'Dashboard Operasional & Geolokasi',
+      ],
+    },
+  ],
+};
+
+const EXPERIENCES_EN = [
   {
     id: 'exp-nawasena-avsec',
-    organization: 'Nawasena — Airport Security (AVSEC) Ecosystem',
-    period: '2026 – Present (In Progress)',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+    period: '2026 – Present (On Develop)',
+    status: 'On Develop',
     role: 'Backend Engineer & DevOps',
-    location: 'Yogyakarta, Indonesia',
+    location: 'Kulon Progo, D.I Yogyakarta',
     domain: 'Backend & DevOps',
     projectSlug: 'nawasena-avsec-ecosystem',
     highlights: [
-      'Unified Next.js 16 / TypeScript + PostgreSQL (avsec_db) backend with Drizzle ORM and Better Auth (scrypt + timingSafeEqual).',
-      'Operational API routes for logbook, walking-patrol, perimeter, batch approval, and digital signature uploads.',
-      'Multi-stage Dockerfiles (node:22-alpine & node:24-alpine), GitHub Actions CI/CD to GHCR, PostgreSQL dump backups, and Internal Root CA TLS.',
+      'Architected the unified avsec_db backend on Next.js 16 / TypeScript, PostgreSQL, Drizzle ORM, and Better Auth (scrypt + timingSafeEqual).',
+      'Built API routes across 3 integrated AVSEC modules (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) including batch approval and digital signature uploads.',
+      'Implemented multi-stage Dockerfiles (node:22-alpine & node:24-alpine), GitHub Actions CI/CD to GHCR, PostgreSQL dump backups, and Internal Root CA TLS.',
     ],
     techStack: [
       'Node.js',
@@ -120,58 +184,59 @@ export const fallbackExperiences = [
   },
   {
     id: 'exp-injourney-yia',
-    organization: 'InJourney Airports – Kacab YIA',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     period: 'August 2026 – Present',
+    status: 'Live Production',
     role: 'Software Developer Intern',
     location: 'Kulon Progo, D.I Yogyakarta',
     domain: 'Full-Stack',
     projectSlug: 'safire-arff-yia',
     highlights: [
-      'SAFIRE ARFF inspection system (https://safire.yia.co.id/login): Node.js & MySQL REST APIs, React dashboards, and geolocation.',
-      'YIA Care customer complaint portal (https://care.yia.co.id/): React + Vite frontend backed by MySQL yia_complaints schema.',
-      'Linux production deployment using Nginx, PM2, refactoring/testing, and Git/GitHub update automation.',
+      'Delivered the SAFIRE ARFF inspection reporting system (https://safire.yia.co.id/login) with Node.js & MySQL REST APIs, Staff & Admin React dashboards, and geolocation.',
+      'Built the YIA Care customer complaint portal (https://care.yia.co.id/) featuring React + Vite UI, MySQL yia_complaints ticket sequencing, attachments, and status history tracking.',
+      'Operated Linux production servers using Nginx, PM2, code refactoring, functional testing, and automated Git/GitHub updates.',
     ],
     techStack: ['Node.js', 'React', 'Vite', 'MySQL', 'Linux', 'Nginx', 'PM2', 'Git/GitHub'],
   },
   {
     id: 'exp-kkn-duwet',
     organization: 'Community Service Program Duwet Village 2',
-    period: 'December 2024 - January 2025',
+    period: 'December 2024 – January 2025',
     role: 'IoT & Web Developer',
     location: 'Kulon Progo, D.I Yogyakarta',
     domain: 'IoT & Robotics',
     projectSlug: 'duwet-iot-ph-monitoring',
     highlights: [
-      'Led multidisciplinary team delivering village website UI/UX, backend, and production deployment.',
-      'Built IoT water pH monitoring system for catfish farming with real-time Telegram alerts.',
+      'Led a multidisciplinary team delivering the village website UI/UX, backend services, and production deployment.',
+      'Built an IoT water pH monitoring system for catfish farming with real-time Telegram notifications.',
     ],
     techStack: ['IoT', 'Telegram', 'UI/UX'],
   },
   {
     id: 'exp-bangkit-2024-cc',
     organization: 'Bangkit Academy 2024 Batch 2 – Independent Study Program',
-    period: 'September 2024 - January 2025',
+    period: 'September 2024 – January 2025',
     role: 'Cloud Computing Cohort | Dicoding Indonesia',
     location: 'Remote | Indonesia',
     domain: 'Cloud Computing',
     projectSlug: 'telabatik-bangkit-gcp',
     highlights: [
-      'Architected TELABATIK GCP cloud-native backend and REST APIs bridging FE, BE, and ML services.',
-      'Built CI/CD pipelines and evaluated cloud scalability and cost efficiency in a cross-functional capstone.',
+      'Architected the TELABATIK GCP cloud-native backend and REST APIs bridging FE, BE, and ML services.',
+      'Configured CI/CD pipelines and evaluated cloud scalability and cost efficiency in a cross-functional capstone.',
     ],
     techStack: ['GCP', 'REST API', 'CI/CD'],
   },
   {
     id: 'exp-bangkit-2023-md',
     organization: 'Bangkit Academy 2023 Batch 2 – Independent Study Program',
-    period: 'Agustus 2023 – Januari 2024',
-    role: 'Mobile Development | Dicoding Indonesia',
+    period: 'August 2023 – January 2024',
+    role: 'Mobile Development Cohort | Dicoding Indonesia',
     location: 'Remote | Indonesia',
     domain: 'Mobile',
     projectSlug: 'empaq-bangkit-android',
     highlights: [
-      'Built the EMPAQ Android app in Kotlin & Android Studio from Figma UI/UX designs.',
-      'Integrated Android client workflows with backend REST APIs.',
+      'Built the EMPAQ Android app in Kotlin & Android Studio translated from Figma UI/UX prototypes.',
+      'Integrated native Android client workflows with backend REST APIs.',
     ],
     techStack: ['Kotlin', 'Android Studio', 'Figma', 'REST API'],
   },
@@ -179,18 +244,71 @@ export const fallbackExperiences = [
     id: 'exp-gateball-upn',
     organization: 'National Gateball Championship – Special Region of Yogyakarta',
     period: 'November 2022',
-    role: 'Asisten Dosen | UPN Veteran Yogyakarta',
+    role: 'Teaching Assistant (Asisten Dosen) | UPN Veteran Yogyakarta',
     location: 'Sleman, D.I Yogyakarta',
     domain: 'Data Operations',
     projectSlug: null,
     highlights: [
-      'Served as Asisten Dosen representing UPN Veteran Yogyakarta at the National Gateball Championship – DIY.',
+      'Coordinated tournament data entry operators and validated match score integrity representing UPN Veteran Yogyakarta.',
     ],
     techStack: [],
   },
 ];
 
-export const fallbackOrganizations = [
+const EXPERIENCES_ID = [
+  {
+    ...EXPERIENCES_EN[0],
+    period: '2026 – Sekarang (On Develop)',
+    highlights: [
+      'Merancang arsitektur backend terpadu avsec_db berbasis Next.js 16 / TypeScript, PostgreSQL, Drizzle ORM, dan Better Auth (scrypt + timingSafeEqual).',
+      'Membangun API routes untuk 3 modul AVSEC terintegrasi (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) mencakup batch approval serta unggah tanda tangan digital.',
+      'Menyiapkan multi-stage Dockerfile (node:22-alpine & node:24-alpine), GitHub Actions CI/CD ke GHCR, backup dump PostgreSQL, dan Internal Root CA TLS.',
+    ],
+  },
+  {
+    ...EXPERIENCES_EN[1],
+    period: 'Agustus 2026 – Sekarang',
+    highlights: [
+      'Mengembangkan sistem pelaporan inspeksi ARFF SAFIRE (https://safire.yia.co.id/login) dengan REST API Node.js & MySQL, dashboard React Staff & Admin, serta geolokasi.',
+      'Membangun portal keluhan pelanggan YIA Care (https://care.yia.co.id/) dengan antarmuka React + Vite, penomoran tiket MySQL yia_complaints, lampiran, dan pelacakan riwayat status.',
+      'Mengelola server produksi Linux menggunakan Nginx, PM2, refactoring & pengujian kode, serta otomasi pembaruan Git/GitHub.',
+    ],
+  },
+  {
+    ...EXPERIENCES_EN[2],
+    period: 'Desember 2024 – Januari 2025',
+    role: 'Developer IoT & Web',
+    highlights: [
+      'Memimpin tim multidisiplin dalam perancangan UI/UX, backend, dan deployment produksi situs web desa.',
+      'Membangun sistem pemantauan pH air IoT untuk budidaya lele dengan notifikasi real-time ke Telegram.',
+    ],
+  },
+  {
+    ...EXPERIENCES_EN[3],
+    period: 'September 2024 – Januari 2025',
+    highlights: [
+      'Merancang backend cloud-native TELABATIK di GCP beserta REST API yang menghubungkan layanan FE, BE, dan ML.',
+      'Menyiapkan pipeline CI/CD serta mengevaluasi skalabilitas dan efisiensi biaya cloud dalam proyek capstone lintas fungsi.',
+    ],
+  },
+  {
+    ...EXPERIENCES_EN[4],
+    period: 'Agustus 2023 – Januari 2024',
+    highlights: [
+      'Membangun aplikasi Android EMPAQ menggunakan Kotlin & Android Studio dari desain UI/UX Figma.',
+      'Mengintegrasikan alur aplikasi Android native dengan REST API backend.',
+    ],
+  },
+  {
+    ...EXPERIENCES_EN[5],
+    role: 'Asisten Dosen | UPN Veteran Yogyakarta',
+    highlights: [
+      'Mengoordinasikan tim entri data turnamen dan memvalidasi integritas data pertandingan mewakili UPN Veteran Yogyakarta.',
+    ],
+  },
+];
+
+const ORGANIZATIONS_EN = [
   {
     id: 'org-ksl',
     organization: 'Linux Study Group (KSL)',
@@ -203,7 +321,7 @@ export const fallbackOrganizations = [
   {
     id: 'org-ruvy',
     organization: 'Robotics Study Group (RUVY)',
-    period: 'Juli 2023 – May 2024',
+    period: 'July 2023 – May 2024',
     role: 'Wheel Robot Division Member',
     location: 'Sleman, D.I Yogyakarta',
     projectSlug: 'ruvy-wheel-robot',
@@ -212,42 +330,61 @@ export const fallbackOrganizations = [
   },
 ];
 
-export const fallbackProjects = [
+const ORGANIZATIONS_ID = [
+  {
+    ...ORGANIZATIONS_EN[0],
+    period: 'Juni 2023 – Mei 2024',
+    role: 'Hubungan Masyarakat (Public Relations)',
+    summary:
+      'Mengoordinasikan rekrutmen anggota, onboarding, pelatihan teknis Linux rutin, serta komunikasi pembicara dan peserta di UPN “Veteran” Yogyakarta.',
+  },
+  {
+    ...ORGANIZATIONS_EN[1],
+    period: 'Juli 2023 – Mei 2024',
+    role: 'Anggota Divisi Robot Roda',
+    summary:
+      'Berkolaborasi membangun platform robot beroda berbasis mikrokontroler, mengintegrasikan sensor, modul kontrol, dan pengujian aktuator.',
+  },
+];
+
+const PROJECTS_EN = [
   {
     id: 'proj-safire-arff-yia',
     slug: 'safire-arff-yia',
     repoLabel: 'Project_Magang_Kemenaker_YIA',
     featured: true,
+    status: 'Live Production',
+    enterpriseAccess: 'private-internal',
     title: 'SAFIRE (ARFF YIA) — Airport Rescue & Fire Fighting System',
     subtitle:
-      'ARFF inspection reporting & monitoring system with geolocation and Linux/Nginx/PM2 deployment.',
+      'ARFF inspection reporting & monitoring system with Staff & Admin dashboards, geolocation verification, and Linux/Nginx/PM2 deployment.',
     category: 'fullstack',
     period: 'August 2026 – Present',
     role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Kacab YIA',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     summary:
-      'Production ARFF inspection reporting and monitoring web platform for Yogyakarta International Airport (YIA). Built with Node.js & MySQL REST APIs, React dashboards, geolocation verification, and automated Linux/Nginx/PM2 delivery.',
+      'Production ARFF inspection reporting and monitoring platform serving YIA operations. Combines Node.js & MySQL REST APIs with Staff & Admin React dashboards, geolocation verification, and automated Linux/Nginx/PM2 deployment.',
     problem:
-      'ARFF readiness inspections require structured, location-verified digital reporting and centralized operational monitoring.',
+      'ARFF readiness inspections require structured, location-verified digital reporting and centralized operational visibility across Staff and Admin workflows.',
     solution:
-      'Developed refactored & tested Node.js + MySQL REST APIs paired with React dashboards, geolocation capture, and Linux + Nginx + PM2 production automation via Git/GitHub.',
+      'Developed refactored and tested Node.js + MySQL REST APIs powering Staff & Admin React dashboards with geolocation capture and automated Linux + Nginx + PM2 delivery via Git/GitHub.',
     architectureHighlights: [
-      'Node.js REST APIs backed by relational MySQL inspection records.',
-      'React operational dashboard with field geolocation capture.',
-      'Linux + Nginx + PM2 production stack with Git/GitHub update automation.',
+      'Node.js REST APIs backed by relational MySQL persistence for ARFF inspection workflows.',
+      'Dedicated Staff & Admin React dashboards with field geolocation verification.',
+      'Linux + Nginx + PM2 production stack with automated Git/GitHub updates.',
     ],
     impactMetrics: [
-      'Live at safire.yia.co.id (Linux + Nginx + PM2)',
-      'Geolocation-verified ARFF inspection reporting',
-      'Refactored & tested Node.js/MySQL REST APIs',
+      'Live production at safire.yia.co.id (Linux + Nginx + PM2)',
+      'Staff & Admin dashboards with geolocation verification',
+      'Refactored & tested Node.js / MySQL REST APIs',
     ],
     financialImpact: {
-      headline: 'Digitalisasi Inspeksi ARFF & Otomasi Server Mandiri',
+      headline: 'Digitalized ARFF Compliance & Self-Hosted Server Efficiency',
       summary:
-        'Menekan biaya administrasi manual dan risiko downtime rilis melalui pelaporan terverifikasi geolokasi serta otomasi deploy Linux/Nginx/PM2.',
+        'Eliminates manual paper logging overhead and reduces release downtime through geolocation-verified reporting and automated Linux/Nginx/PM2 deployment.',
       levers: [
-        'Arsip inspeksi terpusat mengurangi duplikasi data dan risiko kehilangan formulir fisik.',
-        'Stack mandiri Linux + Nginx + PM2 dengan update Git/GitHub menekan biaya lisensi tambahan.',
+        'Centralized digital inspection logs prevent duplicate entries and lost physical records.',
+        'Self-hosted Linux + Nginx + PM2 operations with Git/GitHub automation avoid recurring third-party hosting fees.',
       ],
     },
     techStack: ['Node.js', 'MySQL', 'React', 'Linux', 'Nginx', 'PM2', 'Git/GitHub'],
@@ -261,36 +398,38 @@ export const fallbackProjects = [
     slug: 'yia-care-complaints',
     repoLabel: 'Customer_Complain_Form',
     featured: true,
-    title: 'YIA Care — Formulir Keluhan & Aspirasi Pelanggan YIA',
+    status: 'Live Production',
+    enterpriseAccess: 'private-internal',
+    title: 'YIA Care — Customer Complaint & Aspiration Portal',
     subtitle:
-      'Public passenger complaint portal built with React + Vite and the MySQL yia_complaints schema.',
+      'Public passenger complaint portal featuring ticket sequencing, attachments, and status history tracking on React + Vite and MySQL yia_complaints.',
     category: 'fullstack',
     period: 'August 2026 – Present',
     role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Kacab YIA',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     summary:
-      'Live passenger complaint and aspiration intake portal for YIA. Combines a lightweight React + Vite interface with REST API persistence into the MySQL yia_complaints schema.',
+      'Live passenger complaint and aspiration intake portal for YIA. Combines a fast React + Vite interface with REST API persistence into the MySQL yia_complaints schema supporting ticket sequencing, file attachments, and status history tracking.',
     problem:
-      'Passenger service feedback needs a fast, accessible digital intake channel so reports are logged consistently.',
+      'Passenger service feedback needs a responsive intake channel with traceable ticket numbering, supporting evidence attachments, and clear resolution history.',
     solution:
-      'Built the React + Vite customer complaint form connected via REST API to the structured MySQL yia_complaints schema.',
+      'Built the React + Vite portal integrated via REST API with the MySQL yia_complaints schema for ticket sequencing, attachment handling, and status history tracking.',
     architectureHighlights: [
-      'Responsive React + Vite complaint & aspiration form UI.',
-      'Structured relational persistence in MySQL yia_complaints schema.',
-      'REST API submission pipeline for airport service intake.',
+      'Responsive React + Vite passenger intake UI for rapid mobile submission.',
+      'MySQL yia_complaints relational schema with ticket sequencing, attachments, and status history tracking.',
+      'REST API submission pipeline connecting public intake directly to customer service logs.',
     ],
     impactMetrics: [
       'Live public portal at care.yia.co.id',
-      'Structured MySQL yia_complaints data schema',
-      'Fast React + Vite submission UX',
+      'Ticket sequencing, attachments & status history tracking',
+      'Structured MySQL yia_complaints schema',
     ],
     financialImpact: {
-      headline: 'Triase Keluhan Terstruktur untuk Efisiensi Layanan Penumpang',
+      headline: 'Structured Complaint Triage for Passenger Service Efficiency',
       summary:
-        'Menyatukan alur keluhan penumpang ke skema MySQL yia_complaints untuk menekan beban rekapitulasi manual lintas unit layanan.',
+        'Consolidates passenger feedback into the MySQL yia_complaints schema with automated ticket sequencing and status history, cutting manual triage overhead across airport service units.',
       levers: [
-        'Penyimpanan terstruktur di yia_complaints mempercepat triase tanpa pencatatan ulang manual.',
-        'Frontend React + Vite yang ringan memudahkan akses langsung dari perangkat penumpang.',
+        'Automated ticket sequencing and status history speed up triage without manual re-entry.',
+        'Lightweight React + Vite frontend simplifies direct mobile submission with evidence attachments.',
       ],
     },
     techStack: ['React', 'Vite', 'MySQL', 'REST API'],
@@ -304,37 +443,38 @@ export const fallbackProjects = [
     slug: 'nawasena-avsec-ecosystem',
     repoLabel: 'nawasena',
     featured: true,
+    status: 'On Develop',
+    enterpriseAccess: 'private-internal',
     title: 'Nawasena — Integrated Airport Security (AVSEC) Ecosystem',
     subtitle:
-      'Next.js 16 / TypeScript & PostgreSQL (avsec_db) backend with Drizzle ORM, Better Auth, Docker CI/CD, and Internal Root CA TLS.',
+      'Unified 3-module AVSEC backend (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) on Next.js 16, PostgreSQL (avsec_db), Drizzle ORM, Better Auth, and Docker CI/CD.',
     category: 'fullstack',
-    period: '2026 – Present (In Progress)',
+    period: '2026 – Present (On Develop)',
     role: 'Backend Engineer & DevOps',
-    organization: 'Nawasena — Airport Security (AVSEC) Ecosystem',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     summary:
-      'Unified Airport Security (AVSEC) backend and DevOps platform running on Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, and Better Auth. Automates delivery via multi-stage Docker builds, GHCR CI/CD, PostgreSQL dump backups, and Internal Root CA TLS.',
+      'Integrated 3-module Airport Security (AVSEC) ecosystem uniting Portal SSO, APRS Perimeter, and e-Logbook & Walking Patrol on Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, and Better Auth. Automated via multi-stage Docker builds, GHCR CI/CD, PostgreSQL dump backups, and Internal Root CA TLS.',
     problem:
-      'AVSEC logbooks, walking patrols, perimeter checks, batch approvals, and digital signatures require strict auth integrity, auditability, and isolated self-hosted deployment.',
+      'Airport security operations across Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol, batch approvals, and digital signatures require strict authentication security, unified auditability, and self-hosted deployment.',
     solution:
-      'Engineered unified Drizzle ORM + Better Auth (scrypt + timingSafeEqual) API routes paired with multi-stage Dockerfiles (node:22-alpine & node:24-alpine), GitHub Actions to GHCR, PostgreSQL backups, and Nawasena AVSEC Internal Root CA TLS.',
+      'Engineered unified Drizzle ORM + Better Auth (scrypt + timingSafeEqual) API routes across all 3 AVSEC modules paired with multi-stage Dockerfiles (node:22-alpine & node:24-alpine), GitHub Actions CI/CD to GHCR, PostgreSQL dump backups, and Nawasena AVSEC Internal Root CA TLS.',
     architectureHighlights: [
-      'Unified Next.js 16 / TypeScript + PostgreSQL (avsec_db) backend via Drizzle ORM.',
-      'Better Auth security (scrypt + timingSafeEqual) for logbook, patrol, perimeter, batch approval & signature uploads.',
-      'Multi-stage Docker CI/CD to GHCR, PostgreSQL dump backups, and Internal Root CA TLS.',
+      'Unified PostgreSQL (avsec_db) + Drizzle ORM backend serving Portal SSO, APRS Perimeter, and e-Logbook & Walking Patrol.',
+      'Hardened Better Auth (scrypt + timingSafeEqual) securing batch approval workflows and digital signature uploads.',
+      'Multi-stage Docker CI/CD to GHCR, automated PostgreSQL dump backups, and Internal Root CA TLS.',
     ],
     impactMetrics: [
-      'Unified PostgreSQL (avsec_db) + Drizzle ORM backend',
+      '3 integrated AVSEC modules on unified avsec_db',
       'Better Auth (scrypt + timingSafeEqual) & signature uploads',
       'Docker GHCR CI/CD, DB backups & Internal Root CA TLS',
     ],
     financialImpact: {
-      headline: 'Konsolidasi Sistem Keamanan & Infrastruktur TLS/Container Mandiri',
+      headline: 'Consolidated Security Modules & Self-Hosted TLS/Container Infrastructure',
       summary:
-        'Menggabungkan modul patroli, logbook, approval, dan keamanan TLS internal dalam satu platform self-hosted tanpa ketergantungan lisensi eksternal berulang.',
+        'Unifies 3 operational AVSEC modules, batch approval, and internal TLS trust into one self-hosted platform without recurring external license dependencies.',
       levers: [
-        'Digitalisasi logbook, batch-approval, dan tanda tangan digital memangkas administrasi kertas patroli.',
-        'CI/CD GHCR, multi-stage Docker, dan dump backup PostgreSQL menekan risiko error rilis dan biaya pemulihan.',
-        'Nawasena AVSEC Internal Root CA mengamankan TLS jaringan internal tanpa biaya sertifikat komersial.',
+        'Digital logbooks, batch approvals, and signature uploads eliminate manual patrol paperwork overhead.',
+        'Multi-stage Docker CI/CD to GHCR, PostgreSQL dump backups, and Internal Root CA reduce deployment error and commercial certificate costs.',
       ],
     },
     techStack: [
@@ -355,50 +495,47 @@ export const fallbackProjects = [
     id: 'proj-pothole-yolo-vit',
     slug: 'pothole-yolo-vit-stylegan3',
     featured: true,
-    title: 'Hybrid Pothole Detection (StyleGAN3-ADA + YOLO + ViT)',
+    title: 'Hybrid Pothole Detection (YOLOv8m + ViT Fusion + StyleGAN3-ADA)',
     subtitle:
-      'Computer Vision pipeline combining StyleGAN3-ADA synthetic data, YOLO localization, and ViT verification.',
+      'Computer Vision pipeline combining StyleGAN3-ADA synthetic augmentation, YOLOv8m localization, and Vision Transformer (ViT) Weighted Score Fusion.',
     category: 'ai-cv',
     period: '2021 - 2026',
     role: 'Informatics Undergraduate Researcher (S.Kom Thesis)',
     organization: 'Universitas Pembangunan Nasional “Veteran” Yogyakarta',
     summary:
-      'S.Kom Informatics undergraduate thesis combining StyleGAN3-ADA synthetic pothole generation with YOLO candidate localization and Vision Transformer (ViT) verification to reduce visual false positives.',
+      'S.Kom Informatics undergraduate thesis combining StyleGAN3-ADA synthetic pothole generation with YOLOv8m candidate localization and Vision Transformer (ViT) Weighted Score Fusion (grid-searched α, τ_f, IoU NMS) to suppress visual false positives.',
     problem:
-      'Road pothole datasets face scarce class diversity and false positives from shadows or asphalt patches.',
+      'Road pothole datasets face scarce class diversity and false positives from road shadows or asphalt patches.',
     solution:
-      'Combined StyleGAN3-ADA synthetic training augmentation, real-time YOLO bounding-box detection, and ViT patch verification.',
+      'Combined StyleGAN3-ADA synthetic training augmentation, real-time YOLOv8m bounding-box detection, and ViT patch verification via weighted score fusion.',
     architectureHighlights: [
-      'StyleGAN3-ADA synthetic pothole generation for training augmentation.',
-      'YOLO detector for fast spatial candidate localization.',
-      'Vision Transformer (ViT) verification filtering non-pothole artifacts.',
+      'StyleGAN3-ADA synthetic pothole generation for minority-class training augmentation.',
+      'YOLOv8m detector for fast spatial candidate localization.',
+      'Vision Transformer (ViT) Weighted Score Fusion (α, τ_f, IoU NMS) filtering non-pothole artifacts.',
     ],
     impactMetrics: [
-      'Pipeline: StyleGAN3-ADA -> YOLO -> ViT',
-      'S.Kom Informatics thesis at UPN "Veteran" Yogyakarta',
-      'GPA 3.6 (2021 - 2026)',
+      'YOLOv8m mAP@0.5 +27.4% & mAP@0.5–0.95 +55.0% with synthetic + real fusion',
+      'ViT Verification Accuracy +8.49% & F1-Score +8.19%',
+      'YOLOv8m–ViT Weighted Score Fusion mAP@0.5 +39.9%',
     ],
     financialImpact: {
-      headline: 'Efisiensi Anotasi Dataset & Mitigasi Inspeksi Palsu',
+      headline: 'Dataset Annotation Efficiency & Reduced False Road-Inspection Dispatch',
       summary:
-        'Data sintetis StyleGAN3-ADA dan verifikasi ViT menekan kebutuhan anotasi manual serta mencegah biaya tindak lanjut inspeksi akibat deteksi palsu.',
+        'StyleGAN3-ADA synthetic samples and ViT Weighted Score Fusion reduce manual field labeling costs and prevent wasted maintenance crew dispatches caused by false-positive alerts.',
       levers: [
-        'Augmentasi StyleGAN3-ADA mengurangi biaya pengumpulan dan pelabelan manual sampel kerusakan langka.',
-        'Verifikasi ViT menyaring bayangan/tambalan agar tim lapangan fokus pada kerusakan jalan nyata.',
+        'StyleGAN3-ADA synthesis minimizes repeated field survey trips and manual labeling of rare pothole conditions.',
+        'ViT verification filters shadows and tar patches so road crews focus strictly on real defects.',
       ],
     },
     techStack: [
       'Python',
-      'Computer Vision',
-      'Machine Learning',
-      'YOLO',
+      'YOLOv8m',
       'Vision Transformer (ViT)',
       'StyleGAN3-ADA',
+      'Weighted Score Fusion',
     ],
     scenePreset: 'cv-pothole',
-    links: {
-      github: 'https://github.com/H4616',
-    },
+    links: {},
   },
   {
     id: 'proj-telabatik-gcp',
@@ -408,7 +545,7 @@ export const fallbackProjects = [
     subtitle:
       'Google Cloud Platform REST API hub connecting Frontend, Backend, and Machine Learning services.',
     category: 'cloud',
-    period: 'September 2024 - January 2025',
+    period: 'September 2024 – January 2025',
     role: 'Cloud Computing Cohort',
     organization: 'Bangkit Academy 2024 Batch 2 – Dicoding Indonesia',
     summary:
@@ -428,19 +565,17 @@ export const fallbackProjects = [
       'Cloud scalability & cost evaluation',
     ],
     financialImpact: {
-      headline: 'Pengendalian Biaya Cloud & Efisiensi Integrasi Lintas Tim',
+      headline: 'Cloud Cost Control & Cross-Team Integration Efficiency',
       summary:
-        'Evaluasi skalabilitas dan biaya cloud di GCP membantu mencegah pemborosan resource selama integrasi layanan FE, BE, dan ML.',
+        'Scalability and cost evaluations on GCP help prevent resource over-provisioning while CI/CD automation accelerates multi-team delivery.',
       levers: [
-        'Evaluasi biaya komputasi mencegah over-provisioning layanan GCP.',
-        'Pipeline CI/CD mempercepat integrasi antar-tim dan memangkas waktu debugging manual.',
+        'Compute cost evaluation prevents GCP resource over-provisioning.',
+        'CI/CD pipelines reduce manual integration and debugging overhead across FE, BE, and ML teams.',
       ],
     },
     techStack: ['GCP', 'REST API', 'CI/CD'],
     scenePreset: 'cloud-mesh',
-    links: {
-      github: 'https://github.com/H4616',
-    },
+    links: {},
   },
   {
     id: 'proj-duwet-iot-ph',
@@ -450,7 +585,7 @@ export const fallbackProjects = [
     subtitle:
       'Real-time IoT water pH monitoring with Telegram alerts alongside a production village website.',
     category: 'iot',
-    period: 'December 2024 - January 2025',
+    period: 'December 2024 – January 2025',
     role: 'IoT & Web Developer',
     organization: 'Community Service Program Duwet Village 2',
     summary:
@@ -470,19 +605,17 @@ export const fallbackProjects = [
       'Led multidisciplinary team',
     ],
     financialImpact: {
-      headline: 'Mitigasi Risiko Kualitas Air Tanpa Biaya Kanal Notifikasi Berbayar',
+      headline: 'Water Quality Risk Mitigation Without Paid Notification Gateways',
       summary:
-        'Mengirim peringatan pH air real-time via Telegram dan mengelola portal desa mandiri tanpa ketergantungan gateway SMS berbayar.',
+        'Delivers real-time pH alerts via Telegram bots and hosts a self-managed village portal without recurring SMS gateway fees.',
       levers: [
-        'Peringatan dini pH via Telegram membantu mencegah risiko kerugian panen budidaya lele.',
-        'Kanal bot Telegram menggantikan biaya langganan layanan SMS/notifikasi berbayar.',
+        'Early pH alerts via Telegram help prevent aquaculture harvest loss.',
+        'Telegram bot integration replaces paid SMS or push notification services.',
       ],
     },
     techStack: ['IoT', 'Telegram', 'UI/UX'],
     scenePreset: 'iot-sensor',
-    links: {
-      github: 'https://github.com/H4616',
-    },
+    links: {},
   },
   {
     id: 'proj-empaq-android',
@@ -492,7 +625,7 @@ export const fallbackProjects = [
     subtitle:
       'Native Android application designed in Figma and built in Kotlin with REST API integration.',
     category: 'mobile',
-    period: 'Agustus 2023 – Januari 2024',
+    period: 'August 2023 – January 2024',
     role: 'Mobile Development | Dicoding Indonesia',
     organization: 'Bangkit Academy 2023 Batch 2 – Independent Study Program',
     summary:
@@ -512,19 +645,17 @@ export const fallbackProjects = [
       'Bangkit Academy 2023 Batch 2 project',
     ],
     financialImpact: {
-      headline: 'Validasi Awal Figma untuk Menekan Revisi Implementasi Mobile',
+      headline: 'Early Figma Validation Reducing Mobile Rework',
       summary:
-        'Prototipe Figma dan pemisahan integrasi REST API meminimalkan pengerjaan ulang antarmuka selama pengembangan aplikasi Android.',
+        'Validating Figma prototypes and decoupled REST API contracts prior to Kotlin implementation reduces UI rework across iterations.',
       levers: [
-        'Validasi desain di Figma sebelum implementasi Kotlin mengurangi biaya revisi UI.',
-        'Klien REST API terstandar memudahkan pemeliharaan saat skema backend berkembang.',
+        'Upfront Figma design validation minimizes layout revision costs.',
+        'Standardized REST API client simplifies maintenance as backend schemas evolve.',
       ],
     },
     techStack: ['Kotlin', 'Android Studio', 'Figma', 'REST API'],
     scenePreset: 'mobile-node',
-    links: {
-      github: 'https://github.com/H4616',
-    },
+    links: {},
   },
   {
     id: 'proj-ruvy-wheel-robot',
@@ -534,7 +665,7 @@ export const fallbackProjects = [
     subtitle:
       'Wheel Robot Division work inside Robotics Study Group (RUVY) at UPN Veteran Yogyakarta.',
     category: 'iot',
-    period: 'Juli 2023 – May 2024',
+    period: 'July 2023 – May 2024',
     role: 'Wheel Robot Division Member',
     organization: 'Robotics Study Group (RUVY)',
     summary:
@@ -542,7 +673,7 @@ export const fallbackProjects = [
     problem:
       'Building practical wheeled robotics skills across hardware integration and IoT control.',
     solution:
-      'Contributed within the RUVY Wheel Robot Division in Sleman, D.I Yogyakarta from Juli 2023 to May 2024.',
+      'Contributed within the RUVY Wheel Robot Division in Sleman, D.I Yogyakarta from July 2023 to May 2024.',
     architectureHighlights: [
       'Wheel Robot Division collaboration in Robotics Study Group (RUVY).',
       'Applied IoT and robotics hardware-software practices.',
@@ -552,6 +683,201 @@ export const fallbackProjects = [
       'Applied IoT & robotics collaboration in Sleman, DIY',
     ],
     financialImpact: {
+      headline: 'Community-Driven Modular Robotics Prototyping',
+      summary:
+        'RUVY Wheel Robot Division collaboration supports modular component reuse and cost-effective hardware experimentation.',
+      levers: [
+        'Modular prototyping supports component reuse across research iterations.',
+        'Campus robotics research reduces reliance on proprietary commercial kits.',
+      ],
+    },
+    techStack: ['IoT', 'Robotics'],
+    scenePreset: 'robotics-rover',
+    links: {},
+  },
+];
+
+const PROJECTS_ID = [
+  {
+    ...PROJECTS_EN[0],
+    title: 'SAFIRE (ARFF YIA) — Sistem Pelaporan & Monitoring ARFF',
+    subtitle:
+      'Sistem pelaporan dan monitoring inspeksi ARFF dengan dashboard Staff & Admin, verifikasi geolokasi, serta deployment Linux/Nginx/PM2.',
+    period: 'Agustus 2026 – Sekarang',
+    summary:
+      'Platform produksi pelaporan dan monitoring inspeksi ARFF untuk operasional YIA. Menggabungkan REST API Node.js & MySQL dengan dashboard React Staff & Admin, verifikasi geolokasi, dan otomasi deployment Linux/Nginx/PM2.',
+    problem:
+      'Inspeksi kesiapan ARFF membutuhkan pencatatan digital terstruktur yang terverifikasi lokasi serta visibilitas terpusat di sisi Staff dan Admin.',
+    solution:
+      'Mengembangkan REST API Node.js + MySQL yang telah direfaktor dan diuji bersama dashboard React Staff & Admin, geolokasi lapangan, dan otomasi rilis Linux + Nginx + PM2 via Git/GitHub.',
+    architectureHighlights: [
+      'REST API Node.js dengan basis data relasional MySQL untuk alur inspeksi ARFF.',
+      'Dashboard React terpisah untuk Staff & Admin dengan verifikasi geolokasi.',
+      'Stack produksi Linux + Nginx + PM2 dengan otomasi pembaruan Git/GitHub.',
+    ],
+    impactMetrics: [
+      'Produksi live di safire.yia.co.id (Linux + Nginx + PM2)',
+      'Dashboard Staff & Admin dengan verifikasi geolokasi',
+      'REST API Node.js / MySQL ter-refaktor & teruji',
+    ],
+    financialImpact: {
+      headline: 'Digitalisasi Kepatuhan Inspeksi ARFF & Efisiensi Server Mandiri',
+      summary:
+        'Menekan beban administrasi manual dan risiko downtime rilis melalui pelaporan terverifikasi geolokasi serta otomasi deploy Linux/Nginx/PM2.',
+      levers: [
+        'Arsip inspeksi terpusat mengurangi duplikasi data dan risiko kehilangan formulir fisik.',
+        'Operasional mandiri Linux + Nginx + PM2 dengan update Git/GitHub menekan biaya lisensi tambahan.',
+      ],
+    },
+  },
+  {
+    ...PROJECTS_EN[1],
+    title: 'YIA Care — Formulir Keluhan & Aspirasi Pelanggan YIA',
+    subtitle:
+      'Portal publik keluhan pelanggan dengan penomoran tiket, lampiran, dan riwayat status di atas React + Vite dan MySQL yia_complaints.',
+    period: 'Agustus 2026 – Sekarang',
+    summary:
+      'Portal aktif penerimaan keluhan dan aspirasi penumpang YIA. Menggabungkan antarmuka React + Vite yang cepat dengan REST API ke skema MySQL yia_complaints untuk penomoran tiket, lampiran berkas, dan pelacakan riwayat status.',
+    problem:
+      'Masukan layanan penumpang memerlukan kanal pelaporan yang responsif dengan penomoran tiket terlacak, lampiran bukti, dan riwayat penanganan yang jelas.',
+    solution:
+      'Membangun portal React + Vite yang terintegrasi melalui REST API ke skema MySQL yia_complaints untuk penomoran tiket, lampiran, dan pelacakan riwayat status.',
+    architectureHighlights: [
+      'Antarmuka React + Vite yang responsif untuk pengisian cepat dari perangkat penumpang.',
+      'Skema relasional MySQL yia_complaints dengan penomoran tiket, lampiran, dan riwayat status.',
+      'Pipeline REST API yang menghubungkan laporan publik langsung ke log layanan pelanggan.',
+    ],
+    impactMetrics: [
+      'Portal publik live di care.yia.co.id',
+      'Penomoran tiket, lampiran & pelacakan riwayat status',
+      'Skema terstruktur MySQL yia_complaints',
+    ],
+    financialImpact: {
+      headline: 'Triase Keluhan Terstruktur untuk Efisiensi Layanan Penumpang',
+      summary:
+        'Menyatukan alur keluhan penumpang ke skema MySQL yia_complaints dengan penomoran tiket dan riwayat status otomatis guna menekan beban rekapitulasi manual.',
+      levers: [
+        'Penomoran tiket dan riwayat status otomatis mempercepat triase tanpa pencatatan ulang manual.',
+        'Frontend React + Vite yang ringkas memudahkan pelanggan melampirkan bukti langsung dari ponsel.',
+      ],
+    },
+  },
+  {
+    ...PROJECTS_EN[2],
+    title: 'Nawasena — Ekosistem Terpadu Keamanan Bandara (AVSEC)',
+    subtitle:
+      'Backend terpadu 3 modul AVSEC (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) berbasis Next.js 16, PostgreSQL (avsec_db), Drizzle ORM, Better Auth, dan Docker CI/CD.',
+    period: '2026 – Sekarang (On Develop)',
+    summary:
+      'Ekosistem terpadu keamanan bandara (AVSEC) dengan 3 modul utama: Portal SSO, APRS Perimeter, serta e-Logbook & Walking Patrol di atas Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, dan Better Auth. Dilengkapi multi-stage Docker, GHCR CI/CD, backup dump PostgreSQL, dan Internal Root CA TLS.',
+    problem:
+      'Operasional keamanan bandara lintas Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol, batch approval, dan tanda tangan digital membutuhkan integritas autentikasi, audit terpusat, dan deployment mandiri.',
+    solution:
+      'Membangun API routes terpadu berbasis Drizzle ORM + Better Auth (scrypt + timingSafeEqual) untuk 3 modul AVSEC, dipadukan multi-stage Dockerfile (node:22-alpine & node:24-alpine), GitHub Actions ke GHCR, backup PostgreSQL, dan Nawasena AVSEC Internal Root CA TLS.',
+    architectureHighlights: [
+      'Backend PostgreSQL (avsec_db) + Drizzle ORM terpadu untuk Portal SSO, APRS Perimeter, serta e-Logbook & Walking Patrol.',
+      'Keamanan Better Auth (scrypt + timingSafeEqual) untuk alur batch approval dan unggah tanda tangan digital.',
+      'Multi-stage Docker CI/CD ke GHCR, backup dump PostgreSQL otomatis, dan Internal Root CA TLS.',
+    ],
+    impactMetrics: [
+      '3 modul AVSEC terintegrasi di atas satu avsec_db',
+      'Better Auth (scrypt + timingSafeEqual) & tanda tangan digital',
+      'Docker GHCR CI/CD, backup DB & Internal Root CA TLS',
+    ],
+    financialImpact: {
+      headline: 'Konsolidasi 3 Modul Keamanan & Infrastruktur TLS/Container Mandiri',
+      summary:
+        'Menggabungkan 3 modul AVSEC, batch approval, dan sertifikat TLS internal dalam satu platform self-hosted tanpa ketergantungan lisensi eksternal berulang.',
+      levers: [
+        'Digitalisasi logbook, batch-approval, dan tanda tangan digital memangkas administrasi kertas patroli.',
+        'CI/CD GHCR, multi-stage Docker, dump backup PostgreSQL, dan Internal Root CA menekan risiko error rilis serta biaya sertifikat komersial.',
+      ],
+    },
+  },
+  {
+    ...PROJECTS_EN[3],
+    title: 'Deteksi Lubang Jalan Hibrida (YOLOv8m + ViT Fusion + StyleGAN3-ADA)',
+    subtitle:
+      'Pipeline Computer Vision yang memadukan augmentasi sintetis StyleGAN3-ADA, lokalisasi YOLOv8m, dan Vision Transformer (ViT) Weighted Score Fusion.',
+    summary:
+      'Skripsi S1 Informatika yang memadukan generasi citra sintetis StyleGAN3-ADA dengan lokalisasi kandidat YOLOv8m serta verifikasi Vision Transformer (ViT) Weighted Score Fusion (grid search α, τ_f, IoU NMS) untuk menekan false positive.',
+    problem:
+      'Dataset lubang jalan sering kekurangan variasi kelas minoritas dan rentan false positive akibat bayangan jalan maupun tambalan aspal.',
+    solution:
+      'Menggabungkan augmentasi data latih sintetis StyleGAN3-ADA, deteksi bounding box real-time YOLOv8m, dan verifikasi patch ViT berbasis weighted score fusion.',
+    architectureHighlights: [
+      'Generasi lubang jalan sintetis StyleGAN3-ADA untuk augmentasi kelas minoritas.',
+      'Detektor YOLOv8m untuk lokalisasi kandidat spasial secara cepat.',
+      'Vision Transformer (ViT) Weighted Score Fusion (α, τ_f, IoU NMS) menyaring artefak non-lubang.',
+    ],
+    impactMetrics: [
+      'YOLOv8m mAP@0.5 +27.4% & mAP@0.5–0.95 +55.0% dengan fusi sintetis + asli',
+      'Akurasi Verifikasi ViT +8.49% & F1-Score +8.19%',
+      'Fusi YOLOv8m–ViT Weighted Score Fusion mAP@0.5 +39.9%',
+    ],
+    financialImpact: {
+      headline: 'Efisiensi Anotasi Dataset & Mitigasi Inspeksi Palsu',
+      summary:
+        'Data sintetis StyleGAN3-ADA dan verifikasi ViT Weighted Score Fusion menekan kebutuhan anotasi manual serta mencegah biaya tindak lanjut tim lapangan akibat deteksi palsu.',
+      levers: [
+        'Augmentasi StyleGAN3-ADA mengurangi biaya survei ulang dan pelabelan manual sampel langka.',
+        'Verifikasi ViT menyaring bayangan/tambalan agar tim perbaikan fokus pada kerusakan jalan nyata.',
+      ],
+    },
+  },
+  {
+    ...PROJECTS_EN[4],
+    period: 'September 2024 – Januari 2025',
+    summary:
+      'Backend cloud-native GCP pada Bangkit Academy 2024 Batch 2 yang menghubungkan layanan FE, BE, dan ML melalui REST API terpadu dan pipeline CI/CD.',
+    financialImpact: {
+      headline: 'Pengendalian Biaya Cloud & Efisiensi Integrasi Lintas Tim',
+      summary:
+        'Evaluasi skalabilitas dan biaya cloud di GCP membantu mencegah pemborosan resource selama integrasi layanan FE, BE, dan ML.',
+      levers: [
+        'Evaluasi biaya komputasi mencegah over-provisioning layanan GCP.',
+        'Pipeline CI/CD mempercepat integrasi antar-tim dan memangkas waktu debugging manual.',
+      ],
+    },
+  },
+  {
+    ...PROJECTS_EN[5],
+    period: 'Desember 2024 – Januari 2025',
+    role: 'Developer IoT & Web',
+    summary:
+      'Proyek KKN multidisiplin yang menggabungkan sistem pemantauan pH air budidaya lele berbasis IoT dengan notifikasi Telegram real-time serta situs web produksi desa.',
+    financialImpact: {
+      headline: 'Mitigasi Risiko Kualitas Air Tanpa Biaya Kanal Notifikasi Berbayar',
+      summary:
+        'Mengirim peringatan pH air real-time via Telegram dan mengelola portal desa mandiri tanpa ketergantungan gateway SMS berbayar.',
+      levers: [
+        'Peringatan dini pH via Telegram membantu mencegah risiko kerugian panen budidaya lele.',
+        'Kanal bot Telegram menggantikan biaya langganan layanan SMS/notifikasi berbayar.',
+      ],
+    },
+  },
+  {
+    ...PROJECTS_EN[6],
+    period: 'Agustus 2023 – Januari 2024',
+    summary:
+      'Aplikasi Android Kotlin native yang dikembangkan pada Bangkit Academy 2023 Batch 2 dengan menerjemahkan prototipe Figma ke layar mobile terhubung REST API.',
+    financialImpact: {
+      headline: 'Validasi Awal Figma untuk Menekan Revisi Implementasi Mobile',
+      summary:
+        'Prototipe Figma dan pemisahan integrasi REST API meminimalkan pengerjaan ulang antarmuka selama pengembangan aplikasi Android.',
+      levers: [
+        'Validasi desain di Figma sebelum implementasi Kotlin mengurangi biaya revisi UI.',
+        'Klien REST API terstandar memudahkan pemeliharaan saat skema backend berkembang.',
+      ],
+    },
+  },
+  {
+    ...PROJECTS_EN[7],
+    period: 'Juli 2023 – Mei 2024',
+    role: 'Anggota Divisi Robot Roda',
+    summary:
+      'Kolaborasi riset robot beroda sebagai Anggota Divisi Robot Roda di Robotics Study Group (RUVY), UPN “Veteran” Yogyakarta.',
+    financialImpact: {
       headline: 'Eksplorasi Purwarupa Robotika Modular Berbasis Komunitas',
       summary:
         'Kolaborasi divisi robot roda RUVY mendukung perakitan dan penggunaan ulang komponen purwarupa secara hemat biaya.',
@@ -560,20 +886,15 @@ export const fallbackProjects = [
         'Riset komunitas kampus menekan ketergantungan pada kit komersial tertutup.',
       ],
     },
-    techStack: ['IoT', 'Robotics'],
-    scenePreset: 'robotics-rover',
-    links: {
-      github: 'https://github.com/H4616',
-    },
   },
 ];
 
-export const fallbackAiShowcasePipeline = {
+const AI_SHOWCASE_EN = {
   researchShowcase: {
-    id: 'pothole-yolo-vit-stylegan3',
+    id: 'pothole-yolov8m-vit-stylegan3',
     title:
       'Pothole Detection Using YOLO with Vision Transformer (ViT) Verification Using Synthetic Data Generated by StyleGAN3-ADA',
-    shortTitle: 'YOLO + ViT + StyleGAN3-ADA',
+    shortTitle: 'YOLOv8m + ViT Weighted Score Fusion + StyleGAN3-ADA',
     roleFocus: 'AI Engineer / ML Engineer',
     author: 'Ahmad Hanif Habib Annafi',
     institution: 'Universitas Pembangunan Nasional “Veteran” Yogyakarta',
@@ -583,47 +904,61 @@ export const fallbackAiShowcasePipeline = {
     period: '2021 - 2026',
     badge: 'Interactive Architecture Simulation',
     subtitle:
-      'Core AI Engineer / ML Engineer Research Pipeline — Arsitektur Computer Vision end-to-end dari generasi data sintetis StyleGAN3-ADA hingga lokalisasi YOLO dan verifikasi Vision Transformer (ViT).',
+      'Core AI Engineer / ML Engineer Research Pipeline — End-to-end Computer Vision architecture combining StyleGAN3-ADA synthetic data generation, YOLOv8m localization, and Vision Transformer (ViT) weighted score fusion (α, τ_f, IoU NMS) on mixed real + synthetic datasets.',
     disclaimer:
-      'Interactive Architecture Simulation — Visualisasi ini merupakan demonstrasi konseptual alur arsitektur pipeline skripsi dan bukan hasil inferensi model live maupun klaim angka metrik eksperimen (seperti akurasi, mAP, atau FID).',
+      'Interactive Architecture Simulation — The interactive pipeline walkthrough demonstrates architectural flow conceptually, separate from the real thesis percentage-gain summary in thesisGains.',
     summary:
-      'Arsitektur deteksi lubang jalan (pothole) dua tahap yang memadukan generasi data sintetis StyleGAN3-ADA untuk menyeimbangkan distribusi kelas langka, lokalisasi kandidat real-time menggunakan YOLO, serta verifikasi patch berbasis Vision Transformer (ViT) untuk menekan false positive dari bayangan dan tambalan aspal.',
+      'Two-stage pothole detection architecture pairing StyleGAN3-ADA synthetic data generation for minority-class balancing, real-time candidate localization with YOLOv8m, and Vision Transformer (ViT) weighted score fusion to suppress false positives from road shadows and asphalt patches.',
+    thesisGains: {
+      title: 'Verified Thesis Performance Gains',
+      methodologyNote:
+        'Evaluated via hyperparameter grid search across fusion weight α, verification threshold τ_f, and IoU NMS on mixed real + StyleGAN3-ADA synthetic datasets. Reported strictly as relative percentage improvements.',
+      conclusionSummary:
+        'Augmenting limited real-world road imagery with StyleGAN3-ADA synthetic samples and fusing YOLOv8m detections with Vision Transformer (ViT) patch verification via tuned weighted score fusion (α, τ_f, IoU NMS) substantially improves both detection localization and false-positive filtering across all evaluated metrics.',
+      metrics: [
+        { id: 'yolov8m-map50', label: 'YOLOv8m mAP@0.5', increase: '+27.4%' },
+        { id: 'yolov8m-map50-95', label: 'YOLOv8m mAP@0.5–0.95', increase: '+55.0%' },
+        { id: 'vit-accuracy', label: 'ViT Verification Accuracy', increase: '+8.49%' },
+        { id: 'vit-f1', label: 'ViT Verification F1-Score', increase: '+8.19%' },
+        { id: 'fusion-map50', label: 'YOLOv8m–ViT Fusion mAP@0.5', increase: '+39.9%' },
+      ],
+    },
     compactStages: [
       {
         id: 'stylegan3-ada',
         label: 'StyleGAN3-ADA',
         summary:
-          'Menghasilkan citra lubang jalan sintetis untuk menyeimbangkan variasi data latih yang langka.',
+          'Synthesizes realistic pothole variations to balance scarce training classes without repeated field collection.',
       },
       {
         id: 'yolo-detector',
-        label: 'YOLO',
+        label: 'YOLOv8m',
         summary:
-          'Mendeteksi kandidat lokasi lubang jalan pada frame secara cepat dan real-time.',
+          'Localizes candidate pothole regions in real time across multi-scale road surface frames.',
       },
       {
         id: 'vit-verifier',
-        label: 'ViT',
+        label: 'ViT Fusion',
         summary:
-          'Memverifikasi setiap kandidat untuk menyaring false positive seperti bayangan atau tambalan aspal.',
+          'Verifies candidate patches via weighted score fusion (α, τ_f, IoU NMS) to filter shadow and patch false positives.',
       },
     ],
     costEfficiency: {
       title: 'Engineering & Financial Efficiency Impact',
       summary:
-        'Kombinasi generasi data sintetis StyleGAN3-ADA dan verifikasi false positive Vision Transformer (ViT) memberikan efisiensi biaya pada pengumpulan/anotasi dataset serta inspeksi pemeliharaan jalan.',
+        'Combining StyleGAN3-ADA synthetic data generation with Vision Transformer (ViT) false-positive verification improves cost efficiency in both dataset curation and road maintenance inspection.',
       points: [
         {
           id: 'dataset-annotation-cost-efficiency',
-          label: 'Efisiensi Pengumpulan & Anotasi Dataset',
+          label: 'Dataset Collection & Annotation Efficiency',
           detail:
-            'StyleGAN3-ADA menghasilkan variasi citra lubang jalan sintetis pada kondisi langka sehingga mengurangi ketergantungan pada survei lapangan berulang serta menekan biaya anotasi manual (labeling) yang padat karya.',
+            'StyleGAN3-ADA synthesizes diverse pothole samples under rare road and lighting conditions, reducing reliance on repeated field data-collection trips and labor-intensive manual bounding-box annotation.',
         },
         {
           id: 'road-inspection-cost-efficiency',
-          label: 'Efisiensi Anggaran Inspeksi & Pemeliharaan Jalan',
+          label: 'Road Inspection & Maintenance Budget Efficiency',
           detail:
-            'Verifikasi patch oleh Vision Transformer (ViT) menyaring false positive seperti bayangan dan tambalan aspal sebelum tindak lanjut, sehingga mencegah pemborosan biaya survei ulang dan pengiriman tim perbaikan jalan yang tidak perlu.',
+            'Vision Transformer (ViT) weighted score fusion filters out false-positive road artifacts such as tree shadows and tar patches before dispatch, avoiding unnecessary re-surveys and road-repair crew deployments.',
         },
       ],
     },
@@ -634,95 +969,131 @@ export const fallbackAiShowcasePipeline = {
         name: 'StyleGAN3-ADA',
         role: 'Synthetic Data Generation & Class Balancing',
         inputDescription:
+          'Limited real-world road surface image samples exhibiting severe class imbalance across pothole lighting, moisture, and fracture variations.',
+        outputDescription:
+          'Alias-free synthetic pothole image patches generated with Adaptive Discriminator Augmentation (ADA) to construct a balanced real + synthetic training dataset.',
+        architectureNotes:
+          'Alias-free equivariant generator (StyleGAN3) paired with Adaptive Discriminator Augmentation (ADA) to enrich minority-class distribution prior to detector and verifier training.',
+      },
+      {
+        id: 'yolo-detector',
+        order: 2,
+        name: 'YOLOv8m Detector',
+        role: 'Real-Time Candidate Localization',
+        inputDescription:
+          'Multi-scale roadway frames (mixed real + StyleGAN3-ADA synthetic samples during training, or incoming roadway frames during inference).',
+        outputDescription:
+          'Fast spatial candidate bounding boxes (x, y, w, h) with detection confidence scores marking pothole Regions of Interest (RoIs).',
+        architectureNotes:
+          'Multi-scale YOLOv8m detection head tuned with IoU Non-Maximum Suppression (NMS) thresholds to propose candidate RoI patches for downstream ViT verification.',
+      },
+      {
+        id: 'vit-verifier',
+        order: 3,
+        name: 'ViT Weighted Score Fusion',
+        role: 'Vision Transformer Verification & Fusion',
+        inputDescription:
+          'YOLOv8m candidate RoI patches and detection scores, including ambiguous surface artifacts such as shadows or smooth asphalt patches.',
+        outputDescription:
+          'Fused verification score and patch decision calibrated via grid-searched fusion weight α, verification threshold τ_f, and IoU NMS to suppress false positives.',
+        architectureNotes:
+          'Patch tokenization (16x16 visual tokens) processed through Multi-Head Self-Attention (MHSA) Transformer Encoder and combined with YOLOv8m confidence via weighted score fusion.',
+      },
+    ],
+  },
+};
+
+const AI_SHOWCASE_ID = {
+  researchShowcase: {
+    ...AI_SHOWCASE_EN.researchShowcase,
+    subtitle:
+      'Pipeline Riset Core AI Engineer / ML Engineer — Arsitektur Computer Vision end-to-end yang memadukan generasi data sintetis StyleGAN3-ADA, lokalisasi YOLOv8m, dan weighted score fusion Vision Transformer (ViT) dengan grid search hyperparameter α, τ_f, serta IoU NMS pada dataset campuran asli + sintetis.',
+    disclaimer:
+      'Interactive Architecture Simulation — Simulasi alur pipeline ini merupakan demonstrasi konseptual arsitektur, terpisah dari ringkasan persentase kenaikan hasil nyata skripsi pada Hasil Kenaikan Nyata Skripsi.',
+    summary:
+      'Arsitektur deteksi lubang jalan dua tahap yang memadukan generasi data sintetis StyleGAN3-ADA untuk penyeimbangan kelas minoritas, lokalisasi kandidat real-time menggunakan YOLOv8m, serta weighted score fusion Vision Transformer (ViT) untuk menekan false positive dari bayangan dan tambalan aspal.',
+    thesisGains: {
+      title: 'Hasil Kenaikan Nyata Skripsi',
+      methodologyNote:
+        'Dievaluasi melalui hyperparameter grid search pada bobot fusi α, ambang verifikasi τ_f, dan IoU NMS pada dataset campuran asli + sintetis StyleGAN3-ADA. Disajikan khusus sebagai persentase kenaikan relatif.',
+      conclusionSummary:
+        'Penambahan data sintetis StyleGAN3-ADA pada dataset jalan yang terbatas serta penggabungan deteksi YOLOv8m dan verifikasi patch Vision Transformer (ViT) melalui weighted score fusion (α, τ_f, IoU NMS) meningkatkan kinerja lokalisasi deteksi sekaligus penyaringan false positive secara konsisten.',
+      metrics: AI_SHOWCASE_EN.researchShowcase.thesisGains.metrics,
+    },
+    compactStages: [
+      {
+        id: 'stylegan3-ada',
+        label: 'StyleGAN3-ADA',
+        summary:
+          'Menghasilkan variasi citra lubang jalan sintetis untuk menyeimbangkan kelas latih yang langka tanpa survei berulang.',
+      },
+      {
+        id: 'yolo-detector',
+        label: 'YOLOv8m',
+        summary:
+          'Mendeteksi kandidat lokasi lubang jalan secara real-time pada frame permukaan jalan multi-skala.',
+      },
+      {
+        id: 'vit-verifier',
+        label: 'ViT Fusion',
+        summary:
+          'Memverifikasi patch kandidat lewat weighted score fusion (α, τ_f, IoU NMS) untuk menyaring false positive bayangan dan tambalan.',
+      },
+    ],
+    costEfficiency: {
+      title: 'Dampak Efisiensi Rekayasa & Finansial',
+      summary:
+        'Kombinasi generasi data sintetis StyleGAN3-ADA dan verifikasi false positive Vision Transformer (ViT) memberikan efisiensi biaya pada pengumpulan dataset serta inspeksi pemeliharaan jalan.',
+      points: [
+        {
+          id: 'dataset-annotation-cost-efficiency',
+          label: 'Efisiensi Pengumpulan & Anotasi Dataset',
+          detail:
+            'StyleGAN3-ADA menghasilkan variasi citra lubang jalan sintetis pada kondisi langka sehingga mengurangi ketergantungan pada survei lapangan berulang serta menekan biaya anotasi manual.',
+        },
+        {
+          id: 'road-inspection-cost-efficiency',
+          label: 'Efisiensi Anggaran Inspeksi & Pemeliharaan Jalan',
+          detail:
+            'Weighted score fusion Vision Transformer (ViT) menyaring false positive seperti bayangan dan tambalan aspal sebelum tindak lanjut, sehingga mencegah pemborosan biaya survei ulang dan penugasan tim perbaikan jalan yang tidak perlu.',
+        },
+      ],
+    },
+    stages: [
+      {
+        id: 'stylegan3-ada',
+        order: 1,
+        name: 'StyleGAN3-ADA',
+        role: 'Generasi Data Sintetis & Penyeimbangan Kelas',
+        inputDescription:
           'Sampel citra permukaan jalan dunia nyata dengan jumlah terbatas dan ketidakseimbangan kelas pada variasi lubang jalan.',
         outputDescription:
           'Patch citra lubang jalan sintetis bebas aliasing dengan Adaptive Discriminator Augmentation (ADA).',
-        rationale:
-          'ADA mencegah discriminator overfitting pada data terbatas sementara StyleGAN3 menjaga konsistensi spasial.',
         architectureNotes:
           'Generator equivariant bebas aliasing (StyleGAN3) + Adaptive Discriminator Augmentation (ADA).',
       },
       {
         id: 'yolo-detector',
         order: 2,
-        name: 'YOLO Detector',
-        role: 'Real-Time Candidate Localization',
-        inputDescription: 'Frame permukaan jalan pada resolusi multi-skala.',
-        outputDescription: 'Kandidat bounding box spasial (x, y, w, h) sebagai Region of Interest (RoI).',
-        rationale:
-          'Detektor satu tahap memprioritaskan kecepatan dan recall kandidat sebelum penyaringan ViT.',
+        name: 'YOLOv8m Detector',
+        role: 'Lokalisasi Kandidat Real-Time',
+        inputDescription: 'Frame permukaan jalan multi-skala (campuran asli + sintetis saat pelatihan).',
+        outputDescription:
+          'Kandidat bounding box spasial (x, y, w, h) beserta confidence score Region of Interest (RoI).',
         architectureNotes:
-          'Multi-scale detection head mengekstrak kandidat RoI untuk tahap verifikasi.',
+          'Detection head YOLOv8m multi-skala yang disetel dengan ambang IoU Non-Maximum Suppression (NMS).',
       },
       {
         id: 'vit-verifier',
         order: 3,
-        name: 'ViT Verifier',
-        role: 'Vision Transformer Verification',
-        inputDescription: 'Potongan patch kandidat RoI dari YOLO termasuk kasus bayangan atau tambalan.',
-        outputDescription: 'Keputusan verifikasi patch guna menyaring false positive.',
-        rationale:
-          'Self-attention menangkap konteks global antar-patch untuk memvalidasi struktur rongga.',
+        name: 'ViT Weighted Score Fusion',
+        role: 'Verifikasi Vision Transformer & Fusi Skor',
+        inputDescription:
+          'Potongan patch RoI dan confidence score YOLOv8m termasuk kasus bayangan atau tambalan aspal.',
+        outputDescription:
+          'Skor fusi terkalibrasi melalui bobot α, ambang τ_f, dan IoU NMS guna menyaring false positive.',
         architectureNotes:
-          'Patch tokenization (16x16 visual tokens) diproses oleh Multi-Head Self-Attention Transformer Encoder.',
-      },
-    ],
-    scenarios: [
-      {
-        id: 'dry-asphalt-true-pothole',
-        label: 'Dry Asphalt — True Pothole',
-        condition: 'Pencahayaan siang hari dengan tepi cekungan aspal tegas.',
-        expectedOutcome: 'Verified Pothole',
-        outcomeType: 'confirmed',
-        stageTrace: {
-          'stylegan3-ada': 'Distribusi aspal kering diperkaya variasi tepian cekungan.',
-          'yolo-detector': 'Mengusulkan bounding box kandidat secara presisi.',
-          'vit-verifier': 'Self-attention mengonfirmasi lubang jalan sejati.',
-        },
-        visualOverlay: {
-          surfaceCue: 'true-pothole',
-          candidateBox: { x: 145, y: 82, width: 170, height: 102 },
-          candidateLabel: 'YOLO Candidate RoI',
-          verificationBadge: 'ViT Verified: True Pothole',
-        },
-      },
-    ],
-  },
-  cloudMlShowcase: {
-    id: 'telabatik-gcp-cloud-ml',
-    projectName: 'TELABATIK',
-    roleFocus: 'AI Engineer / ML Engineer • Cloud-ML Systems',
-    title: 'TELABATIK — Cloud-Native Batik Classification Architecture on GCP',
-    subtitle:
-      'Arsitektur Cloud-ML lintas disiplin di Google Cloud Platform untuk menyambungkan mobile client, RESTful API, layanan inferensi klasifikasi Batik, dan pipeline CI/CD otomatis.',
-    program: 'Bangkit Academy 2024 Batch 2',
-    cohort: 'Cloud Computing Cohort',
-    partner: 'Dicoding Indonesia',
-    period: 'September 2024 - January 2025',
-    badge: 'Interactive Architecture Simulation',
-    disclaimer:
-      'Interactive Architecture Simulation — Diagram ini mendeskripsikan rancangan arsitektur cloud-native TELABATIK pada GCP secara konseptual.',
-    summary:
-      'Proyek capstone kolaborasi Cloud Computing, Mobile Development, dan Machine Learning untuk klasifikasi motif Batik berbasis Google Cloud Platform.',
-    collaborationTracks: [
-      {
-        id: 'cloud-computing',
-        track: 'Cloud Computing',
-        focus: 'GCP API, Compute, Storage & CI/CD',
-        responsibilities:
-          'Merancang layanan RESTful API pada Cloud Run / Compute & Cloud Storage, manajemen IAM, serta CI/CD otomatis.',
-      },
-    ],
-    stages: [
-      {
-        id: 'mobile-client',
-        order: 1,
-        name: 'Mobile Client',
-        role: 'Android Capture & API Request Dispatch',
-        inputDescription: 'Foto motif Batik dari aplikasi Android TELABATIK.',
-        outputDescription: 'Payload gambar tervalidasi menuju Cloud RESTful API.',
-        rationale: 'Menjaga aplikasi mobile tetap ringan dengan inferensi di cloud.',
-        architectureNotes: 'Kontrak skema JSON & multipart upload antar Mobile dan Cloud.',
+          'Patch tokenization (16x16 visual tokens) melalui Multi-Head Self-Attention (MHSA) digabung dengan skor YOLOv8m.',
       },
     ],
   },
@@ -758,7 +1129,7 @@ export const fallbackAnalyticsSummary = {
     },
     {
       slug: 'pothole-yolo-vit-stylegan3',
-      title: 'Hybrid Pothole Detection (StyleGAN3-ADA + YOLO + ViT)',
+      title: 'Hybrid Pothole Detection (YOLOv8m + ViT Fusion + StyleGAN3-ADA)',
       count: 3,
     },
   ],
@@ -769,16 +1140,29 @@ export const fallbackAnalyticsSummary = {
   totalMessages: 0,
 };
 
-export const fallbackSnapshot = {
-  profile: fallbackProfile,
-  education: fallbackEducation,
-  skills: fallbackSkills,
-  skillsMatrix: fallbackSkillsMatrix,
-  experiences: fallbackExperiences,
-  organizations: fallbackOrganizations,
-  projects: fallbackProjects,
-  aiShowcasePipeline: fallbackAiShowcasePipeline,
-  analyticsSummary: fallbackAnalyticsSummary,
-};
+export function getLocalizedFallbackSnapshot(lang = 'en') {
+  const isId = lang === 'id';
+  return {
+    profile: isId ? PROFILE_ID : PROFILE_EN,
+    education: isId ? EDUCATION_ID : EDUCATION_EN,
+    skills: isId ? SKILLS_ID : SKILLS_EN,
+    skillsMatrix: fallbackSkillsMatrix,
+    experiences: isId ? EXPERIENCES_ID : EXPERIENCES_EN,
+    organizations: isId ? ORGANIZATIONS_ID : ORGANIZATIONS_EN,
+    projects: isId ? PROJECTS_ID : PROJECTS_EN,
+    aiShowcasePipeline: isId ? AI_SHOWCASE_ID : AI_SHOWCASE_EN,
+    analyticsSummary: fallbackAnalyticsSummary,
+  };
+}
+
+export const fallbackProfile = PROFILE_EN;
+export const fallbackEducation = EDUCATION_EN;
+export const fallbackSkills = SKILLS_EN;
+export const fallbackExperiences = EXPERIENCES_EN;
+export const fallbackOrganizations = ORGANIZATIONS_EN;
+export const fallbackProjects = PROJECTS_EN;
+export const fallbackAiShowcasePipeline = AI_SHOWCASE_EN;
+
+export const fallbackSnapshot = getLocalizedFallbackSnapshot('en');
 
 export default fallbackSnapshot;

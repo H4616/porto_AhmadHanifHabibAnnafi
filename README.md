@@ -15,13 +15,15 @@ Portofolo/
 │   └── src/
 │       ├── App.jsx             # 5-section root layout (hero, skills, projects, experience, contact) + modals
 │       ├── index.css           # Tailwind v4 theme & readable base typography (>= 16px body, >= 14px UI)
+│       ├── i18n/
+│       │   └── uiCopy.js       # Bilingual EN | ID UI copy dictionary
 │       ├── components/
 │       │   ├── common/         # ProjectDetailModal (3D showcase modal), WebGLFallbackCard
-│       │   ├── layout/         # Navbar (3D/2D mode switch, 5-section nav), Footer
+│       │   ├── layout/         # Navbar (EN | ID switcher, 3D/2D mode switch, 5-section nav), Footer
 │       │   └── sections/       # HeroSection, SkillsSection (+ AI Pop-up), ProjectsSection, ExperienceTimeline, ContactSection
-│       ├── three/              # PortfolioCanvas, HeroNeuralCore, SkillConstellation3D, DomainShowcase3D, SceneErrorBoundary
-│       ├── hooks/              # usePortfolioData, useAnalytics, useDeviceCapability
-│       ├── services/           # apiClient (fetch envelope + fallback snapshot handling)
+│       ├── three/              # PortfolioCanvas, HeroNeuralCore, DomainShowcase3D, SceneErrorBoundary
+│       ├── hooks/              # usePortfolioData (?lang=en|id), useAnalytics, useDeviceCapability
+│       ├── services/           # apiClient (fetch envelope + bilingual fallback snapshot handling)
 │       ├── data/               # Offline fallback snapshot
 │       └── tests/              # Vitest + React Testing Library suites
 ├── server/                     # Node.js 24 ESM + Express 5 API server
@@ -52,31 +54,31 @@ Portofolo/
 
 ## Key Features & 5-Section UI Architecture
 
-The frontend is organized into **5 concise sections** with high-contrast readable typography (`1rem` / `16px` base body, `>= 14px` labels/controls, high-contrast slate tokens) and **on-demand pop-up modals** to keep scrolling focused:
+The frontend is organized into **5 concise sections** with bilingual **`EN | ID`** support (`client/src/i18n/uiCopy.js` + `?lang=en|id` API queries), high-contrast readable typography (`1rem` / `16px` base body, `>= 14px` labels/controls), and **on-demand pop-up modals**:
 
 1. **Hero 3D (`#hero` — `HeroSection`)**:
    - Interactive 3D Neural Core (`HeroNeuralCore` inside `PortfolioCanvas` & `SceneErrorBoundary`) paired with 4 domain focus pills (`ai-ml`, `software-dev`, `react`, `nodejs`).
-   - `useDeviceCapability` detects WebGL availability and `prefers-reduced-motion` for seamless switching between **3D Interactive** mode and lightweight **Eco 2D** fallback (`WebGLFallbackCard`).
+   - Displays HR-ready profile metadata (`availability`, `workMode`) alongside `useDeviceCapability` WebGL / `prefers-reduced-motion` detection for **3D Interactive** or **Eco 2D** (`WebGLFallbackCard`) mode.
 2. **Skills + 3-Step Thesis Strip + AI Pop-up (`#skills` — `SkillsSection`)**:
-   - Dual role specialization (**AI Engineer / ML Engineer** & **Software Developer**) and core frameworks (**Node.js** & **React**).
-   - Compact **3-Step Thesis Strip** (`compactStages`: `StyleGAN3-ADA -> YOLO -> ViT`) with a pop-up **AI Architecture Modal** presenting full stage-by-stage Computer Vision pipeline notes and `costEfficiency` impact.
+   - **4 Skills cards** (`roles`: AI/ML Engineer & Software Developer; `frameworks`: Node.js & React) accompanied by **ATS keywords** for recruiter/ATS clarity.
+   - Compact **3-Step Thesis Strip** (`compactStages`: `StyleGAN3-ADA -> YOLOv8m -> ViT Weighted Score Fusion`) with a pop-up **AI Architecture Modal** summarizing verified relative `%` thesis gains (`thesisGains`: 5 percentage-improvement metrics without raw baseline tables) and `costEfficiency` impact.
 3. **Projects Flagship (4) + Show Earlier (4) + Pop-up Detail 3D (`#projects` — `ProjectsSection` & `ProjectDetailModal`)**:
    - Displays **4 Flagship projects** (`featured: true`) by default with a **Show Earlier (4)** toggle (`featured: false`) and category filters (`all`, `ai-cv`, `cloud`, `iot`, `fullstack`, `mobile`).
-   - Clicking any card opens **`ProjectDetailModal`** featuring an interactive `DomainShowcase3D` preset, architecture highlights, live links, and structured `financialImpact`:
+   - Cards highlight **Cost & Operational Impact** (`financialImpact`), and clicking any card opens **`ProjectDetailModal`** with an interactive `DomainShowcase3D` view, architecture highlights, and an **Operational & Financial Cost Impact** section:
      - **Flagship (`featured: true`)**:
-       1. **SAFIRE (ARFF YIA)** (`safire-arff-yia`, live at `https://safire.yia.co.id/login`; backward-compatible alias `arff-injourney-yia`) — Airport Rescue & Fire Fighting inspection & monitoring system.
-       2. **YIA Care** (`yia-care-complaints`, live at `https://care.yia.co.id/`) — Public passenger complaint & aspiration intake portal (`React` + `Vite` + MySQL `yia_complaints`).
-       3. **Nawasena** (`nawasena-avsec-ecosystem`) — Unified Airport Security (AVSEC) ecosystem (`Backend Engineer & DevOps`, Next.js 16 / TypeScript + PostgreSQL + Drizzle ORM + Better Auth + Docker CI/CD + Internal Root CA TLS).
-       4. **Hybrid Pothole Detection** (`pothole-yolo-vit-stylegan3`) — `StyleGAN3-ADA + YOLO + ViT` Computer Vision thesis pipeline.
+       1. **SAFIRE (ARFF YIA)** (`safire-arff-yia`, live at `https://safire.yia.co.id/login`; backward-compatible alias `arff-injourney-yia`, *Private / Internal Enterprise* at InJourney YIA) — Airport Rescue & Fire Fighting inspection & monitoring system.
+       2. **YIA Care** (`yia-care-complaints`, live at `https://care.yia.co.id/`, *Private / Internal Enterprise* at InJourney YIA) — Public passenger complaint & aspiration intake portal (`React` + `Vite` + MySQL `yia_complaints`).
+       3. **Nawasena** (`nawasena-avsec-ecosystem`, status **`On Develop`**, *Private / Internal Enterprise*) — Unified Airport Security (AVSEC) ecosystem (`Backend Engineer & DevOps`, Next.js 16 / TypeScript + PostgreSQL + Drizzle ORM + Better Auth + Docker CI/CD + Internal Root CA TLS).
+       4. **Hybrid Pothole Detection** (`pothole-yolo-vit-stylegan3`) — `YOLOv8m + ViT Fusion + StyleGAN3-ADA` Computer Vision thesis pipeline.
      - **Earlier (`featured: false`)**:
        5. **TELABATIK** (`telabatik-bangkit-gcp`) — Cloud-Native Backend on Google Cloud Platform (Bangkit 2024).
        6. **Duwet Village IoT** (`duwet-iot-ph-monitoring`) — Real-time IoT water pH monitoring with Telegram notifications & village web portal.
        7. **EMPAQ** (`empaq-bangkit-android`) — Kotlin Android application designed in Figma with REST API integration.
        8. **RUVY Wheeled Robotics** (`ruvy-wheel-robot`) — Wheeled robotics division engineering at UPN "Veteran" Yogyakarta.
 4. **Education & Experience (`#experience` — `ExperienceTimeline`)**:
-   - Chronological academic background (S.Kom Informatics, UPN "Veteran" Yogyakarta, GPA 3.6), 6 Work & Programs experiences (including `exp-nawasena-avsec`), and Organization leadership (`KSL` & `RUVY`).
+   - Academic background (S.Kom Informatics, UPN "Veteran" Yogyakarta, GPA 3.6; SMA Negeri 1 Pengasih), 6 Work & Programs experiences (including `exp-nawasena-avsec` & National Gateball Championship DIY), and Organization leadership (`KSL` & `RUVY`).
 5. **Contact & Telemetry (`#contact` — `ContactSection`)**:
-   - Hardened `POST /api/contact` submission with Zod validation, HTML/control-character sanitization, strict per-IP rate limiting (5 requests / 15 minutes), and atomic JSON persistence (`server/storage/messages.json`).
+   - Hardened `POST /api/contact` submission with Zod validation, HTML/control-character sanitization, strict per-IP rate limiting (5 requests / 15 minutes), atomic JSON persistence (`server/storage/messages.json`), and direct Email / **WhatsApp** (`whatsappUrl`) contact options.
    - Background privacy-safe visitor telemetry (`page_view`, `section_view`, `project_select`, `domain_focus`, `3d_toggle`, `ai_stage_select`) via non-PII session IDs, plus resilient offline fallback (`client/src/data/fallbackSnapshot.js`).
 
 ---
@@ -88,11 +90,11 @@ All endpoints return a consistent JSON envelope (`{ success: true, data: ... }` 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Service health status, version, uptime, and storage readiness |
-| `GET` | `/api/portfolio` | Complete CV bundle (`profile`, `education`, `skills` `{ roles, frameworks }`, 6 `experiences`, `organizations`) |
-| `GET` | `/api/projects` | List of 8 curated projects (`4` `featured: true` flagship + `4` `featured: false` earlier) including `financialImpact` & `links` (supports optional `?category=` filter) |
-| `GET` | `/api/projects/:slug` | Single project details by slug (supports `arff-injourney-yia` alias resolving to `safire-arff-yia`) |
-| `GET` | `/api/skills/matrix` | 5-axis `radarScores`, 4 `clusters`, 6 `timelineSeries`, `methodologyNote`, and `evidenceCatalog` |
-| `GET` | `/api/ai-showcase/pipeline` | `StyleGAN3-ADA + YOLO + ViT` interactive architecture walkthrough with `compactStages`, `roleFocus`, & `costEfficiency` |
+| `GET` | `/api/portfolio?lang=en\|id` | Localized CV bundle (`profile` with `availability`, `workMode`, `whatsappUrl`; `education`, `skills` `{ roles, frameworks }`, 6 `experiences`, `organizations`) |
+| `GET` | `/api/projects?lang=en\|id` | Localized list of 8 curated projects (`4` `featured: true` flagship + `4` `featured: false` earlier) with `financialImpact`, `enterpriseAccess`, `status`, & `links` (supports optional `?category=`) |
+| `GET` | `/api/projects/:slug?lang=en\|id` | Localized single project details by slug (supports `arff-injourney-yia` alias resolving to `safire-arff-yia`) |
+| `GET` | `/api/skills/matrix?lang=en\|id` | Localized 5-axis `radarScores`, 4 `clusters`, 6 `timelineSeries`, `methodologyNote`, and `evidenceCatalog` |
+| `GET` | `/api/ai-showcase/pipeline?lang=en\|id` | `YOLOv8m + ViT Fusion + StyleGAN3-ADA` pipeline with `compactStages`, 5 `%` `thesisGains`, `roleFocus`, & `costEfficiency` |
 | `GET` | `/api/analytics/summary` | Non-PII aggregate telemetry summary (`totalViews`, `uniqueSessions`, `sectionEngagement`, `topProjects`, `modeUsage`, `totalMessages`) |
 | `POST` | `/api/analytics/events` | Record interaction event (`page_view`, `section_view`, `project_select`, `domain_focus`, `3d_toggle`, `ai_stage_select`) |
 | `POST` | `/api/contact` | Rate-limited contact form submission (`name`, `email`, `subject`, `company?`, `inquiryType?`, `message`) |

@@ -57,7 +57,15 @@ function buildParticleSeeds(count) {
   return seeds;
 }
 
-function OrbitalDomainNode({ domain, isActive, isHovered, onHover, onSelect, reducedMotion }) {
+function OrbitalDomainNode({
+  domain,
+  displayLabel,
+  isActive,
+  isHovered,
+  onHover,
+  onSelect,
+  reducedMotion,
+}) {
   const nodeGroupRef = useRef(null);
   const meshRef = useRef(null);
   const ringRef = useRef(null);
@@ -186,7 +194,7 @@ function OrbitalDomainNode({ domain, isActive, isHovered, onHover, onSelect, red
                 display: 'inline-block',
               }}
             />
-            <span>{domain.shortLabel}</span>
+            <span>{displayLabel || domain.shortLabel}</span>
           </div>
         </Html>
       </group>
@@ -201,6 +209,7 @@ export function HeroNeuralCore({
   activeDomain = 'ai-ml',
   onSelectDomain,
   reducedMotion = false,
+  domainLabels = {},
 }) {
   const rootGroupRef = useRef(null);
   const coreMeshRef = useRef(null);
@@ -462,6 +471,7 @@ export function HeroNeuralCore({
           <OrbitalDomainNode
             key={domain.id}
             domain={domain}
+            displayLabel={domainLabels?.[domain.id] || domain.shortLabel}
             isActive={activeDomain === domain.id}
             isHovered={hoveredDomain === domain.id}
             onHover={setHoveredDomain}

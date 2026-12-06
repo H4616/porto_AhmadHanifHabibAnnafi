@@ -9,7 +9,8 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { fallbackProfile } from '../../data/fallbackSnapshot';
+import { getLocalizedFallbackSnapshot } from '../../data/fallbackSnapshot';
+import { getUiCopy } from '../../i18n/uiCopy';
 import { submitContactForm } from '../../services/apiClient';
 
 function LinkedInMark({ className }) {
@@ -39,30 +40,33 @@ const INITIAL_FORM = {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function validateContactFields(values) {
+function validateContactFields(values, validationCopy) {
   const errors = {};
 
   if (!values.name || values.name.trim().length < 2) {
-    errors.name = 'Please enter your name (at least 2 characters).';
+    errors.name = validationCopy.name;
   }
   if (!values.email || !EMAIL_REGEX.test(values.email.trim())) {
-    errors.email = 'Please enter a valid email address.';
+    errors.email = validationCopy.email;
   }
   if (!values.subject || values.subject.trim().length < 3) {
-    errors.subject = 'Please enter a subject (at least 3 characters).';
+    errors.subject = validationCopy.subject;
   }
   if (!values.message || values.message.trim().length < 10) {
-    errors.message = 'Message must be at least 10 characters.';
+    errors.message = validationCopy.message;
   }
 
   return errors;
 }
 
 export function ContactSection({
-  profile = fallbackProfile,
+  profile,
   onSubmit = submitContactForm,
   onSuccess,
+  lang = 'en',
 }) {
+  const copy = getUiCopy(lang).contact;
+  const resolvedProfile = profile || getLocalizedFallbackSnapshot(lang).profile;
   const [form, setForm] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [status, setStatus] = useState('idle');
@@ -87,7 +91,7 @@ export function ContactSection({
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard?.writeText(profile.email);
+      await navigator.clipboard?.writeText(resolvedProfile.email);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2000);
     } catch {
@@ -98,13 +102,13 @@ export function ContactSection({
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const validationErrors = validateContactFields(form);
+    const validationErrors = validateContactFields(form, copy.validation);
     if (Object.keys(validationErrors).length > 0) {
       setFieldErrors(validationErrors);
       setStatus('error');
       setFeedback({
         kind: 'validation',
-        message: 'Please correct the highlighted fields before sending.',
+        message: copy.validation.summary,
       });
       return;
     }
@@ -129,9 +133,7 @@ export function ContactSection({
       setStatus('success');
       setFeedback({
         kind: 'success',
-        message: confirmationId
-          ? `Message transmitted successfully (Ref: ${confirmationId}). I will respond shortly.`
-          : 'Message transmitted successfully. I will respond shortly.',
+        message: confirmationId ? copy.successWithId(confirmationId) : copy.successNoId,
       });
       setForm(INITIAL_FORM);
 
@@ -143,12 +145,10 @@ export function ContactSection({
       const isRateLimited = err?.status === 429 || err?.code === 'RATE_LIMITED';
 
       if (isRateLimited) {
-        const retryMsg = err?.retryAfter
-          ? ` Please retry in ${err.retryAfter} seconds or reach out directly via email/WhatsApp.`
-          : ' Please wait a moment before sending another message.';
+        const retryMsg = err?.retryAfter ? copy.rateLimitRetry(err.retryAfter) : copy.rateLimitWait;
         setFeedback({
           kind: 'rate_limit',
-          message: `Rate limit reached: ${err?.message || 'Too many requests.'}${retryMsg}`,
+          message: `${copy.rateLimitPrefix}: ${err?.message || 'Too many requests.'}${retryMsg}`,
         });
         return;
       }
@@ -167,17 +167,15 @@ export function ContactSection({
         setFieldErrors(err.details);
       }
 
-      const baseError =
-        err?.message ||
-        'Unable to reach the backend server. Please use direct email or WhatsApp.';
+      const baseError = err?.message || copy.fallbackNetworkError;
       const isServerOrNetwork =
         err?.status === 0 || (typeof err?.status === 'number' && err.status >= 500);
 
       setFeedback({
         kind: 'error',
         message:
-          isServerOrNetwork && !baseError.includes(profile.email)
-            ? `${baseError} You can also reach me directly at ${profile.email} or WhatsApp ${profile.phone}.`
+          isServerOrNetwork && !baseError.includes(resolvedProfile.email)
+            ? `${baseError} (${resolvedProfile.email} / WhatsApp ${resolvedProfile.phone})`
             : baseError,
       });
     }
@@ -187,14 +185,13 @@ export function ContactSection({
     <section id="contact" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <div className="mb-10">
         <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-1 font-mono text-sm uppercase tracking-wider text-emerald-300">
-          Direct Contact
+          {copy.badge}
         </span>
         <h2 className="mt-3 font-display text-3xl font-bold text-slate-50 sm:text-4xl">
-          Get in <span className="text-gradient-cyber">Touch</span>
+          {copy.headingLead} <span className="text-gradient-cyber">{copy.headingAccent}</span>
         </h2>
         <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-200">
-          Open to AI / ML Engineer and Software Developer (Node.js · React) roles, project
-          collaborations, and technical consulting.
+          {copy.subtitle}
         </p>
       </div>
 
@@ -204,37 +201,44 @@ export function ContactSection({
           <div className="space-y-6">
             <div>
               <p className="font-mono text-sm uppercase tracking-wider text-cyan-300">
-                Direct Channels
+                {copy.directChannels}
               </p>
               <h3 className="mt-1 font-display text-xl font-semibold text-slate-50">
-                {profile.name}
+                {resolvedProfile.name}
               </h3>
-              <p className="mt-1.5 text-base leading-relaxed text-slate-200">
-                {profile.availability}
+              <p className="mt-1.5 text-base leading-relaxed text-emerald-200">
+                {resolvedProfile.availability}
               </p>
+              {resolvedProfile.workMode && (
+                <p className="mt-1 font-mono text-sm text-indigo-200">
+                  {copy.workModePrefix}: {resolvedProfile.workMode}
+                </p>
+              )}
             </div>
 
             <div className="space-y-3.5">
               {/* Email */}
               <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#060913]/85 p-4">
                 <a
-                  href={`mailto:${profile.email}`}
+                  href={`mailto:${resolvedProfile.email}`}
                   className="cyber-focus-ring flex min-w-0 items-center gap-3 rounded text-base text-slate-100 transition hover:text-cyan-300"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <span className="block font-mono text-sm text-slate-300">Email</span>
+                    <span className="block font-mono text-sm text-slate-300">
+                      {copy.emailLabel}
+                    </span>
                     <span className="block truncate font-medium text-slate-100">
-                      {profile.email}
+                      {resolvedProfile.email}
                     </span>
                   </div>
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  aria-label="Copy email"
+                  aria-label={copy.copyEmailLabel}
                   className="cyber-focus-ring shrink-0 rounded-lg border border-slate-700/80 p-2.5 text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-300"
                 >
                   {copiedEmail ? (
@@ -247,23 +251,32 @@ export function ContactSection({
 
               {/* Phone / WhatsApp */}
               <a
-                href={profile.whatsappUrl || `tel:${profile.phone}`}
+                href={resolvedProfile.whatsappUrl || `tel:${resolvedProfile.phone}`}
                 target="_blank"
                 rel="noreferrer"
-                className="cyber-focus-ring flex items-center gap-3 rounded-xl border border-slate-800 bg-[#060913]/85 p-4 text-base text-slate-100 transition hover:border-emerald-400/40 hover:text-emerald-300"
+                className="cyber-focus-ring flex items-center justify-between gap-3 rounded-xl border border-emerald-500/35 bg-[#060913]/85 p-4 text-base text-slate-100 transition hover:border-emerald-400/60 hover:text-emerald-300"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
-                  <Phone className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <span className="block font-mono text-sm text-slate-300">Phone / WhatsApp</span>
-                  <span className="block font-medium text-slate-100">{profile.phone}</span>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-500/10 text-emerald-300">
+                    <Phone className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <span className="block font-mono text-sm text-slate-300">
+                      {copy.whatsappLabel}
+                    </span>
+                    <span className="block font-medium text-slate-100">
+                      {resolvedProfile.phone}
+                    </span>
+                  </div>
                 </div>
+                <span className="rounded-lg border border-emerald-400/40 bg-emerald-500/12 px-3 py-1 font-mono text-sm font-semibold text-emerald-200">
+                  {copy.whatsappCta}
+                </span>
               </a>
 
               {/* LinkedIn */}
               <a
-                href={profile.linkedin}
+                href={resolvedProfile.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 className="cyber-focus-ring flex items-center gap-3 rounded-xl border border-slate-800 bg-[#060913]/85 p-4 text-base text-slate-100 transition hover:border-indigo-400/40 hover:text-indigo-300"
@@ -272,7 +285,9 @@ export function ContactSection({
                   <LinkedInMark className="h-5 w-5" />
                 </span>
                 <div>
-                  <span className="block font-mono text-sm text-slate-300">LinkedIn</span>
+                  <span className="block font-mono text-sm text-slate-300">
+                    {copy.linkedinLabel}
+                  </span>
                   <span className="block font-medium text-slate-100">
                     linkedin.com/in/habib-annafi
                   </span>
@@ -281,7 +296,7 @@ export function ContactSection({
 
               {/* GitHub */}
               <a
-                href={profile.github}
+                href={resolvedProfile.github}
                 target="_blank"
                 rel="noreferrer"
                 className="cyber-focus-ring flex items-center gap-3 rounded-xl border border-slate-800 bg-[#060913]/85 p-4 text-base text-slate-100 transition hover:border-cyan-400/40 hover:text-cyan-300"
@@ -290,7 +305,7 @@ export function ContactSection({
                   <GitHubMark className="h-5 w-5" />
                 </span>
                 <div>
-                  <span className="block font-mono text-sm text-slate-300">GitHub</span>
+                  <span className="block font-mono text-sm text-slate-300">{copy.githubLabel}</span>
                   <span className="block font-medium text-slate-100">github.com/H4616</span>
                 </div>
               </a>
@@ -298,7 +313,7 @@ export function ContactSection({
           </div>
 
           <div className="mt-6 rounded-xl border border-slate-800/90 bg-[#060913]/75 p-4 font-mono text-sm text-slate-200">
-            Location: <span className="text-slate-100">{profile.location}</span>
+            {copy.locationPrefix}: <span className="text-slate-100">{resolvedProfile.location}</span>
           </div>
         </aside>
 
@@ -345,7 +360,7 @@ export function ContactSection({
                 value={form.name}
                 onChange={handleChange}
                 aria-invalid={Boolean(fieldErrors.name)}
-                placeholder="e.g., Nadia Pratama"
+                placeholder={copy.fullNamePlaceholder}
                 className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
               />
               {fieldErrors.name && (
@@ -358,7 +373,7 @@ export function ContactSection({
                 htmlFor="contact-email"
                 className="block text-sm font-medium text-slate-200"
               >
-                Email Address *
+                {copy.emailInputLabel}
               </label>
               <input
                 id="contact-email"
@@ -367,7 +382,7 @@ export function ContactSection({
                 value={form.email}
                 onChange={handleChange}
                 aria-invalid={Boolean(fieldErrors.email)}
-                placeholder="you@company.com"
+                placeholder={copy.emailPlaceholder}
                 className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
               />
               {fieldErrors.email && (
@@ -380,7 +395,7 @@ export function ContactSection({
                 htmlFor="contact-company"
                 className="block text-sm font-medium text-slate-200"
               >
-                Company / Organization
+                {copy.companyLabel}
               </label>
               <input
                 id="contact-company"
@@ -388,7 +403,7 @@ export function ContactSection({
                 type="text"
                 value={form.company}
                 onChange={handleChange}
-                placeholder="Optional"
+                placeholder={copy.companyPlaceholder}
                 className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
               />
             </div>
@@ -398,7 +413,7 @@ export function ContactSection({
                 htmlFor="contact-inquiryType"
                 className="block text-sm font-medium text-slate-200"
               >
-                Inquiry Type
+                {copy.inquiryTypeLabel}
               </label>
               <select
                 id="contact-inquiryType"
@@ -407,10 +422,10 @@ export function ContactSection({
                 onChange={handleChange}
                 className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 transition focus:border-cyan-400"
               >
-                <option value="hiring">Full-Time / Internship Role</option>
-                <option value="collaboration">Project / Research Collaboration</option>
-                <option value="freelance">Freelance / Consulting</option>
-                <option value="general">General Inquiry</option>
+                <option value="hiring">{copy.inquiryOptions.hiring}</option>
+                <option value="collaboration">{copy.inquiryOptions.collaboration}</option>
+                <option value="freelance">{copy.inquiryOptions.freelance}</option>
+                <option value="general">{copy.inquiryOptions.general}</option>
               </select>
             </div>
           </div>
@@ -420,7 +435,7 @@ export function ContactSection({
               htmlFor="contact-subject"
               className="block text-sm font-medium text-slate-200"
             >
-              Subject *
+              {copy.subjectLabel}
             </label>
             <input
               id="contact-subject"
@@ -429,7 +444,7 @@ export function ContactSection({
               value={form.subject}
               onChange={handleChange}
               aria-invalid={Boolean(fieldErrors.subject)}
-              placeholder="e.g., AI / ML Engineer or Software Developer Role"
+              placeholder={copy.subjectPlaceholder}
               className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
             />
             {fieldErrors.subject && (
@@ -442,7 +457,7 @@ export function ContactSection({
               htmlFor="contact-message"
               className="block text-sm font-medium text-slate-200"
             >
-              Message *
+              {copy.messageLabel}
             </label>
             <textarea
               id="contact-message"
@@ -451,7 +466,7 @@ export function ContactSection({
               value={form.message}
               onChange={handleChange}
               aria-invalid={Boolean(fieldErrors.message)}
-              placeholder="Share role details, project scope, or collaboration goals..."
+              placeholder={copy.messagePlaceholder}
               className="cyber-focus-ring mt-2 w-full rounded-xl border border-slate-700/80 bg-[#060913]/90 px-4 py-3 text-base leading-relaxed text-slate-100 placeholder-slate-400 transition focus:border-cyan-400"
             />
             {fieldErrors.message && (
@@ -466,7 +481,7 @@ export function ContactSection({
               className="cyber-focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 px-6 py-3.5 text-base font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
-              <span>{status === 'submitting' ? 'Transmitting...' : 'Send Message'}</span>
+              <span>{status === 'submitting' ? copy.sendingButton : copy.sendButton}</span>
             </button>
           </div>
         </form>

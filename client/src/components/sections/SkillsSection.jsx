@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
+  BarChart3,
   CheckCircle2,
   Code2,
   Cpu,
@@ -10,30 +11,10 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
-import { fallbackAiShowcasePipeline, fallbackSkills } from '../../data/fallbackSnapshot';
+import { getLocalizedFallbackSnapshot } from '../../data/fallbackSnapshot';
+import { getUiCopy } from '../../i18n/uiCopy';
 
-const DEFAULT_COMPACT_STAGES = [
-  {
-    id: 'stylegan3-ada',
-    label: 'StyleGAN3-ADA',
-    summary:
-      'Menghasilkan citra lubang jalan sintetis untuk menyeimbangkan variasi data latih yang langka.',
-  },
-  {
-    id: 'yolo-detector',
-    label: 'YOLO',
-    summary:
-      'Mendeteksi kandidat lokasi lubang jalan pada frame secara cepat dan real-time.',
-  },
-  {
-    id: 'vit-verifier',
-    label: 'ViT',
-    summary:
-      'Memverifikasi setiap kandidat untuk menyaring false positive seperti bayangan atau tambalan aspal.',
-  },
-];
-
-function normalizeSkillsData(skillsProp) {
+function normalizeSkillsData(skillsProp, localizedFallback) {
   if (
     skillsProp &&
     !Array.isArray(skillsProp) &&
@@ -45,33 +26,39 @@ function normalizeSkillsData(skillsProp) {
       frameworks: skillsProp.frameworks,
     };
   }
-  return fallbackSkills;
+  return localizedFallback;
 }
 
 export function SkillsSection({
-  skills = fallbackSkills,
-  aiPipeline = fallbackAiShowcasePipeline,
+  skills,
+  aiPipeline,
   activeCategory = null,
   onSelectCategory,
   onOpenAiArchitecture,
+  lang = 'en',
 }) {
-  const { roles, frameworks } = normalizeSkillsData(skills);
+  const copy = getUiCopy(lang).skills;
+  const localizedSnapshot = getLocalizedFallbackSnapshot(lang);
+  const { roles, frameworks } = normalizeSkillsData(skills, localizedSnapshot.skills);
+  const resolvedPipeline = aiPipeline || localizedSnapshot.aiPipeline;
   const [aiModalOpen, setAiModalOpen] = useState(false);
   const closeButtonRef = useRef(null);
   const triggerButtonRef = useRef(null);
 
   const research =
-    aiPipeline?.researchShowcase || fallbackAiShowcasePipeline.researchShowcase;
+    resolvedPipeline?.researchShowcase || localizedSnapshot.aiPipeline.researchShowcase;
   const compactStages =
     Array.isArray(research?.compactStages) && research.compactStages.length > 0
       ? research.compactStages
-      : DEFAULT_COMPACT_STAGES;
+      : localizedSnapshot.aiPipeline.researchShowcase.compactStages;
   const fullStages =
     Array.isArray(research?.stages) && research.stages.length > 0
       ? research.stages
-      : fallbackAiShowcasePipeline.researchShowcase.stages;
+      : localizedSnapshot.aiPipeline.researchShowcase.stages;
   const costEfficiency =
-    research?.costEfficiency || fallbackAiShowcasePipeline.researchShowcase.costEfficiency;
+    research?.costEfficiency || localizedSnapshot.aiPipeline.researchShowcase.costEfficiency;
+  const thesisGains =
+    research?.thesisGains || localizedSnapshot.aiPipeline.researchShowcase.thesisGains;
 
   useEffect(() => {
     if (!aiModalOpen) return undefined;
@@ -108,14 +95,13 @@ export function SkillsSection({
     >
       <div className="mb-10">
         <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/35 bg-cyan-400/10 px-3.5 py-1 font-mono text-sm uppercase tracking-wider text-cyan-300">
-          Core Competencies
+          {copy.badge}
         </span>
         <h2 className="mt-3 font-display text-3xl font-bold text-slate-50 sm:text-4xl">
-          Roles &amp; <span className="text-gradient-cyber">Core Frameworks</span>
+          {copy.headingLead} <span className="text-gradient-cyber">{copy.headingAccent}</span>
         </h2>
         <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-200">
-          Focused engineering capabilities across AI/ML Computer Vision and full-stack Node.js &amp;
-          React software delivery.
+          {copy.subtitle}
         </p>
       </div>
 
@@ -233,10 +219,10 @@ export function SkillsSection({
         <div className="flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-5 sm:flex-row sm:items-center">
           <div>
             <span className="font-mono text-sm uppercase tracking-wider text-cyan-300">
-              AI / ML Thesis Pipeline
+              {copy.thesisKicker}
             </span>
             <h3 className="mt-1 font-display text-xl font-semibold text-slate-50">
-              StyleGAN3-ADA → YOLO → Vision Transformer (ViT)
+              {copy.thesisHeading}
             </h3>
           </div>
 
@@ -246,7 +232,7 @@ export function SkillsSection({
             onClick={handleOpenModal}
             className="cyber-focus-ring inline-flex items-center gap-2 self-start rounded-xl border border-cyan-400/45 bg-cyan-400/15 px-4 py-2.5 font-mono text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/25 sm:self-auto"
           >
-            <span>View AI Architecture</span>
+            <span>{copy.viewAiArchitecture}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
@@ -259,7 +245,7 @@ export function SkillsSection({
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-sm font-semibold text-cyan-300">
-                  Step 0{idx + 1}
+                  {copy.stepPrefix} 0{idx + 1}
                 </span>
                 {idx < compactStages.length - 1 && (
                   <ArrowRight className="hidden h-4 w-4 text-slate-400 md:block" aria-hidden="true" />
@@ -309,7 +295,7 @@ export function SkillsSection({
                 ref={closeButtonRef}
                 type="button"
                 onClick={handleCloseModal}
-                aria-label="Close AI architecture modal"
+                aria-label={copy.modalCloseLabel}
                 className="cyber-focus-ring inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-[#060913] text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-300"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -338,18 +324,62 @@ export function SkillsSection({
                     <span className="font-mono text-sm text-slate-300">{stage.role}</span>
                   </div>
                   <p className="mt-3 text-base leading-relaxed text-slate-200">
-                    <strong className="text-slate-50">Input:</strong> {stage.inputDescription}
+                    <strong className="text-slate-50">{copy.modalInputLabel}:</strong>{' '}
+                    {stage.inputDescription}
                   </p>
                   <p className="mt-2 text-base leading-relaxed text-slate-200">
-                    <strong className="text-slate-50">Output:</strong> {stage.outputDescription}
+                    <strong className="text-slate-50">{copy.modalOutputLabel}:</strong>{' '}
+                    {stage.outputDescription}
                   </p>
                   <p className="mt-2 text-base leading-relaxed text-slate-300">
-                    <strong className="text-slate-100">Architecture:</strong>{' '}
+                    <strong className="text-slate-100">{copy.modalArchLabel}:</strong>{' '}
                     {stage.architectureNotes}
                   </p>
                 </div>
               ))}
             </div>
+
+            {thesisGains && (
+              <section
+                aria-label={thesisGains.title || copy.thesisGainsBadge}
+                className="mt-6 rounded-2xl border border-cyan-400/35 bg-cyan-500/8 p-5"
+              >
+                <div className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-cyan-300">
+                  <BarChart3 className="h-4 w-4" aria-hidden="true" />
+                  <span>{thesisGains.title || copy.thesisGainsBadge}</span>
+                </div>
+                {thesisGains.methodologyNote && (
+                  <p className="mt-2 text-base leading-relaxed text-slate-200">
+                    {thesisGains.methodologyNote}
+                  </p>
+                )}
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {(thesisGains.metrics || []).map((metric) => (
+                    <div
+                      key={metric.id || metric.label}
+                      className="rounded-xl border border-cyan-400/25 bg-[#060913]/85 p-4"
+                    >
+                      <p className="font-mono text-sm font-medium text-slate-200">{metric.label}</p>
+                      <p className="mt-1.5 font-display text-2xl font-bold text-cyan-300">
+                        {metric.increase || metric.gainBadge}
+                      </p>
+                      {metric.baselineNote && (
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                          {metric.baselineNote}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                {thesisGains.conclusionSummary && (
+                  <p className="mt-4 rounded-xl border border-cyan-400/25 bg-[#060913]/75 p-4 text-base leading-relaxed text-slate-100">
+                    {thesisGains.conclusionSummary}
+                  </p>
+                )}
+              </section>
+            )}
 
             {costEfficiency && (
               <div className="mt-6 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-5">

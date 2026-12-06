@@ -7,8 +7,8 @@ import { sendSuccess } from '../middleware/errorHandler.js';
 export function createAiShowcaseRouter({ portfolioService }) {
   const router = Router();
 
-  router.get('/pipeline', async (_req, res) => {
-    const pipeline = await portfolioService.getAiShowcasePipeline();
+  router.get('/pipeline', async (req, res) => {
+    const pipeline = await portfolioService.getAiShowcasePipeline(req.query.lang);
     sendSuccess(res, pipeline);
   });
 

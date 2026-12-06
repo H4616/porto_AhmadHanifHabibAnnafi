@@ -34,7 +34,7 @@ describe('Wave 1 hooks', () => {
   describe('usePortfolioData', () => {
     it('loads bundle, projects, skillsMatrix, and aiPipeline in parallel', async () => {
       globalThis.fetch = vi.fn((url) => {
-        if (url === '/api/portfolio') {
+        if (url.startsWith('/api/portfolio')) {
           return Promise.resolve(
             jsonResponse({
               profile: fallbackSnapshot.profile,
@@ -45,13 +45,13 @@ describe('Wave 1 hooks', () => {
             })
           );
         }
-        if (url === '/api/projects') {
+        if (url.startsWith('/api/projects')) {
           return Promise.resolve(jsonResponse(fallbackSnapshot.projects));
         }
-        if (url === '/api/skills/matrix') {
+        if (url.startsWith('/api/skills/matrix')) {
           return Promise.resolve(jsonResponse(fallbackSnapshot.skillsMatrix));
         }
-        if (url === '/api/ai-showcase/pipeline') {
+        if (url.startsWith('/api/ai-showcase/pipeline')) {
           return Promise.resolve(jsonResponse(fallbackSnapshot.aiShowcasePipeline));
         }
         return Promise.reject(new Error(`Unexpected URL: ${url}`));

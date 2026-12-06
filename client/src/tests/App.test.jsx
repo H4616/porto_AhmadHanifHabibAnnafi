@@ -1,14 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-  fallbackAiShowcasePipeline,
+  getLocalizedFallbackSnapshot,
   fallbackAnalyticsSummary,
-  fallbackEducation,
-  fallbackExperiences,
-  fallbackOrganizations,
-  fallbackProfile,
-  fallbackProjects,
-  fallbackSkills,
   fallbackSkillsMatrix,
 } from '../data/fallbackSnapshot';
 
@@ -78,42 +72,43 @@ describe('App full integration (Wave S2 — 5 Clean Sections + Pop-ups)', () => 
     );
 
     globalThis.fetch = vi.fn((url, init) => {
-      if (url === '/api/portfolio') {
+      const parsed = new URL(url, 'http://localhost');
+      const lang = parsed.searchParams.get('lang') === 'id' ? 'id' : 'en';
+      const snap = getLocalizedFallbackSnapshot(lang);
+
+      if (parsed.pathname === '/api/portfolio') {
         return Promise.resolve(
           jsonEnvelope({
-            profile: fallbackProfile,
-            education: fallbackEducation,
-            skills: fallbackSkills,
-            experiences: fallbackExperiences,
-            organizations: fallbackOrganizations,
+            profile: snap.profile,
+            education: snap.education,
+            skills: snap.skills,
+            experiences: snap.experiences,
+            organizations: snap.organizations,
           })
         );
       }
-      if (url === '/api/projects') {
-        return Promise.resolve(jsonEnvelope(fallbackProjects));
-      }
-      if (url.startsWith('/api/projects?category=')) {
-        const cat = decodeURIComponent(url.split('=')[1]);
+      if (parsed.pathname === '/api/projects') {
+        const cat = parsed.searchParams.get('category');
         const filtered =
-          cat === 'all'
-            ? fallbackProjects
-            : fallbackProjects.filter((p) => p.category === cat);
+          !cat || cat === 'all'
+            ? snap.projects
+            : snap.projects.filter((p) => p.category === cat);
         return Promise.resolve(jsonEnvelope(filtered));
       }
-      if (url === '/api/skills/matrix') {
+      if (parsed.pathname === '/api/skills/matrix') {
         return Promise.resolve(jsonEnvelope(fallbackSkillsMatrix));
       }
-      if (url === '/api/ai-showcase/pipeline') {
-        return Promise.resolve(jsonEnvelope(fallbackAiShowcasePipeline));
+      if (parsed.pathname === '/api/ai-showcase/pipeline') {
+        return Promise.resolve(jsonEnvelope(snap.aiPipeline));
       }
-      if (url === '/api/analytics/summary') {
+      if (parsed.pathname === '/api/analytics/summary') {
         return Promise.resolve(jsonEnvelope(fallbackAnalyticsSummary));
       }
-      if (url === '/api/analytics/events') {
+      if (parsed.pathname === '/api/analytics/events') {
         recordedAnalytics.push(JSON.parse(init.body));
         return Promise.resolve(jsonEnvelope({ recorded: true }, 201));
       }
-      if (url === '/api/contact') {
+      if (parsed.pathname === '/api/contact') {
         return Promise.resolve(jsonEnvelope({ id: 'msg-500', status: 'received' }, 201));
       }
       return Promise.reject(new Error(`Unexpected fetch URL: ${url}`));
@@ -148,8 +143,10 @@ describe('App full integration (Wave S2 — 5 Clean Sections + Pop-ups)', () => 
     expect(screen.queryByLabelText(/live telemetry summary/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/ai & cloud-ml architecture lab/i)).not.toBeInTheDocument();
 
-    // Clean UI without KPPS/KPU or internal dev jargon
+    // Clean UI without KPPS/KPU, Download CV, raw thesis scores, or internal dev jargon
     expect(container.textContent).not.toMatch(/\b(?:kpps|kpu)\b/i);
+    expect(container.textContent).not.toMatch(/download cv|print ats/i);
+    expect(container.textContent).not.toMatch(/0\.781|0\.613/);
     expect(container.textContent).not.toMatch(/live api|snapshot mode|endpoint: post/i);
 
     await waitFor(() =>
@@ -208,7 +205,7 @@ describe('App full integration (Wave S2 — 5 Clean Sections + Pop-ups)', () => 
     fireEvent.click(detailButtons[1]);
 
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText('Financial & Cost Impact')).toBeInTheDocument();
+    expect(within(dialog).getByText('Operational & Financial Cost Impact')).toBeInTheDocument();
     expect(within(dialog).getByRole('link', { name: /open live app/i })).toHaveAttribute(
       'href',
       'https://care.yia.co.id/'
@@ -254,5 +251,23 @@ describe('App full integration (Wave S2 — 5 Clean Sections + Pop-ups)', () => 
     expect(
       await within(contactSection).findByText(/message transmitted successfully/i)
     ).toBeInTheDocument();
+  });
+
+  it('switches language EN | ID cleanly and persists portfolio_lang', async () => {
+    render(<App />);
+
+    await waitFor(() =>
+      expect(screen.getByTestId('mock-hero-neural-core')).toBeInTheDocument()
+    );
+    expect(document.documentElement.lang).toBe('en');
+
+    const idButtons = screen.getAllByRole('button', { name: 'ID' });
+    fireEvent.click(idButtons[0]);
+
+    await waitFor(() => {
+      expect(document.documentElement.lang).toBe('id');
+      expect(localStorage.getItem('portfolio_lang')).toBe('id');
+      expect(screen.getByRole('link', { name: /lihat proyek/i })).toBeInTheDocument();
+    });
   });
 });

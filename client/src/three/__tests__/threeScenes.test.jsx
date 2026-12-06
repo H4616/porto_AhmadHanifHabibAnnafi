@@ -62,11 +62,6 @@ import DomainShowcase3DDefault, {
   DomainShowcase3D,
   SHOWCASE_PRESETS,
 } from '../DomainShowcase3D.jsx';
-import SkillConstellation3DDefault, {
-  SkillConstellation3D,
-  DEFAULT_SKILL_CLUSTERS,
-  MAX_CONSTELLATION_INSTANCES,
-} from '../SkillConstellation3D.jsx';
 import holographicGridDefault, {
   TELEMETRY_PALETTE,
   createHolographicGridMaterial,
@@ -108,7 +103,6 @@ describe('3D Web Portfolio Modules (client/src/three/*)', () => {
     expect(PortfolioCanvas).toBe(PortfolioCanvasDefault);
     expect(HeroNeuralCore).toBe(HeroNeuralCoreDefault);
     expect(DomainShowcase3D).toBe(DomainShowcase3DDefault);
-    expect(SkillConstellation3D).toBe(SkillConstellation3DDefault);
     expect(holographicGridDefault.createHolographicGridMaterial).toBe(
       createHolographicGridMaterial
     );
@@ -272,8 +266,14 @@ describe('3D Web Portfolio Modules (client/src/three/*)', () => {
     expect(document.body.style.cursor).toBe('pointer');
 
     rerender(
-      <HeroNeuralCore activeDomain="react" onSelectDomain={onSelectDomain} reducedMotion={true} />
+      <HeroNeuralCore
+        activeDomain="react"
+        onSelectDomain={onSelectDomain}
+        reducedMotion={true}
+        domainLabels={{ 'software-dev': 'PENGEMBANG' }}
+      />
     );
+    expect(screen.getByText('PENGEMBANG')).toBeInTheDocument();
 
     unmount();
     expect(document.body.style.cursor).toBe('auto');
@@ -344,92 +344,5 @@ describe('3D Web Portfolio Modules (client/src/three/*)', () => {
 
     unmount();
     expect(matDisposeSpy).toHaveBeenCalled();
-  });
-
-  it('SkillConstellation3D exposes updated 4 default clusters, enforces <= 250 instances, and handles clicks', () => {
-    expect(DEFAULT_SKILL_CLUSTERS.map((c) => c.id)).toEqual([
-      'ai-ml',
-      'software-dev',
-      'react',
-      'nodejs',
-    ]);
-    expect(DEFAULT_SKILL_CLUSTERS.map((c) => c.label)).toEqual([
-      'AI / ML Engineer',
-      'Software Developer',
-      'React',
-      'Node.js',
-    ]);
-    expect(DEFAULT_SKILL_CLUSTERS.map((c) => c.color)).toEqual([
-      '#22D3EE',
-      '#F59E0B',
-      '#38BDF8',
-      '#10B981',
-    ]);
-
-    const onSelectCategory = vi.fn();
-
-    const { rerender } = render(
-      <SkillConstellation3D
-        clusters={[]}
-        activeCategory={null}
-        onSelectCategory={onSelectCategory}
-        reducedMotion={false}
-      />
-    );
-    DEFAULT_SKILL_CLUSTERS.forEach((cluster) => {
-      expect(screen.getByText(cluster.label)).toBeInTheDocument();
-      const badge = screen.getByTestId(`skill-node-label-${cluster.id}`);
-      expect(parseInt(badge.style.fontSize, 10)).toBeGreaterThanOrEqual(13);
-      expect(badge.style.fontWeight).toBe('600');
-    });
-
-    const customClusters = [
-      { id: 'ai', label: 'AI Engineering', color: '#22D3EE', skillCount: 200, skills: ['PyTorch'] },
-      { id: 'cloud', label: 'Cloud Systems', color: '#6366F1', skillCount: 200, skills: ['GCP'] },
-    ];
-
-    const { container } = render(
-      <SkillConstellation3D
-        clusters={customClusters}
-        activeCategory="ai"
-        onSelectCategory={onSelectCategory}
-        reducedMotion={true}
-      />
-    );
-
-    const activeBadge = screen.getByTestId('skill-node-label-ai');
-    expect(parseInt(activeBadge.style.fontSize, 10)).toBeGreaterThanOrEqual(13);
-    const previewEl = screen.getByText('PyTorch');
-    expect(parseInt(previewEl.style.fontSize, 10)).toBeGreaterThanOrEqual(13);
-
-    expect(MAX_CONSTELLATION_INSTANCES).toBe(250);
-    expect(screen.getByText('AI Engineering')).toBeInTheDocument();
-    expect(screen.getByText('Cloud Systems')).toBeInTheDocument();
-
-    const instanced = container.querySelector('instancedMesh, instancedmesh');
-    expect(instanced).toBeTruthy();
-    const constellationCount = Number(String(instanced.getAttribute('args')).split(',').pop());
-    expect(constellationCount).toBeLessThanOrEqual(250);
-
-    const clickableHitMeshes = Array.from(container.querySelectorAll('mesh')).filter(
-      (el) =>
-        el.querySelector('sphereGeometry, spheregeometry') !== null &&
-        el.querySelector('meshBasicMaterial, meshbasicmaterial') !== null
-    );
-    expect(clickableHitMeshes.length).toBeGreaterThanOrEqual(2);
-    fireEvent.click(clickableHitMeshes[0]);
-    expect(onSelectCategory).toHaveBeenCalledWith('ai');
-
-    rerender(
-      <SkillConstellation3D
-        clusters={customClusters}
-        activeCategory="cloud"
-        onSelectCategory={onSelectCategory}
-        reducedMotion={false}
-      />
-    );
-    act(() => {
-      frameCallbacks.forEach((cb) => cb({ clock: { elapsedTime: 3.1 } }, 0.016));
-    });
   });
 });

@@ -1,5 +1,6 @@
 import { Mail, Phone } from 'lucide-react';
 import { fallbackProfile } from '../../data/fallbackSnapshot';
+import { getUiCopy } from '../../i18n/uiCopy';
 import { NAV_LINKS } from './Navbar';
 
 function LinkedInMark({ className }) {
@@ -18,8 +19,13 @@ function GitHubMark({ className }) {
   );
 }
 
-export function Footer({ profile = fallbackProfile }) {
+export function Footer({ profile = fallbackProfile, lang = 'en' }) {
   const currentYear = new Date().getFullYear();
+  const copy = getUiCopy(lang);
+  const navLinks = NAV_LINKS.map((item) => ({
+    ...item,
+    label: copy.nav.links[item.id] || item.label,
+  }));
 
   return (
     <footer className="border-t border-slate-800/80 bg-[#060913] text-slate-200">
@@ -36,17 +42,17 @@ export function Footer({ profile = fallbackProfile }) {
               </span>
             </div>
             <p className="text-base leading-relaxed text-slate-300">
-              {profile.title}. S.Kom Informatics graduate from UPN “Veteran” Yogyakarta.
+              {profile.title}. {copy.footer.summarySuffix}
             </p>
           </div>
 
           {/* Navigation Sections */}
           <div>
             <h3 className="font-mono text-sm font-semibold uppercase tracking-wider text-cyan-300">
-              Navigation
+              {copy.footer.navigationTitle}
             </h3>
             <ul className="mt-4 grid grid-cols-2 gap-2.5 text-sm">
-              {NAV_LINKS.map((item) => (
+              {navLinks.map((item) => (
                 <li key={item.id}>
                   <a
                     href={item.href}
@@ -62,7 +68,7 @@ export function Footer({ profile = fallbackProfile }) {
           {/* Direct & Social Links */}
           <div>
             <h3 className="font-mono text-sm font-semibold uppercase tracking-wider text-cyan-300">
-              Connect
+              {copy.footer.connectTitle}
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
@@ -117,9 +123,9 @@ export function Footer({ profile = fallbackProfile }) {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-slate-800/80 pt-6 text-sm text-slate-300 sm:flex-row sm:items-center">
           <p>
-            © {currentYear} {profile.name}. All rights reserved.
+            © {currentYear} {profile.name}. {copy.footer.rights}
           </p>
-          <p className="font-mono text-slate-300">Yogyakarta, Indonesia</p>
+          <p className="font-mono text-slate-300">{copy.footer.location}</p>
         </div>
       </div>
     </footer>

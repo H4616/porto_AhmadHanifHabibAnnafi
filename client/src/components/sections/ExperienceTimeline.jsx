@@ -11,11 +11,8 @@ import {
   MapPin,
   Users,
 } from 'lucide-react';
-import {
-  fallbackEducation,
-  fallbackExperiences,
-  fallbackOrganizations,
-} from '../../data/fallbackSnapshot';
+import { getLocalizedFallbackSnapshot } from '../../data/fallbackSnapshot';
+import { getUiCopy } from '../../i18n/uiCopy';
 
 const PROJECT_BY_ENTRY_ID = {
   'exp-nawasena-avsec': 'nawasena-avsec-ecosystem',
@@ -46,14 +43,24 @@ const DOMAIN_BADGE_STYLES = {
 };
 
 export function ExperienceTimeline({
-  education = fallbackEducation,
-  experiences = fallbackExperiences,
-  organizations = fallbackOrganizations,
+  education,
+  experiences,
+  organizations,
   onSelectProject,
   onTabChange,
+  lang = 'en',
 }) {
   const [activeTab, setActiveTab] = useState('work');
   const [expandedIds, setExpandedIds] = useState({});
+  const copy = getUiCopy(lang).experience;
+  const localizedFallback = getLocalizedFallbackSnapshot(lang);
+  const resolvedEducation = Array.isArray(education) ? education : localizedFallback.education;
+  const resolvedExperiences = Array.isArray(experiences)
+    ? experiences
+    : localizedFallback.experiences;
+  const resolvedOrganizations = Array.isArray(organizations)
+    ? organizations
+    : localizedFallback.organizations;
 
   const handleTabSwitch = (nextTab) => {
     setActiveTab(nextTab);
@@ -71,14 +78,14 @@ export function ExperienceTimeline({
       {/* Education Block */}
       <div className="mb-14">
         <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/35 bg-indigo-500/12 px-3.5 py-1 font-mono text-sm uppercase tracking-wider text-indigo-200">
-          Background &amp; Track Record
+          {copy.badge}
         </span>
         <h2 className="mt-3 font-display text-3xl font-bold text-slate-50 sm:text-4xl">
-          Education &amp; <span className="text-gradient-cyber">Experience</span>
+          {copy.headingLead} <span className="text-gradient-cyber">{copy.headingAccent}</span>
         </h2>
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {education.map((edu, index) => (
+          {resolvedEducation.map((edu, index) => (
             <article
               key={edu.id || edu.institution}
               className="glass-panel glass-panel-hover rounded-2xl p-6"
@@ -112,13 +119,13 @@ export function ExperienceTimeline({
                   {edu.gpa && (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/12 px-3 py-1 font-semibold text-emerald-200">
                       <Award className="h-4 w-4" aria-hidden="true" />
-                      GPA {edu.gpa}
+                      {copy.gpaLabel} {edu.gpa}
                     </span>
                   )}
                   {edu.averageScore && (
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/40 bg-indigo-500/12 px-3 py-1 font-semibold text-indigo-200">
                       <Award className="h-4 w-4" aria-hidden="true" />
-                      Average Score {edu.averageScore}
+                      {copy.averageScoreLabel} {edu.averageScore}
                     </span>
                   )}
                 </div>
@@ -128,7 +135,7 @@ export function ExperienceTimeline({
                 <div className="mt-4 rounded-xl border border-slate-800 bg-[#060913]/80 p-4">
                   <div className="flex items-center gap-2 font-mono text-sm text-cyan-300">
                     <BookOpen className="h-4 w-4" aria-hidden="true" />
-                    <span>Undergraduate Thesis</span>
+                    <span>{copy.thesisLabel}</span>
                   </div>
                   <p className="mt-1.5 text-base leading-relaxed text-slate-100">{edu.thesis}</p>
                 </div>
@@ -142,11 +149,10 @@ export function ExperienceTimeline({
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
           <h3 className="font-display text-2xl font-bold text-slate-50 sm:text-3xl">
-            Work, Programs &amp; Organizations
+            {copy.subHeading}
           </h3>
           <p className="mt-1.5 max-w-2xl text-base leading-relaxed text-slate-200">
-            Engineering internships, Nawasena AVSEC backend &amp; DevOps, Bangkit Academy cohorts,
-            and campus communities.
+            {copy.subDescription}
           </p>
         </div>
 
@@ -169,9 +175,9 @@ export function ExperienceTimeline({
             }`}
           >
             <Briefcase className="h-4 w-4" aria-hidden="true" />
-            <span>Work &amp; Programs</span>
+            <span>{copy.tabWork}</span>
             <span className="rounded-full bg-[#060913] px-2.5 py-0.5 font-mono text-sm text-cyan-300">
-              {experiences.length}
+              {resolvedExperiences.length}
             </span>
           </button>
 
@@ -189,9 +195,9 @@ export function ExperienceTimeline({
             }`}
           >
             <Users className="h-4 w-4" aria-hidden="true" />
-            <span>Organizations</span>
+            <span>{copy.tabOrgs}</span>
             <span className="rounded-full bg-[#060913] px-2.5 py-0.5 font-mono text-sm text-indigo-300">
-              {organizations.length}
+              {resolvedOrganizations.length}
             </span>
           </button>
         </div>
@@ -205,7 +211,7 @@ export function ExperienceTimeline({
           aria-labelledby="tab-work"
           className="mt-8 grid gap-5"
         >
-          {experiences.map((exp) => {
+          {resolvedExperiences.map((exp) => {
             const domain = exp.domain || DOMAIN_BY_ENTRY_ID[exp.id] || 'Engineering';
             const projectSlug = exp.projectSlug ?? PROJECT_BY_ENTRY_ID[exp.id] ?? null;
             const domainBadge =
@@ -213,7 +219,11 @@ export function ExperienceTimeline({
               'border-slate-700 bg-slate-800/60 text-slate-200';
             const highlights = Array.isArray(exp.highlights) ? exp.highlights : [];
             const isExpanded = Boolean(expandedIds[exp.id]);
-            const visibleHighlights = isExpanded ? highlights : highlights.slice(0, 1);
+            const defaultVisibleCount =
+              exp.id === 'exp-nawasena-avsec' || exp.id === 'exp-injourney-yia' ? 3 : 1;
+            const visibleHighlights = isExpanded
+              ? highlights
+              : highlights.slice(0, defaultVisibleCount);
 
             return (
               <article key={exp.id} className="glass-panel glass-panel-hover rounded-2xl p-6">
@@ -278,7 +288,7 @@ export function ExperienceTimeline({
                     onClick={() => toggleExpanded(exp.id)}
                     className="cyber-focus-ring inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[#060913] px-3.5 py-2 font-mono text-sm font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-200"
                   >
-                    <span>{isExpanded ? 'Hide Details' : 'Details'}</span>
+                    <span>{isExpanded ? copy.detailsHide : copy.detailsShow}</span>
                     {isExpanded ? (
                       <ChevronUp className="h-4 w-4" aria-hidden="true" />
                     ) : (
@@ -292,7 +302,7 @@ export function ExperienceTimeline({
                       onClick={() => onSelectProject(projectSlug)}
                       className="cyber-focus-ring inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/40 bg-cyan-400/12 px-3.5 py-2 font-mono text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/22"
                     >
-                      <span>Inspect Project</span>
+                      <span>{copy.inspectProject}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   )}
@@ -311,7 +321,7 @@ export function ExperienceTimeline({
           aria-labelledby="tab-organizations"
           className="mt-8 grid gap-6 md:grid-cols-2"
         >
-          {organizations.map((org) => {
+          {resolvedOrganizations.map((org) => {
             const orgTitle = org.organization || org.name;
             const projectSlug = org.projectSlug ?? PROJECT_BY_ENTRY_ID[org.id] ?? null;
 
@@ -354,7 +364,7 @@ export function ExperienceTimeline({
                       onClick={() => onSelectProject(projectSlug)}
                       className="cyber-focus-ring inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/40 bg-emerald-500/12 px-4 py-2 font-mono text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/22"
                     >
-                      <span>Inspect Project</span>
+                      <span>{copy.inspectProject}</span>
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { fallbackSnapshot } from '../data/fallbackSnapshot';
+import { getLocalizedFallbackSnapshot } from '../data/fallbackSnapshot';
 import {
   fetchAiShowcasePipeline,
   fetchPortfolioBundle,
@@ -25,52 +25,57 @@ function unwrapSettled(settledResult, fallbackValue) {
   };
 }
 
-export function usePortfolioData({ initialCategory = 'all', autoLoad = true } = {}) {
+export function usePortfolioData({
+  initialCategory = 'all',
+  lang = 'en',
+  autoLoad = true,
+} = {}) {
+  const initialSnap = getLocalizedFallbackSnapshot(lang);
+
   const [bundle, setBundle] = useState(() => ({
-    profile: fallbackSnapshot.profile,
-    education: fallbackSnapshot.education,
-    skills: fallbackSnapshot.skills,
-    experiences: fallbackSnapshot.experiences,
-    organizations: fallbackSnapshot.organizations,
-    projects: fallbackSnapshot.projects,
+    profile: initialSnap.profile,
+    education: initialSnap.education,
+    skills: initialSnap.skills,
+    experiences: initialSnap.experiences,
+    organizations: initialSnap.organizations,
+    projects: initialSnap.projects,
   }));
-  const [projects, setProjects] = useState(fallbackSnapshot.projects);
-  const [skillsMatrix, setSkillsMatrix] = useState(fallbackSnapshot.skillsMatrix);
-  const [aiPipeline, setAiPipeline] = useState(fallbackSnapshot.aiShowcasePipeline);
+  const [projects, setProjects] = useState(initialSnap.projects);
+  const [skillsMatrix, setSkillsMatrix] = useState(initialSnap.skillsMatrix);
+  const [aiPipeline, setAiPipeline] = useState(initialSnap.aiShowcasePipeline);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [loading, setLoading] = useState(autoLoad);
   const [isFallback, setIsFallback] = useState(false);
   const [error, setError] = useState(null);
 
   const loadAll = useCallback(
-    async (categoryToLoad = selectedCategory) => {
+    async (categoryToLoad = selectedCategory, langToLoad = lang) => {
       setLoading(true);
       setError(null);
+      const snap = getLocalizedFallbackSnapshot(langToLoad);
 
       const [bundleRes, projectsRes, skillsRes, aiRes] = await Promise.allSettled([
-        fetchPortfolioBundle(),
-        fetchProjects(categoryToLoad),
-        fetchSkillsMatrix(),
-        fetchAiShowcasePipeline(),
+        fetchPortfolioBundle({ lang: langToLoad }),
+        fetchProjects(categoryToLoad, { lang: langToLoad }),
+        fetchSkillsMatrix({ lang: langToLoad }),
+        fetchAiShowcasePipeline({ lang: langToLoad }),
       ]);
 
       const resolvedBundle = unwrapSettled(bundleRes, {
-        profile: fallbackSnapshot.profile,
-        education: fallbackSnapshot.education,
-        skills: fallbackSnapshot.skills,
-        experiences: fallbackSnapshot.experiences,
-        organizations: fallbackSnapshot.organizations,
-        projects: fallbackSnapshot.projects,
+        profile: snap.profile,
+        education: snap.education,
+        skills: snap.skills,
+        experiences: snap.experiences,
+        organizations: snap.organizations,
+        projects: snap.projects,
       });
-      const resolvedProjects = unwrapSettled(projectsRes, fallbackSnapshot.projects);
-      const resolvedSkills = unwrapSettled(skillsRes, fallbackSnapshot.skillsMatrix);
-      const resolvedAi = unwrapSettled(aiRes, fallbackSnapshot.aiShowcasePipeline);
+      const resolvedProjects = unwrapSettled(projectsRes, snap.projects);
+      const resolvedSkills = unwrapSettled(skillsRes, snap.skillsMatrix);
+      const resolvedAi = unwrapSettled(aiRes, snap.aiShowcasePipeline);
 
       setBundle(resolvedBundle.data);
       setProjects(
-        Array.isArray(resolvedProjects.data)
-          ? resolvedProjects.data
-          : fallbackSnapshot.projects
+        Array.isArray(resolvedProjects.data) ? resolvedProjects.data : snap.projects
       );
       setSkillsMatrix(resolvedSkills.data);
       setAiPipeline(resolvedAi.data);
@@ -89,7 +94,7 @@ export function usePortfolioData({ initialCategory = 'all', autoLoad = true } = 
       );
       setLoading(false);
     },
-    [selectedCategory]
+    [selectedCategory, lang]
   );
 
   useEffect(() => {
@@ -97,33 +102,33 @@ export function usePortfolioData({ initialCategory = 'all', autoLoad = true } = 
       return undefined;
     }
     let active = true;
+    const snap = getLocalizedFallbackSnapshot(lang);
+
     (async () => {
       const [bundleRes, projectsRes, skillsRes, aiRes] = await Promise.allSettled([
-        fetchPortfolioBundle(),
-        fetchProjects(initialCategory),
-        fetchSkillsMatrix(),
-        fetchAiShowcasePipeline(),
+        fetchPortfolioBundle({ lang }),
+        fetchProjects(selectedCategory, { lang }),
+        fetchSkillsMatrix({ lang }),
+        fetchAiShowcasePipeline({ lang }),
       ]);
 
       if (!active) return;
 
       const resolvedBundle = unwrapSettled(bundleRes, {
-        profile: fallbackSnapshot.profile,
-        education: fallbackSnapshot.education,
-        skills: fallbackSnapshot.skills,
-        experiences: fallbackSnapshot.experiences,
-        organizations: fallbackSnapshot.organizations,
-        projects: fallbackSnapshot.projects,
+        profile: snap.profile,
+        education: snap.education,
+        skills: snap.skills,
+        experiences: snap.experiences,
+        organizations: snap.organizations,
+        projects: snap.projects,
       });
-      const resolvedProjects = unwrapSettled(projectsRes, fallbackSnapshot.projects);
-      const resolvedSkills = unwrapSettled(skillsRes, fallbackSnapshot.skillsMatrix);
-      const resolvedAi = unwrapSettled(aiRes, fallbackSnapshot.aiShowcasePipeline);
+      const resolvedProjects = unwrapSettled(projectsRes, snap.projects);
+      const resolvedSkills = unwrapSettled(skillsRes, snap.skillsMatrix);
+      const resolvedAi = unwrapSettled(aiRes, snap.aiShowcasePipeline);
 
       setBundle(resolvedBundle.data);
       setProjects(
-        Array.isArray(resolvedProjects.data)
-          ? resolvedProjects.data
-          : fallbackSnapshot.projects
+        Array.isArray(resolvedProjects.data) ? resolvedProjects.data : snap.projects
       );
       setSkillsMatrix(resolvedSkills.data);
       setAiPipeline(resolvedAi.data);
@@ -145,31 +150,36 @@ export function usePortfolioData({ initialCategory = 'all', autoLoad = true } = 
     return () => {
       active = false;
     };
-  }, [autoLoad, initialCategory]);
+  }, [autoLoad, lang, selectedCategory]);
 
-  const filterProjectsByCategory = useCallback(async (category) => {
-    const nextCategory = category || 'all';
-    setSelectedCategory(nextCategory);
-    try {
-      const res = await fetchProjects(nextCategory);
-      setProjects(Array.isArray(res.data) ? res.data : []);
-      if (res.isFallback) {
-        setIsFallback(true);
+  const filterProjectsByCategory = useCallback(
+    async (category) => {
+      const nextCategory = category || 'all';
+      setSelectedCategory(nextCategory);
+      try {
+        const res = await fetchProjects(nextCategory, { lang });
+        setProjects(Array.isArray(res.data) ? res.data : []);
+        if (res.isFallback) {
+          setIsFallback(true);
+        }
+        return res;
+      } catch (err) {
+        setError(err?.message || 'Failed to filter projects');
+        return null;
       }
-      return res;
-    } catch (err) {
-      setError(err?.message || 'Failed to filter projects');
-      return null;
-    }
-  }, []);
+    },
+    [lang]
+  );
+
+  const fallbackCurrent = getLocalizedFallbackSnapshot(lang);
 
   return {
     bundle,
-    profile: bundle.profile || fallbackSnapshot.profile,
-    education: bundle.education || fallbackSnapshot.education,
-    skills: bundle.skills || fallbackSnapshot.skills,
-    experiences: bundle.experiences || fallbackSnapshot.experiences,
-    organizations: bundle.organizations || fallbackSnapshot.organizations,
+    profile: bundle.profile || fallbackCurrent.profile,
+    education: bundle.education || fallbackCurrent.education,
+    skills: bundle.skills || fallbackCurrent.skills,
+    experiences: bundle.experiences || fallbackCurrent.experiences,
+    organizations: bundle.organizations || fallbackCurrent.organizations,
     projects,
     skillsMatrix,
     aiPipeline,
@@ -178,7 +188,7 @@ export function usePortfolioData({ initialCategory = 'all', autoLoad = true } = 
     isFallback,
     error,
     filterProjectsByCategory,
-    refresh: () => loadAll(selectedCategory),
+    refresh: () => loadAll(selectedCategory, lang),
   };
 }
 

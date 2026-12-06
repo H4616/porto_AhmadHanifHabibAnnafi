@@ -40,6 +40,27 @@ describe('Layout and Independent Sections (Wave S2)', () => {
       expect(onToggle3D).toHaveBeenCalledTimes(1);
     });
 
+    it('renders EN | ID language switcher and triggers onChangeLang', () => {
+      const onChangeLang = vi.fn();
+      render(
+        <Navbar
+          is3DEnabled={true}
+          supportsWebGL={true}
+          onToggle3D={vi.fn()}
+          lang="en"
+          onChangeLang={onChangeLang}
+        />
+      );
+
+      const enBtn = screen.getByRole('button', { name: 'EN' });
+      const idBtn = screen.getByRole('button', { name: 'ID' });
+      expect(enBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(idBtn).toHaveAttribute('aria-pressed', 'false');
+
+      fireEvent.click(idBtn);
+      expect(onChangeLang).toHaveBeenCalledWith('id');
+    });
+
     it('displays 2D View label when 3D mode is disabled', () => {
       render(<Navbar is3DEnabled={false} supportsWebGL={false} onToggle3D={vi.fn()} />);
 
@@ -76,10 +97,17 @@ describe('Layout and Independent Sections (Wave S2)', () => {
       expect(orgTab).toHaveAttribute('aria-selected', 'false');
 
       expect(
-        screen.getByText('Nawasena — Airport Security (AVSEC) Ecosystem')
+        screen.getByRole('heading', { name: /backend engineer & devops/i })
       ).toBeInTheDocument();
-      expect(screen.getByText('InJourney Airports – Kacab YIA')).toBeInTheDocument();
+      expect(
+        screen.getAllByText('InJourney Airports – Yogyakarta International Airport (YIA)')
+      ).toHaveLength(2);
+      expect(screen.getByText(/national gateball championship/i)).toBeInTheDocument();
       expect(container.textContent).not.toMatch(/\b(?:kpps|kpu)\b/i);
+
+      // Nawasena & YIA show 3 highlights directly visible without clicking Details
+      expect(screen.getByText(/multi-stage dockerfiles/i)).toBeInTheDocument();
+      expect(screen.getByText(/linux production servers/i)).toBeInTheDocument();
 
       // Expand Details on first experience entry
       const detailButtons = screen.getAllByRole('button', { name: /^details$/i });

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Box, Cpu, Menu, X } from 'lucide-react';
+import { getUiCopy } from '../../i18n/uiCopy';
 
 export const NAV_LINKS = [
   { id: 'hero', label: 'Overview', href: '#hero' },
@@ -15,8 +16,15 @@ export function Navbar({
   onToggle3D,
   activeSection = 'hero',
   onNavigate,
+  lang = 'en',
+  onChangeLang,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const copy = getUiCopy(lang).nav;
+  const localizedLinks = NAV_LINKS.map((item) => ({
+    ...item,
+    label: copy.links[item.id] || item.label,
+  }));
 
   const handleNavClick = (sectionId) => {
     setMobileOpen(false);
@@ -28,6 +36,12 @@ export function Navbar({
   const handleModeToggle = () => {
     if (typeof onToggle3D === 'function') {
       onToggle3D();
+    }
+  };
+
+  const handleLangSelect = (nextLang) => {
+    if (typeof onChangeLang === 'function') {
+      onChangeLang(nextLang);
     }
   };
 
@@ -50,7 +64,7 @@ export function Navbar({
 
         {/* Desktop Nav Links (5 Clean Sections) */}
         <nav aria-label="Primary Navigation" className="hidden items-center gap-1.5 lg:flex">
-          {NAV_LINKS.map((item) => {
+          {localizedLinks.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
@@ -69,18 +83,43 @@ export function Navbar({
           })}
         </nav>
 
-        {/* Right 3D View / 2D View Toggle + Mobile Menu */}
-        <div className="flex items-center gap-3">
+        {/* Right Language Switcher + 3D/2D Toggle + Mobile Menu */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <div
+            role="group"
+            aria-label={copy.langSwitchLabel}
+            className="hidden items-center rounded-lg border border-slate-700/80 bg-[#0D1324] p-0.5 sm:inline-flex"
+          >
+            {['en', 'id'].map((code) => {
+              const active = lang === code;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => handleLangSelect(code)}
+                  aria-pressed={active}
+                  className={`cyber-focus-ring rounded-md px-2.5 py-1.5 font-mono text-sm font-semibold uppercase transition ${
+                    active
+                      ? 'bg-cyan-400/20 text-cyan-200 ring-1 ring-cyan-400/40'
+                      : 'text-slate-300 hover:text-slate-50'
+                  }`}
+                >
+                  {code.toUpperCase()}
+                </button>
+              );
+            })}
+          </div>
+
           <button
             type="button"
             onClick={handleModeToggle}
             aria-pressed={Boolean(is3DEnabled)}
             title={
               !supportsWebGL
-                ? 'WebGL is unavailable on this browser; 2D View is active'
+                ? copy.webglUnavailableTitle
                 : is3DEnabled
-                  ? 'Switch to 2D View'
-                  : 'Switch to 3D View'
+                  ? copy.view2DTitle
+                  : copy.view3DTitle
             }
             className={`cyber-focus-ring inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 font-mono text-sm font-medium transition ${
               is3DEnabled
@@ -91,12 +130,12 @@ export function Navbar({
             {is3DEnabled ? (
               <>
                 <Box className="h-4 w-4 text-cyan-300" aria-hidden="true" />
-                <span>3D View</span>
+                <span>{copy.view3D}</span>
               </>
             ) : (
               <>
                 <Cpu className="h-4 w-4 text-indigo-300" aria-hidden="true" />
-                <span>2D View</span>
+                <span>{copy.view2D}</span>
               </>
             )}
           </button>
@@ -105,7 +144,7 @@ export function Navbar({
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-label="Toggle navigation menu"
+            aria-label={copy.menuLabel}
             className="cyber-focus-ring inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700/80 bg-[#0D1324] text-slate-100 transition hover:border-cyan-400/50 hover:text-cyan-300 lg:hidden"
           >
             {mobileOpen ? (
@@ -119,9 +158,37 @@ export function Navbar({
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-800/80 bg-[#060913]/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+        <div className="space-y-3 border-t border-slate-800/80 bg-[#060913]/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+          <div className="flex items-center justify-between sm:hidden">
+            <span className="font-mono text-sm text-slate-300">{copy.langSwitchLabel}</span>
+            <div
+              role="group"
+              aria-label={copy.langSwitchLabel}
+              className="inline-flex items-center rounded-lg border border-slate-700/80 bg-[#0D1324] p-0.5"
+            >
+              {['en', 'id'].map((code) => {
+                const active = lang === code;
+                return (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => handleLangSelect(code)}
+                    aria-pressed={active}
+                    className={`cyber-focus-ring rounded-md px-3 py-1.5 font-mono text-sm font-semibold uppercase transition ${
+                      active
+                        ? 'bg-cyan-400/20 text-cyan-200 ring-1 ring-cyan-400/40'
+                        : 'text-slate-300 hover:text-slate-50'
+                    }`}
+                  >
+                    {code.toUpperCase()}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <nav aria-label="Mobile Navigation" className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-            {NAV_LINKS.map((item) => {
+            {localizedLinks.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a

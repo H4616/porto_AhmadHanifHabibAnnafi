@@ -70,7 +70,7 @@ describe('apiClient', () => {
       const result = await fetchPortfolioBundle();
 
       expect(fetchMock).toHaveBeenCalledTimes(1);
-      expect(fetchMock.mock.calls[0][0]).toBe('/api/portfolio');
+      expect(fetchMock.mock.calls[0][0]).toBe('/api/portfolio?lang=en');
       expect(result).toEqual({
         success: true,
         data: liveBundle,
@@ -80,12 +80,12 @@ describe('apiClient', () => {
 
     it('calls exact backend endpoints /api/skills/matrix and /api/ai-showcase/pipeline', async () => {
       const fetchMock = vi.fn((url) => {
-        if (url === '/api/skills/matrix') {
+        if (url === '/api/skills/matrix?lang=en') {
           return Promise.resolve(
             createJsonResponse({ success: true, data: fallbackSnapshot.skillsMatrix, error: null })
           );
         }
-        if (url === '/api/ai-showcase/pipeline') {
+        if (url === '/api/ai-showcase/pipeline?lang=en') {
           return Promise.resolve(
             createJsonResponse({
               success: true,
@@ -103,12 +103,12 @@ describe('apiClient', () => {
 
       expect(fetchMock).toHaveBeenNthCalledWith(
         1,
-        '/api/skills/matrix',
+        '/api/skills/matrix?lang=en',
         expect.objectContaining({ method: 'GET' })
       );
       expect(fetchMock).toHaveBeenNthCalledWith(
         2,
-        '/api/ai-showcase/pipeline',
+        '/api/ai-showcase/pipeline?lang=en',
         expect.objectContaining({ method: 'GET' })
       );
       expect(skillsRes.isFallback).toBe(false);
@@ -124,9 +124,9 @@ describe('apiClient', () => {
       );
       globalThis.fetch = fetchMock;
 
-      const result = await fetchProjects('ai-cv');
+      const result = await fetchProjects('ai-cv', { lang: 'id' });
 
-      expect(fetchMock.mock.calls[0][0]).toBe('/api/projects?category=ai-cv');
+      expect(fetchMock.mock.calls[0][0]).toBe('/api/projects?category=ai-cv&lang=id');
       expect(result.data).toEqual(filtered);
       expect(result.isFallback).toBe(false);
     });

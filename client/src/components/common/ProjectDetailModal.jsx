@@ -2,12 +2,13 @@ import { Suspense, lazy, useEffect, useRef } from 'react';
 import {
   CheckCircle2,
   ExternalLink,
-  GitBranch,
   Layers,
+  Lock,
   Sparkles,
   TrendingUp,
   X,
 } from 'lucide-react';
+import { getUiCopy } from '../../i18n/uiCopy';
 import { WebGLFallbackCard } from './WebGLFallbackCard';
 
 const LazyPortfolioCanvas = lazy(() => import('../../three/PortfolioCanvas'));
@@ -30,9 +31,13 @@ export function ProjectDetailModal({
   prefersReducedMotion = false,
   fallbackReason = null,
   onEnable3D,
+  lang = 'en',
 }) {
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
+  const allCopy = getUiCopy(lang);
+  const copy = allCopy.modal;
+  const projectBadges = allCopy.projects;
 
   useEffect(() => {
     if (!isOpen || !project) {
@@ -66,12 +71,15 @@ export function ProjectDetailModal({
 
   const accentColor =
     project.accentColor || ACCENT_BY_CATEGORY[project.category] || '#22D3EE';
-  const isInProgress =
-    String(project.period || '').toLowerCase().includes('in progress') &&
-    !project.links?.live;
+  const isPrivateEnterprise = project.enterpriseAccess === 'private-internal';
+  const isOnDevelop =
+    String(project.status || '').toLowerCase() === 'on develop' ||
+    (String(project.period || '').toLowerCase().includes('in progress') &&
+      !project.links?.live);
 
   const fallbackElement = (
     <WebGLFallbackCard
+      lang={lang}
       title={project.title}
       subtitle={project.organization}
       preset={project.scenePreset || 'cv-pothole'}
@@ -79,7 +87,7 @@ export function ProjectDetailModal({
       supportsWebGL={supportsWebGL}
       onEnable3D={onEnable3D}
       metrics={(project.impactMetrics || []).slice(0, 3).map((item, idx) => ({
-        label: `Outcome 0${idx + 1}`,
+        label: `0${idx + 1}`,
         value: item,
       }))}
       className="h-full min-h-[300px]"
@@ -112,15 +120,15 @@ export function ProjectDetailModal({
               <span className="rounded-full border border-slate-700 bg-[#060913] px-3 py-0.5 text-slate-200">
                 {project.period}
               </span>
-              {project.repoLabel && (
+              {isPrivateEnterprise && (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-400/35 bg-indigo-500/12 px-3 py-0.5 text-indigo-200">
-                  <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
-                  {project.repoLabel}
+                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{projectBadges.privateBadge}</span>
                 </span>
               )}
-              {isInProgress && (
+              {isOnDevelop && (
                 <span className="rounded-full border border-amber-400/40 bg-amber-500/12 px-3 py-0.5 text-amber-200">
-                  Active / In Progress
+                  {projectBadges.onDevelopBadge}
                 </span>
               )}
               <span className="text-slate-300">{project.organization}</span>
@@ -138,7 +146,7 @@ export function ProjectDetailModal({
             ref={closeButtonRef}
             type="button"
             onClick={() => onClose?.()}
-            aria-label="Close project details"
+            aria-label={copy.closeLabel}
             className="cyber-focus-ring inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-700 bg-[#060913] text-slate-200 transition hover:border-cyan-400/50 hover:text-cyan-300"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -167,16 +175,23 @@ export function ProjectDetailModal({
               )}
 
               <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-lg border border-slate-800/80 bg-[#060913]/85 px-3.5 py-1.5 font-mono text-sm text-slate-200 backdrop-blur">
-                <span>Interactive 3D View</span>
-                <span>{is3DEnabled ? 'Drag to rotate' : '2D View'}</span>
+                <span>{copy.interactive3D}</span>
+                <span>{is3DEnabled ? copy.dragToRotate : copy.view2D}</span>
               </div>
             </div>
+
+            {isPrivateEnterprise && (
+              <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-indigo-400/35 bg-indigo-500/10 p-4 text-sm leading-relaxed text-indigo-100">
+                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-indigo-300" aria-hidden="true" />
+                <span>{copy.privateScaleNote}</span>
+              </div>
+            )}
           </div>
 
           <div className="space-y-4 lg:col-span-6">
             <div className="rounded-2xl border border-slate-800 bg-[#060913]/80 p-5">
               <p className="font-mono text-sm uppercase tracking-wider text-cyan-300">
-                Executive Summary
+                {copy.executiveSummary}
               </p>
               <p className="mt-2 text-base leading-relaxed text-slate-100">{project.summary}</p>
             </div>
@@ -184,13 +199,13 @@ export function ProjectDetailModal({
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-slate-800 bg-[#060913]/80 p-4">
                 <p className="font-mono text-sm uppercase tracking-wider text-amber-300">
-                  Problem Context
+                  {copy.problemContext}
                 </p>
                 <p className="mt-2 text-base leading-relaxed text-slate-200">{project.problem}</p>
               </div>
               <div className="rounded-2xl border border-slate-800 bg-[#060913]/80 p-4">
                 <p className="font-mono text-sm uppercase tracking-wider text-emerald-300">
-                  Engineered Solution
+                  {copy.engineeredSolution}
                 </p>
                 <p className="mt-2 text-base leading-relaxed text-slate-200">{project.solution}</p>
               </div>
@@ -198,14 +213,15 @@ export function ProjectDetailModal({
           </div>
         </div>
 
-        {/* Dedicated Financial & Cost Impact Block */}
+        {/* Dedicated Operational & Financial Cost Impact Block */}
         {project.financialImpact && (
           <div className="mt-6 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-5 sm:p-6">
             <div className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-emerald-300">
               <TrendingUp className="h-4 w-4" aria-hidden="true" />
-              <span>Financial &amp; Cost Impact</span>
+              <span>{copy.costImpactHeading}</span>
             </div>
-            <h3 className="mt-2 font-display text-lg font-semibold text-emerald-50">
+            <p className="mt-2 font-mono text-sm text-emerald-200">{copy.costEfficiencySublabel}</p>
+            <h3 className="mt-1 font-display text-lg font-semibold text-emerald-50">
               {project.financialImpact.headline}
             </h3>
             {project.financialImpact.summary && (
@@ -230,12 +246,12 @@ export function ProjectDetailModal({
           </div>
         )}
 
-        {/* Architecture Highlights & Operational Impact */}
+        {/* Architecture Highlights & Operational Outcomes */}
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-slate-800 bg-[#060913]/80 p-5">
             <div className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-indigo-300">
               <Layers className="h-4 w-4" aria-hidden="true" />
-              <span>Architecture Highlights</span>
+              <span>{copy.architectureHighlights}</span>
             </div>
             <ul className="mt-3 space-y-2.5 text-base leading-relaxed text-slate-200">
               {(project.architectureHighlights || []).map((item, idx) => (
@@ -253,7 +269,7 @@ export function ProjectDetailModal({
           <div className="rounded-2xl border border-slate-800 bg-[#060913]/80 p-5">
             <div className="flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-emerald-300">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
-              <span>Operational Impact</span>
+              <span>{copy.operationalSublabel}</span>
             </div>
             <ul className="mt-3 space-y-2.5 text-base leading-relaxed text-slate-200">
               {(project.impactMetrics || []).map((metric, idx) => (
@@ -290,19 +306,7 @@ export function ProjectDetailModal({
                 rel="noopener noreferrer"
                 className="cyber-focus-ring inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-4 py-2.5 font-mono text-sm font-semibold text-slate-950 transition hover:brightness-110"
               >
-                <span>Open Live App</span>
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
-            )}
-
-            {project.links?.github && (
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cyber-focus-ring inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-400/12 px-4 py-2.5 font-mono text-sm font-medium text-cyan-200 transition hover:bg-cyan-400/20"
-              >
-                <span>View Repository</span>
+                <span>{copy.openLiveApp}</span>
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             )}

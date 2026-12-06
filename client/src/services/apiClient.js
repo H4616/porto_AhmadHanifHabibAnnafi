@@ -1,4 +1,4 @@
-import { fallbackSnapshot } from '../data/fallbackSnapshot';
+import { fallbackSnapshot, getLocalizedFallbackSnapshot } from '../data/fallbackSnapshot';
 
 export const DEFAULT_TIMEOUT_MS = 5000;
 
@@ -33,6 +33,21 @@ class NetworkOrGatewayError extends Error {
     this.name = 'NetworkOrGatewayError';
     this.code = code;
   }
+}
+
+function normalizeLang(lang) {
+  return lang === 'id' ? 'id' : 'en';
+}
+
+function appendQueryParams(path, params = {}) {
+  const search = new URLSearchParams();
+  for (const [key, val] of Object.entries(params)) {
+    if (val !== undefined && val !== null && String(val).trim() !== '') {
+      search.set(key, String(val).trim());
+    }
+  }
+  const qs = search.toString();
+  return qs ? `${path}?${qs}` : path;
 }
 
 export function buildApiUrl(path, baseOverride) {
@@ -145,57 +160,73 @@ async function getWithFallback(path, fallbackProvider, options = {}) {
 }
 
 export async function fetchPortfolioBundle(options = {}) {
-  return getWithFallback(
-    API_ENDPOINTS.portfolioBundle,
-    () => ({
-      profile: fallbackSnapshot.profile,
-      education: fallbackSnapshot.education,
-      skills: fallbackSnapshot.skills,
-      experiences: fallbackSnapshot.experiences,
-      organizations: fallbackSnapshot.organizations,
-      projects: fallbackSnapshot.projects,
-    }),
-    options
-  );
-}
-
-export async function fetchProjects(category = '', options = {}) {
-  const normalizedCategory = typeof category === 'string' ? category.trim() : '';
-  const hasCategoryFilter =
-    normalizedCategory.length > 0 && normalizedCategory.toLowerCase() !== 'all';
-
-  const path = hasCategoryFilter
-    ? `${API_ENDPOINTS.projects}?category=${encodeURIComponent(normalizedCategory)}`
-    : API_ENDPOINTS.projects;
+  const { lang = 'en', ...restOptions } = options;
+  const resolvedLang = normalizeLang(lang);
+  const path = appendQueryParams(API_ENDPOINTS.portfolioBundle, { lang: resolvedLang });
 
   return getWithFallback(
     path,
     () => {
+      const snap = getLocalizedFallbackSnapshot(resolvedLang);
+      return {
+        profile: snap.profile,
+        education: snap.education,
+        skills: snap.skills,
+        experiences: snap.experiences,
+        organizations: snap.organizations,
+        projects: snap.projects,
+      };
+    },
+    restOptions
+  );
+}
+
+export async function fetchProjects(category = '', options = {}) {
+  const { lang = 'en', ...restOptions } = options;
+  const resolvedLang = normalizeLang(lang);
+  const normalizedCategory = typeof category === 'string' ? category.trim() : '';
+  const hasCategoryFilter =
+    normalizedCategory.length > 0 && normalizedCategory.toLowerCase() !== 'all';
+
+  const path = appendQueryParams(API_ENDPOINTS.projects, {
+    ...(hasCategoryFilter ? { category: normalizedCategory } : {}),
+    lang: resolvedLang,
+  });
+
+  return getWithFallback(
+    path,
+    () => {
+      const snap = getLocalizedFallbackSnapshot(resolvedLang);
       if (!hasCategoryFilter) {
-        return fallbackSnapshot.projects;
+        return snap.projects;
       }
       const target = normalizedCategory.toLowerCase();
-      return fallbackSnapshot.projects.filter(
+      return snap.projects.filter(
         (project) =>
           project.category?.toLowerCase() === target ||
           project.domain?.toLowerCase() === target
       );
     },
-    options
+    restOptions
   );
 }
 
 export async function fetchProjectBySlug(slug, options = {}) {
+  const { lang = 'en', ...restOptions } = options;
+  const resolvedLang = normalizeLang(lang);
+  const path = appendQueryParams(API_ENDPOINTS.projectBySlug(slug), { lang: resolvedLang });
+
   try {
-    return await fetchJsonEnvelope(API_ENDPOINTS.projectBySlug(slug), {
+    return await fetchJsonEnvelope(path, {
       method: 'GET',
-      ...options,
+      ...restOptions,
     });
   } catch (err) {
     if (err instanceof ApiError) {
       throw err;
     }
-    const matched = fallbackSnapshot.projects.find((project) => project.slug === slug);
+    const snap = getLocalizedFallbackSnapshot(resolvedLang);
+    const matched = snap.projects.find((project) => project.slug === slug);
     if (!matched) {
       throw new ApiError(`Project "${slug}" was not found.`, {
         status: 404,
@@ -212,18 +243,26 @@ export async function fetchProjectBySlug(slug, options = {}) {
 }
 
 export async function fetchSkillsMatrix(options = {}) {
+  const { lang = 'en', ...restOptions } = options;
+  const resolvedLang = normalizeLang(lang);
+  const path = appendQueryParams(API_ENDPOINTS.skillsMatrix, { lang: resolvedLang });
+
   return getWithFallback(
-    API_ENDPOINTS.skillsMatrix,
+    path,
     () => fallbackSnapshot.skillsMatrix,
-    options
+    restOptions
   );
 }
 
 export async function fetchAiShowcasePipeline(options = {}) {
+  const { lang = 'en', ...restOptions } = options;
+  const resolvedLang = normalizeLang(lang);
+  const path = appendQueryParams(API_ENDPOINTS.aiShowcasePipeline, { lang: resolvedLang });
+
   return getWithFallback(
-    API_ENDPOINTS.aiShowcasePipeline,
-    () => fallbackSnapshot.aiShowcasePipeline,
-    options
+    path,
+    () => getLocalizedFallbackSnapshot(resolvedLang).aiShowcasePipeline,
+    restOptions
   );
 }
 
