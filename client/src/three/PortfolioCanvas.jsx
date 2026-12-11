@@ -1,11 +1,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
+import * as THREE from 'three';
 import { SceneErrorBoundary } from './SceneErrorBoundary.jsx';
 
 const DEFAULT_GL_CONFIG = Object.freeze({
   antialias: true,
   powerPreference: 'high-performance',
   alpha: true,
+  toneMapping: THREE.ACESFilmicToneMapping,
+  toneMappingExposure: 1.08,
 });
 
 const DEFAULT_DPR = [1, 1.75];
@@ -138,6 +141,7 @@ export function PortfolioCanvas({
             onCreated={handleCanvasCreated}
             style={{ width: '100%', height: '100%', display: 'block' }}
           >
+            <fog attach="fog" args={['#060913', 9, 24]} />
             {children}
           </Canvas>
         </SceneErrorBoundary>

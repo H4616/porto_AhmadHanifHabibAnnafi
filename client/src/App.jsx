@@ -232,6 +232,8 @@ export function App() {
           lang={lang}
         />
 
+        <div aria-hidden="true" className="section-hairline" />
+
         <SkillsSection
           skills={skills}
           aiPipeline={aiPipeline}
@@ -240,6 +242,8 @@ export function App() {
           onOpenAiArchitecture={handleAiArchitectureOpen}
           lang={lang}
         />
+
+        <div aria-hidden="true" className="section-hairline" />
 
         <ProjectsSection
           projects={projects}
@@ -250,6 +254,8 @@ export function App() {
           lang={lang}
         />
 
+        <div aria-hidden="true" className="section-hairline" />
+
         <ExperienceTimeline
           education={education}
           experiences={experiences}
@@ -257,6 +263,8 @@ export function App() {
           onSelectProject={handleOpenProject}
           lang={lang}
         />
+
+        <div aria-hidden="true" className="section-hairline" />
 
         <ContactSection profile={profile} onSuccess={handleContactSuccess} lang={lang} />
       </main>

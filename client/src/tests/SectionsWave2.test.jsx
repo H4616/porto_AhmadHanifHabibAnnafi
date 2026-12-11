@@ -95,8 +95,8 @@ describe('Wave S2 Section Components', () => {
       expect(onSelectDomain).toHaveBeenCalledWith('nodejs');
     });
 
-    it('renders WebGLFallbackCard when 2D View is active', () => {
-      render(
+    it('renders WebGLFallbackCard when Standard mode is active', () => {
+      const { container } = render(
         <HeroSection
           profile={fallbackProfile}
           activeDomain="ai-ml"
@@ -109,7 +109,8 @@ describe('Wave S2 Section Components', () => {
       );
 
       expect(screen.queryByTestId('mock-portfolio-canvas')).not.toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /enable 3d view/i })).toBeInTheDocument();
+      expect(container.textContent).not.toMatch(/\b(3D|2D)\b/);
+      expect(screen.getByRole('button', { name: /enable interactive view/i })).toBeInTheDocument();
     });
   });
 
@@ -197,7 +198,7 @@ describe('Wave S2 Section Components', () => {
       expect(liveLinks[1]).toHaveAttribute('href', 'https://care.yia.co.id');
       expect(liveLinks[2]).toHaveAttribute('href', 'https://nawasena.yia.co.id');
 
-      const detailButtons = screen.getAllByRole('button', { name: /view details & 3d/i });
+      const detailButtons = screen.getAllByRole('button', { name: /^view details$/i });
       fireEvent.click(detailButtons[0]);
       expect(onSelectProject).toHaveBeenCalledWith(fallbackProjects[0]);
     });

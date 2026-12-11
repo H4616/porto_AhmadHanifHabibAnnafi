@@ -376,24 +376,30 @@ export function HeroNeuralCore({
 
   return (
     <group ref={rootGroupRef}>
-      {/* Obsidian Cyber-Telemetry Lab Lighting */}
-      <ambientLight intensity={0.5} color={TELEMETRY_PALETTE.surface} />
+      {/* Calibrated 3-point + hemisphere rim-lighting (Obsidian Cyber-Telemetry) */}
+      <hemisphereLight args={[TELEMETRY_PALETTE.skyMobile, TELEMETRY_PALETTE.base, 0.65]} />
+      <ambientLight intensity={0.28} color={TELEMETRY_PALETTE.surface} />
       <pointLight
         ref={keyLightRef}
-        position={[3.5, 3.2, 4.2]}
-        intensity={32}
+        position={[3.6, 3.4, 4.4]}
+        intensity={34}
         color={activeConfig.color}
         distance={18}
         decay={2}
       />
       <pointLight
-        position={[-4, -2.5, 2.5]}
-        intensity={18}
+        position={[-4.2, -1.8, 2.8]}
+        intensity={20}
         color={TELEMETRY_PALETTE.cloudIndigo}
         distance={16}
         decay={2}
       />
-      <directionalLight position={[0, 5, -4]} intensity={1.15} color="#E2E8F0" />
+      <directionalLight
+        position={[-2.5, 4.8, -4.5]}
+        intensity={1.35}
+        color={TELEMETRY_PALETTE.telemetryAmber}
+      />
+      <directionalLight position={[2.2, 5.2, -3.2]} intensity={0.95} color="#E2E8F0" />
 
       {/* Central Neural Crystal Core */}
       <group>
@@ -402,9 +408,9 @@ export function HeroNeuralCore({
           <meshStandardMaterial
             color={TELEMETRY_PALETTE.surface}
             emissive={activeConfig.color}
-            emissiveIntensity={0.42}
-            metalness={0.86}
-            roughness={0.2}
+            emissiveIntensity={0.44}
+            metalness={0.88}
+            roughness={0.16}
             flatShading
           />
         </mesh>

@@ -102,10 +102,11 @@ describe('Portfolio & Showcase Endpoints', () => {
       'MySQL / PostgreSQL Integration',
       'PM2 & Linux Service Ops',
     ]);
+    assert.equal(skills.frameworks[1].role, 'Frontend & Interactive Web');
     assert.deepEqual(skills.frameworks[1].highlights, [
       'Vite SPA & Next.js 16',
       'Tailwind CSS',
-      'Three.js / R3F 3D',
+      'Three.js / React Three Fiber',
       'Operational Dashboards & Geolocation',
     ]);
 
@@ -183,6 +184,7 @@ describe('Portfolio & Showcase Endpoints', () => {
 
     const serializedPortfolio = JSON.stringify(res.body.data);
     assert.doesNotMatch(serializedPortfolio, /\bKPPS\b|\bKPU\b/i);
+    assert.doesNotMatch(serializedPortfolio, /\b3D\b/i);
     assert.doesNotMatch(serializedPortfolio, /"translations"\s*:/);
     assert.doesNotMatch(serializedPortfolio, /\bAgustus\b|\bJanuari\b|\bJuli\b|\bDesember\b|\bMei\b/i);
 
@@ -199,7 +201,9 @@ describe('Portfolio & Showcase Endpoints', () => {
     assert.equal(res.status, 200);
     assert.equal(res.body.success, true);
 
-    const { profile, experiences, organizations } = res.body.data;
+    const { profile, skills, experiences, organizations } = res.body.data;
+    assert.equal(skills.frameworks[1].role, 'Frontend & Web Interaktif');
+    assert.ok(skills.frameworks[1].highlights.includes('Three.js / React Three Fiber'));
     assert.equal(profile.availability, 'Terbuka menerima peluang baru · Selesai magang YIA Feb 2027');
     assert.equal(profile.workMode, 'Onsite · Hybrid · Remote');
     assert.equal(profile.whatsappUrl, 'https://wa.me/6282137757978');
@@ -221,6 +225,7 @@ describe('Portfolio & Showcase Endpoints', () => {
     );
     assert.equal(organizations[1].period, 'Juli 2023 – Mei 2024');
     assert.doesNotMatch(JSON.stringify(res.body.data), /"translations"\s*:/);
+    assert.doesNotMatch(JSON.stringify(res.body.data), /\b3D\b/i);
   });
 
   it('GET /api/projects returns 8 curated English projects with 0 links.github, enterpriseAccess, and real CV metrics', async () => {
@@ -354,6 +359,7 @@ describe('Portfolio & Showcase Endpoints', () => {
 
     const serializedProjects = JSON.stringify(res.body.data);
     assert.doesNotMatch(serializedProjects, /\bKPPS\b|\bKPU\b/i);
+    assert.doesNotMatch(serializedProjects, /\b3D\b/i);
     assert.doesNotMatch(serializedProjects, /"translations"\s*:/);
     assert.doesNotMatch(serializedProjects, /\bAgustus\b|\bJanuari\b|\bJuli\b|\bKeluhan\b|\bMenekan\b/i);
   });
@@ -373,6 +379,7 @@ describe('Portfolio & Showcase Endpoints', () => {
     assert.equal(nawasena.status, 'Sedang Dikembangkan');
     assert.match(yiaCare.title, /Keluhan & Aspirasi/i);
     assert.doesNotMatch(JSON.stringify(listRes.body.data), /"translations"\s*:/);
+    assert.doesNotMatch(JSON.stringify(listRes.body.data), /\b3D\b/i);
 
     const detailRes = await request(app).get('/api/projects/arff-injourney-yia?lang=id');
     assert.equal(detailRes.status, 200);
@@ -494,12 +501,14 @@ describe('Portfolio & Showcase Endpoints', () => {
       assert.equal(realEnRes.body.success, true);
       assert.equal(realEnRes.body.data.researchShowcase?.stages?.length, 3);
       assert.doesNotMatch(JSON.stringify(realEnRes.body.data), /"translations"\s*:/);
+      assert.doesNotMatch(JSON.stringify(realEnRes.body.data), /\b3D\b/i);
 
       const realIdRes = await request(app).get('/api/ai-showcase/pipeline?lang=id');
       assert.equal(realIdRes.status, 200);
       assert.equal(realIdRes.body.success, true);
       assert.equal(realIdRes.body.data.researchShowcase?.stages?.length, 3);
       assert.doesNotMatch(JSON.stringify(realIdRes.body.data), /"translations"\s*:/);
+      assert.doesNotMatch(JSON.stringify(realIdRes.body.data), /\b3D\b/i);
       assert.notEqual(
         realIdRes.body.data.researchShowcase.summary,
         realEnRes.body.data.researchShowcase.summary

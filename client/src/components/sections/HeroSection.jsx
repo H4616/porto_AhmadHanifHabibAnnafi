@@ -109,6 +109,10 @@ export function HeroSection({
           <div className="flex flex-wrap items-center gap-3">
             {resolvedProfile.availability && (
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/12 px-4 py-1.5 font-mono text-sm font-medium text-emerald-200">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-emerald-400 animate-telemetry-pulse"
+                />
                 <Briefcase className="h-4 w-4 text-emerald-300" aria-hidden="true" />
                 <span>{resolvedProfile.availability}</span>
               </span>
@@ -170,9 +174,25 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Right 3D / 2D Viewport */}
+        {/* Right Interactive / Standard Viewport */}
         <div className="lg:col-span-6">
           <div className="glass-panel relative h-[390px] w-full overflow-hidden rounded-3xl sm:h-[450px]">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-3 z-20 h-4 w-4 rounded-tl border-l-2 border-t-2 border-cyan-400/45"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 top-3 z-20 h-4 w-4 rounded-tr border-r-2 border-t-2 border-cyan-400/45"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-3 left-3 z-20 h-4 w-4 rounded-bl border-b-2 border-l-2 border-indigo-400/45"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-3 right-3 z-20 h-4 w-4 rounded-br border-b-2 border-r-2 border-indigo-400/45"
+            />
             {is3DEnabled ? (
               <Suspense fallback={fallbackElement}>
                 <LazyPortfolioCanvas

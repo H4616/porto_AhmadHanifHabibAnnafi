@@ -143,23 +143,24 @@ describe('App full integration (Wave S2 — 5 Clean Sections + Pop-ups)', () => 
     expect(screen.queryByLabelText(/live telemetry summary/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/ai & cloud-ml architecture lab/i)).not.toBeInTheDocument();
 
-    // Clean UI without KPPS/KPU, Download CV, raw thesis scores, or internal dev jargon
+    // Clean UI without KPPS/KPU, Download CV, raw thesis scores, 3D/2D labels, or internal dev jargon
     expect(container.textContent).not.toMatch(/\b(?:kpps|kpu)\b/i);
     expect(container.textContent).not.toMatch(/download cv|print ats/i);
     expect(container.textContent).not.toMatch(/0\.781|0\.613/);
     expect(container.textContent).not.toMatch(/live api|snapshot mode|endpoint: post/i);
+    expect(container.textContent).not.toMatch(/\b(3D|2D)\b/);
 
     await waitFor(() =>
       expect(recordedAnalytics.some((e) => e.eventType === 'page_view')).toBe(true)
     );
 
-    // Toggle 3D View -> 2D View
-    fireEvent.click(screen.getByRole('button', { name: /3d view/i }));
+    // Toggle Interactive -> Standard
+    fireEvent.click(screen.getByRole('button', { name: /^interactive$/i }));
 
     await waitFor(() =>
       expect(screen.queryByTestId('mock-hero-neural-core')).not.toBeInTheDocument()
     );
-    expect(screen.getByRole('button', { name: /2d view/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^standard$/i })).toBeInTheDocument();
 
     expect(
       recordedAnalytics.some(
@@ -188,18 +189,18 @@ describe('App full integration (Wave S2 — 5 Clean Sections + Pop-ups)', () => 
     // ProjectsSection: 4 featured by default, expand to 8, open YIA Care pop-up
     const projectsSection = document.getElementById('projects');
     expect(
-      within(projectsSection).getAllByRole('button', { name: /view details & 3d/i })
+      within(projectsSection).getAllByRole('button', { name: /^view details$/i })
     ).toHaveLength(4);
 
     fireEvent.click(
       within(projectsSection).getByRole('button', { name: /show earlier projects \(4\)/i })
     );
     expect(
-      within(projectsSection).getAllByRole('button', { name: /view details & 3d/i })
+      within(projectsSection).getAllByRole('button', { name: /^view details$/i })
     ).toHaveLength(8);
 
     const detailButtons = within(projectsSection).getAllByRole('button', {
-      name: /view details & 3d/i,
+      name: /^view details$/i,
     });
     // Second flagship card is YIA Care
     fireEvent.click(detailButtons[1]);

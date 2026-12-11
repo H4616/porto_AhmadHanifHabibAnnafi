@@ -128,20 +128,20 @@ export const portfolioData = {
       {
         id: 'react',
         name: 'React',
-        role: 'Frontend & Interactive 3D Web',
+        role: 'Frontend & Interactive Web',
         highlights: [
           'Vite SPA & Next.js 16',
           'Tailwind CSS',
-          'Three.js / R3F 3D',
+          'Three.js / React Three Fiber',
           'Operational Dashboards & Geolocation',
         ],
         translations: {
           id: {
-            role: 'Frontend & Web 3D Interaktif',
+            role: 'Frontend & Web Interaktif',
             highlights: [
               'Vite SPA & Next.js 16',
               'Tailwind CSS',
-              'Three.js / R3F 3D',
+              'Three.js / React Three Fiber',
               'Dashboard Operasional & Geolokasi',
             ],
           },

@@ -206,8 +206,12 @@ export function ContactSection({
               <h3 className="mt-1 font-display text-xl font-semibold text-slate-50">
                 {resolvedProfile.name}
               </h3>
-              <p className="mt-1.5 text-base leading-relaxed text-emerald-200">
-                {resolvedProfile.availability}
+              <p className="mt-1.5 inline-flex items-center gap-2 text-base leading-relaxed text-emerald-200">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-telemetry-pulse"
+                />
+                <span>{resolvedProfile.availability}</span>
               </p>
               {resolvedProfile.workMode && (
                 <p className="mt-1 font-mono text-sm text-indigo-200">

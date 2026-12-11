@@ -129,8 +129,12 @@ export function ProjectsSection({
               return (
                 <article
                   key={project.id || project.slug}
-                  className="glass-panel glass-panel-hover flex flex-col justify-between rounded-2xl p-6 sm:p-7"
+                  className="glass-panel glass-panel-hover group relative flex flex-col justify-between rounded-2xl p-6 sm:p-7"
                 >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/45 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  />
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">

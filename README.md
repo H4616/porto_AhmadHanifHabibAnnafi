@@ -1,6 +1,6 @@
-# Ahmad Hanif Habib Annafi — Interactive 3D Engineering Portfolio
+# Ahmad Hanif Habib Annafi — Interactive Engineering Portfolio
 
-An interactive 3D and telemetry-driven engineering portfolio web application built with **React 19**, **Three.js / React Three Fiber**, **Tailwind CSS v4**, and an **Express 5** backend API. Showcases **Ahmad Hanif Habib Annafi**'s dual focus as an **AI / ML Engineer** (*StyleGAN3-ADA → YOLO → Vision Transformer* thesis pipeline) and **Software Developer** (**Node.js & React** production systems, Linux/Docker/Nginx/PM2 DevOps, Cloud, and IoT), complete with **Eco 2D** fallback and privacy-safe visitor telemetry.
+An interactive WebGL and telemetry-driven engineering portfolio web application built with **React 19**, **Three.js / React Three Fiber**, **Tailwind CSS v4**, and an **Express 5** backend API. Showcases **Ahmad Hanif Habib Annafi**'s dual focus as an **AI / ML Engineer** (*StyleGAN3-ADA → YOLO → Vision Transformer* thesis pipeline) and **Software Developer** (**Node.js & React** production systems, Linux/Docker/Nginx/PM2 DevOps, Cloud, and IoT), complete with **Standard View** fallback and privacy-safe visitor telemetry.
 
 ---
 
@@ -18,8 +18,8 @@ Portofolo/
 │       ├── i18n/
 │       │   └── uiCopy.js       # Bilingual EN | ID UI copy dictionary
 │       ├── components/
-│       │   ├── common/         # ProjectDetailModal (3D showcase modal), WebGLFallbackCard
-│       │   ├── layout/         # Navbar (EN | ID switcher, 3D/2D mode switch, 5-section nav), Footer
+│       │   ├── common/         # ProjectDetailModal (WebGL showcase modal), WebGLFallbackCard
+│       │   ├── layout/         # Navbar (EN | ID switcher, Interactive/Standard View switch, 5-section nav), Footer
 │       │   └── sections/       # HeroSection, SkillsSection (+ AI Pop-up), ProjectsSection, ExperienceTimeline, ContactSection
 │       ├── three/              # PortfolioCanvas, HeroNeuralCore, DomainShowcase3D, SceneErrorBoundary
 │       ├── hooks/              # usePortfolioData (?lang=en|id), useAnalytics, useDeviceCapability
@@ -56,15 +56,15 @@ Portofolo/
 
 The frontend is organized into **5 concise sections** with bilingual **`EN | ID`** support (`client/src/i18n/uiCopy.js` + `?lang=en|id` API queries), high-contrast readable typography (`1rem` / `16px` base body, `>= 14px` labels/controls), and **on-demand pop-up modals**:
 
-1. **Hero 3D (`#hero` — `HeroSection`)**:
-   - Interactive 3D Neural Core (`HeroNeuralCore` inside `PortfolioCanvas` & `SceneErrorBoundary`) paired with 4 domain focus pills (`ai-ml`, `software-dev`, `react`, `nodejs`).
-   - Displays HR-ready profile metadata (`availability`, `workMode`) alongside `useDeviceCapability` WebGL / `prefers-reduced-motion` detection for **3D Interactive** or **Eco 2D** (`WebGLFallbackCard`) mode.
+1. **Interactive Hero (`#hero` — `HeroSection`)**:
+   - Interactive WebGL Neural Core (`HeroNeuralCore` inside `PortfolioCanvas` & `SceneErrorBoundary`) paired with 4 domain focus pills (`ai-ml`, `software-dev`, `react`, `nodejs`).
+   - Displays HR-ready profile metadata (`availability`, `workMode`) alongside `useDeviceCapability` WebGL / `prefers-reduced-motion` detection for **Interactive View** (WebGL) or **Standard View** (`WebGLFallbackCard`) mode.
 2. **Skills + 3-Step Thesis Strip + AI Pop-up (`#skills` — `SkillsSection`)**:
    - **4 Skills cards** (`roles`: AI/ML Engineer & Software Developer; `frameworks`: Node.js & React) accompanied by **ATS keywords** for recruiter/ATS clarity.
    - Compact **3-Step Thesis Strip** (`compactStages`: `StyleGAN3-ADA -> YOLOv8m -> ViT Weighted Score Fusion`) with a pop-up **AI Architecture Modal** summarizing verified relative `%` thesis gains (`thesisGains`: 5 percentage-improvement metrics without raw baseline tables) and `costEfficiency` impact.
-3. **Projects Flagship (4) + Show Earlier (4) + Pop-up Detail 3D (`#projects` — `ProjectsSection` & `ProjectDetailModal`)**:
+3. **Projects Flagship (4) + Show Earlier (4) + Project Detail Modal (`#projects` — `ProjectsSection` & `ProjectDetailModal`)**:
    - Displays **4 Flagship projects** (`featured: true`) by default with a **Show Earlier (4)** toggle (`featured: false`) and category filters (`all`, `ai-cv`, `cloud`, `iot`, `fullstack`, `mobile`).
-   - Cards highlight **Cost & Operational Impact** (`financialImpact`), and clicking any card opens **`ProjectDetailModal`** with an interactive `DomainShowcase3D` view, architecture highlights, and an **Operational & Financial Cost Impact** section:
+   - Cards highlight **Cost & Operational Impact** (`financialImpact`), and clicking any card opens **`ProjectDetailModal`** with an interactive WebGL showcase (`DomainShowcase3D`), architecture highlights, and an **Operational & Financial Cost Impact** section:
      - **Flagship (`featured: true`)**:
        1. **SAFIRE (ARFF YIA)** (`safire-arff-yia`, `YIA-TI/SkyAPAR`, live at `https://safire.yia.co.id`; backward-compatible alias `arff-injourney-yia`, *Private / Internal Enterprise* at **InJourney Airports – Yogyakarta International Airport (YIA)**) — Airport Rescue & Fire Fighting inspection & monitoring system.
        2. **YIA Care** (`yia-care-complaints`, `YIA-TI/SkyCare`, live at `https://care.yia.co.id`, *Private / Internal Enterprise* at **InJourney Airports – Yogyakarta International Airport (YIA)**) — Public passenger complaint & aspiration intake portal (`React` + `Vite` + MySQL `yia_complaints`).

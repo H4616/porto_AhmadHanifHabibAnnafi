@@ -33,8 +33,9 @@ describe('Layout and Independent Sections (Wave S2)', () => {
       expect(links.some((link) => link.getAttribute('href') === '#about')).toBe(false);
       expect(links.some((link) => link.getAttribute('href') === '#ai-lab')).toBe(false);
 
-      const toggleBtn = screen.getByRole('button', { name: /3d view/i });
+      const toggleBtn = screen.getByRole('button', { name: /^interactive$/i });
       expect(toggleBtn).toHaveAttribute('aria-pressed', 'true');
+      expect(container.textContent).not.toMatch(/\b(3D|2D)\b/);
 
       fireEvent.click(toggleBtn);
       expect(onToggle3D).toHaveBeenCalledTimes(1);
@@ -61,10 +62,10 @@ describe('Layout and Independent Sections (Wave S2)', () => {
       expect(onChangeLang).toHaveBeenCalledWith('id');
     });
 
-    it('displays 2D View label when 3D mode is disabled', () => {
+    it('displays Standard label when interactive mode is disabled', () => {
       render(<Navbar is3DEnabled={false} supportsWebGL={false} onToggle3D={vi.fn()} />);
 
-      const toggleBtn = screen.getByRole('button', { name: /2d view/i });
+      const toggleBtn = screen.getByRole('button', { name: /^standard$/i });
       expect(toggleBtn).toHaveAttribute('aria-pressed', 'false');
     });
   });
@@ -149,7 +150,7 @@ describe('Layout and Independent Sections (Wave S2)', () => {
 
       expect(screen.getByText(/yia care complaint flow/i)).toBeInTheDocument();
       expect(screen.getByText(/webgl.*unavailable/i)).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /enable 3d/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /enable interactive view/i })).not.toBeInTheDocument();
 
       rerender(
         <WebGLFallbackCard
@@ -163,9 +164,9 @@ describe('Layout and Independent Sections (Wave S2)', () => {
       expect(screen.getByText(/nawasena avsec perimeter/i)).toBeInTheDocument();
     });
 
-    it('offers Enable 3D View button when supportsWebGL is true in 2D View mode', () => {
+    it('offers Enable Interactive View button when supportsWebGL is true in Standard mode', () => {
       const onEnable3D = vi.fn();
-      render(
+      const { container } = render(
         <WebGLFallbackCard
           title="Interactive Core"
           preset="ai-ml"
@@ -175,7 +176,8 @@ describe('Layout and Independent Sections (Wave S2)', () => {
         />
       );
 
-      const btn = screen.getByRole('button', { name: /enable 3d view/i });
+      expect(container.textContent).not.toMatch(/\b(3D|2D)\b/);
+      const btn = screen.getByRole('button', { name: /enable interactive view/i });
       fireEvent.click(btn);
       expect(onEnable3D).toHaveBeenCalledTimes(1);
     });

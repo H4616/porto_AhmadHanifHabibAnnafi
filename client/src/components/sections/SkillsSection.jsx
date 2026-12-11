@@ -114,10 +114,14 @@ export function SkillsSection({
             <article
               key={role.id}
               onClick={() => onSelectCategory?.(isSelected ? null : role.id)}
-              className={`glass-panel glass-panel-hover cursor-pointer rounded-2xl p-6 transition ${
+              className={`glass-panel glass-panel-hover group relative cursor-pointer rounded-2xl p-6 transition ${
                 isSelected ? 'border-cyan-400/60 shadow-[0_0_24px_rgba(34,211,238,0.16)]' : ''
               }`}
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/45 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              />
               <div className="flex items-start gap-3.5">
                 <span
                   className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${
@@ -170,10 +174,14 @@ export function SkillsSection({
             <article
               key={fw.id}
               onClick={() => onSelectCategory?.(isSelected ? null : fw.id)}
-              className={`glass-panel glass-panel-hover cursor-pointer rounded-2xl p-6 transition ${
+              className={`glass-panel glass-panel-hover group relative cursor-pointer rounded-2xl p-6 transition ${
                 isSelected ? 'border-emerald-400/60 shadow-[0_0_24px_rgba(16,185,129,0.16)]' : ''
               }`}
             >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/45 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              />
               <div className="flex items-center gap-3">
                 <span
                   className={`flex h-10 w-10 items-center justify-center rounded-xl border ${

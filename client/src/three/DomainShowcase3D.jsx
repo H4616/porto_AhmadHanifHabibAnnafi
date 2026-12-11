@@ -1282,17 +1282,23 @@ export function DomainShowcase3D({
 
   return (
     <group>
-      {/* Shared Obsidian Cyber-Telemetry Lighting */}
-      <ambientLight intensity={0.55} color={TELEMETRY_PALETTE.surface} />
-      <pointLight position={[3.5, 3.8, 3.5]} intensity={32} color={accentColor} distance={18} decay={2} />
+      {/* Calibrated 3-point + hemisphere rim-lighting (Obsidian Cyber-Telemetry) */}
+      <hemisphereLight args={[TELEMETRY_PALETTE.skyMobile, TELEMETRY_PALETTE.base, 0.68]} />
+      <ambientLight intensity={0.28} color={TELEMETRY_PALETTE.surface} />
+      <pointLight position={[3.6, 3.8, 3.8]} intensity={34} color={accentColor} distance={18} decay={2} />
       <pointLight
-        position={[-3.5, -1.5, 2.5]}
-        intensity={16}
+        position={[-3.8, -1.4, 2.8]}
+        intensity={18}
         color={TELEMETRY_PALETTE.cloudIndigo}
-        distance={15}
+        distance={16}
         decay={2}
       />
-      <directionalLight position={[0, 4, -3]} intensity={1.1} color="#E2E8F0" />
+      <directionalLight
+        position={[-2.4, 4.4, -4.2]}
+        intensity={1.25}
+        color={TELEMETRY_PALETTE.telemetryAmber}
+      />
+      <directionalLight position={[2.0, 4.5, -3.0]} intensity={0.9} color="#E2E8F0" />
 
       {/* Light interactive orbit controls */}
       <OrbitControls

@@ -155,10 +155,18 @@ export function ProjectDetailModal({
           </button>
         </div>
 
-        {/* Interactive 3D Showcase + Summary */}
+        {/* Interactive Showcase + Summary */}
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <div className="relative h-[300px] w-full overflow-hidden rounded-2xl border border-slate-800 bg-[#060913] sm:h-[340px]">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute left-2.5 top-2.5 z-20 h-3.5 w-3.5 rounded-tl border-l-2 border-t-2 border-cyan-400/45"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2.5 top-2.5 z-20 h-3.5 w-3.5 rounded-tr border-r-2 border-t-2 border-cyan-400/45"
+              />
               {is3DEnabled ? (
                 <Suspense fallback={fallbackElement}>
                   <LazyPortfolioCanvas

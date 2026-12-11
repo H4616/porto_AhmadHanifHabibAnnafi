@@ -180,8 +180,15 @@ describe('3D Web Portfolio Modules (client/src/three/*)', () => {
       antialias: true,
       powerPreference: 'high-performance',
       alpha: true,
+      toneMapping: THREE.ACESFilmicToneMapping,
+      toneMappingExposure: 1.08,
     });
     expect(JSON.parse(canvasWrapper.getAttribute('data-camera')).position).toEqual([0, 1, 8]);
+
+    const fogEl = canvasWrapper.querySelector('fog');
+    expect(fogEl).toBeTruthy();
+    expect(fogEl.getAttribute('attach')).toBe('fog');
+    expect(fogEl.getAttribute('args')).toBe('#060913,9,24');
 
     // Scroll outside viewport -> pauses frameloop to "never"
     act(() => {
@@ -239,7 +246,15 @@ describe('3D Web Portfolio Modules (client/src/three/*)', () => {
       expect(parseInt(badge.style.fontSize, 10)).toBeGreaterThanOrEqual(13);
       expect(badge.style.fontWeight).toBe('600');
       expect(badge.style.background).toContain('rgba(13, 19, 36, 0.94)');
+      expect(badge.textContent).not.toMatch(/3D/i);
     }
+
+    // Verify 3-point + hemisphere rim-lighting rig
+    expect(container.querySelector('hemisphereLight, hemispherelight')).toBeTruthy();
+    const amberRimLight = Array.from(
+      container.querySelectorAll('directionalLight, directionallight')
+    ).find((el) => el.getAttribute('color') === '#F59E0B');
+    expect(amberRimLight).toBeTruthy();
 
     const clickableHitMeshes = Array.from(container.querySelectorAll('mesh')).filter(
       (el) =>
@@ -300,6 +315,11 @@ describe('3D Web Portfolio Modules (client/src/three/*)', () => {
     );
 
     expect(screen.getByTestId('drei-orbit-controls')).toHaveAttribute('data-autorotate', 'true');
+    expect(container.querySelector('hemisphereLight, hemispherelight')).toBeTruthy();
+    const showcaseAmberRim = Array.from(
+      container.querySelectorAll('directionalLight, directionallight')
+    ).find((el) => el.getAttribute('color') === '#F59E0B');
+    expect(showcaseAmberRim).toBeTruthy();
 
     for (const preset of SHOWCASE_PRESETS) {
       rerender(
