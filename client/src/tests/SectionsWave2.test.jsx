@@ -192,9 +192,10 @@ describe('Wave S2 Section Components', () => {
       expect(screen.getAllByRole('article')).toHaveLength(4);
 
       const liveLinks = screen.getAllByRole('link', { name: /open live app/i });
-      expect(liveLinks).toHaveLength(2);
-      expect(liveLinks[0]).toHaveAttribute('href', 'https://safire.yia.co.id/login');
-      expect(liveLinks[1]).toHaveAttribute('href', 'https://care.yia.co.id/');
+      expect(liveLinks).toHaveLength(3);
+      expect(liveLinks[0]).toHaveAttribute('href', 'https://safire.yia.co.id');
+      expect(liveLinks[1]).toHaveAttribute('href', 'https://care.yia.co.id');
+      expect(liveLinks[2]).toHaveAttribute('href', 'https://nawasena.yia.co.id');
 
       const detailButtons = screen.getAllByRole('button', { name: /view details & 3d/i });
       fireEvent.click(detailButtons[0]);
@@ -223,7 +224,7 @@ describe('Wave S2 Section Components', () => {
       expect(within(dialog).getAllByText(/yia_complaints/i).length).toBeGreaterThan(0);
       expect(within(dialog).getByRole('link', { name: /open live app/i })).toHaveAttribute(
         'href',
-        'https://care.yia.co.id/'
+        'https://care.yia.co.id'
       );
       expect(within(dialog).queryByRole('link', { name: /view repository/i })).not.toBeInTheDocument();
       expect(await screen.findByTestId('mock-domain-showcase')).toHaveAttribute(
@@ -241,10 +242,14 @@ describe('Wave S2 Section Components', () => {
         />
       );
 
-      expect(within(screen.getByRole('dialog')).getByText('On Develop')).toBeInTheDocument();
+      const nawasenaDialog = screen.getByRole('dialog');
+      expect(within(nawasenaDialog).getByText('On Develop')).toBeInTheDocument();
       expect(
-        within(screen.getByRole('dialog')).getByText('Private / Internal Enterprise')
+        within(nawasenaDialog).getByText('Private / Internal Enterprise')
       ).toBeInTheDocument();
+      expect(
+        within(nawasenaDialog).getByRole('link', { name: /open live app/i })
+      ).toHaveAttribute('href', 'https://nawasena.yia.co.id');
       expect(await screen.findByTestId('mock-domain-showcase')).toHaveAttribute(
         'data-preset',
         'perimeter-security'

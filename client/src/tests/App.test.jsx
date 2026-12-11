@@ -208,7 +208,7 @@ describe('App full integration (Wave S2 — 5 Clean Sections + Pop-ups)', () => 
     expect(within(dialog).getByText('Operational & Financial Cost Impact')).toBeInTheDocument();
     expect(within(dialog).getByRole('link', { name: /open live app/i })).toHaveAttribute(
       'href',
-      'https://care.yia.co.id/'
+      'https://care.yia.co.id'
     );
     expect(await screen.findByTestId('mock-domain-showcase')).toHaveAttribute(
       'data-preset',

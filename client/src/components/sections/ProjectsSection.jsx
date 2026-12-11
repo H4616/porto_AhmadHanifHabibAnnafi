@@ -119,8 +119,10 @@ export function ProjectsSection({
                 CATEGORY_ACCENTS[project.category] ||
                 'border-slate-700 bg-slate-800/70 text-slate-200';
               const isPrivateEnterprise = project.enterpriseAccess === 'private-internal';
+              const statusLower = String(project.status || '').toLowerCase();
               const isOnDevelop =
-                String(project.status || '').toLowerCase() === 'on develop' ||
+                statusLower === 'on develop' ||
+                statusLower === 'sedang dikembangkan' ||
                 (String(project.period || '').toLowerCase().includes('in progress') &&
                   !project.links?.live);
 

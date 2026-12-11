@@ -11,7 +11,7 @@ export const projectShowcases = [
   {
     id: 'proj-safire-arff-yia',
     slug: 'safire-arff-yia',
-    repoLabel: 'Project_Magang_Kemenaker_YIA',
+    repoLabel: 'YIA-TI/SkyAPAR',
     featured: true,
     status: 'Live Production',
     enterpriseAccess: 'private-internal',
@@ -19,9 +19,9 @@ export const projectShowcases = [
     subtitle:
       'ARFF inspection reporting & monitoring system with Staff & Admin dashboards, geolocation verification, and Linux/Nginx/PM2 deployment.',
     category: 'fullstack',
-    period: 'August 2026 – Present',
-    role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Kacab YIA',
+    period: 'August 2026 – Present (Ends February 2027)',
+    role: 'Software Developer Intern (Kemenaker Internship)',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     summary:
       'Production ARFF inspection reporting and monitoring platform serving YIA operations. Combines Node.js & MySQL REST APIs with Staff & Admin React dashboards, geolocation verification, and automated Linux/Nginx/PM2 deployment.',
     problem:
@@ -50,14 +50,16 @@ export const projectShowcases = [
     techStack: ['Node.js', 'MySQL', 'React', 'Linux', 'Nginx', 'PM2', 'Git/GitHub'],
     scenePreset: 'airport-radar',
     links: {
-      live: 'https://safire.yia.co.id/login',
+      live: 'https://safire.yia.co.id',
     },
     translations: {
       id: {
         title: 'SAFIRE (ARFF YIA) — Sistem Pelaporan & Monitoring ARFF',
         subtitle:
           'Sistem pelaporan dan monitoring inspeksi ARFF dengan dashboard Staff & Admin, verifikasi geolokasi, serta deployment Linux/Nginx/PM2.',
-        period: 'Agustus 2026 – Sekarang',
+        period: 'Agustus 2026 – Sekarang (Selesai Februari 2027)',
+        role: 'Software Developer Intern (Magang Kemenaker)',
+        organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
         summary:
           'Platform produksi pelaporan dan monitoring inspeksi ARFF untuk operasional YIA. Menggabungkan REST API Node.js & MySQL dengan dashboard React Staff & Admin, verifikasi geolokasi, dan otomasi deployment Linux/Nginx/PM2.',
         problem:
@@ -89,7 +91,7 @@ export const projectShowcases = [
   {
     id: 'proj-yia-care-complaints',
     slug: 'yia-care-complaints',
-    repoLabel: 'Customer_Complain_Form',
+    repoLabel: 'YIA-TI/SkyCare',
     featured: true,
     status: 'Live Production',
     enterpriseAccess: 'private-internal',
@@ -97,9 +99,9 @@ export const projectShowcases = [
     subtitle:
       'Public passenger complaint & admin portal featuring ticket sequencing, attachments, and status history tracking on React + Vite and MySQL yia_complaints.',
     category: 'fullstack',
-    period: 'August 2026 – Present',
-    role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Kacab YIA',
+    period: 'August 2026 – Present (Ends February 2027)',
+    role: 'Software Developer Intern (Kemenaker Internship)',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     summary:
       'Live passenger complaint intake and admin portal for YIA. Combines a fast React + Vite interface with REST API persistence into the MySQL yia_complaints schema supporting ticket sequencing, file attachments, and status history tracking.',
     problem:
@@ -128,14 +130,16 @@ export const projectShowcases = [
     techStack: ['React', 'Vite', 'MySQL', 'REST API'],
     scenePreset: 'service-ticket',
     links: {
-      live: 'https://care.yia.co.id/',
+      live: 'https://care.yia.co.id',
     },
     translations: {
       id: {
         title: 'YIA Care — Formulir Keluhan & Aspirasi Pelanggan YIA',
         subtitle:
           'Portal keluhan penumpang & portal admin dengan penomoran tiket, lampiran, dan pelacakan riwayat status berbasis React + Vite serta skema MySQL yia_complaints.',
-        period: 'Agustus 2026 – Sekarang',
+        period: 'Agustus 2026 – Sekarang (Selesai Februari 2027)',
+        role: 'Software Developer Intern (Magang Kemenaker)',
+        organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
         summary:
           'Portal publik keluhan, aspirasi penumpang, dan portal admin YIA yang aktif di produksi. Menggabungkan antarmuka React + Vite dengan REST API dan skema MySQL yia_complaints untuk penomoran tiket, lampiran, dan riwayat status.',
         problem:
@@ -167,7 +171,7 @@ export const projectShowcases = [
   {
     id: 'proj-nawasena-avsec',
     slug: 'nawasena-avsec-ecosystem',
-    repoLabel: 'nawasena',
+    repoLabel: 'YIA-TI/SkyGuard',
     featured: true,
     status: 'On Develop',
     enterpriseAccess: 'private-internal',
@@ -175,9 +179,9 @@ export const projectShowcases = [
     subtitle:
       'Unified 3-module AVSEC backend (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) on Next.js 16, PostgreSQL (avsec_db), Drizzle ORM, Better Auth, and Docker CI/CD.',
     category: 'fullstack',
-    period: '2026 – Present (On Develop)',
-    role: 'Software Developer Intern (Backend & DevOps — AVSEC)',
-    organization: 'InJourney Airports – Kacab YIA',
+    period: 'August 2026 – Present (Ends February 2027)',
+    role: 'Software Developer Intern (Kemenaker — Backend & DevOps)',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     summary:
       'Integrated 3-module Airport Security (AVSEC) ecosystem uniting Portal SSO, APRS Perimeter, and e-Logbook & Walking Patrol on Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, and Better Auth. Automated via multi-stage Docker builds, GHCR CI/CD, PostgreSQL dump backups, and Internal Root CA TLS.',
     problem:
@@ -190,7 +194,7 @@ export const projectShowcases = [
       'Multi-stage Docker CI/CD to GHCR, automated PostgreSQL dump backups, and Internal Root CA TLS.',
     ],
     impactMetrics: [
-      '3 integrated AVSEC modules on unified avsec_db',
+      'Portal live at nawasena.yia.co.id (3 AVSEC modules)',
       'Better Auth (scrypt + timingSafeEqual) & signature uploads',
       'Docker GHCR CI/CD, DB backups & Internal Root CA TLS',
     ],
@@ -215,14 +219,18 @@ export const projectShowcases = [
       'GitHub Actions',
     ],
     scenePreset: 'perimeter-security',
-    links: {},
+    links: {
+      live: 'https://nawasena.yia.co.id',
+    },
     translations: {
       id: {
         title: 'Nawasena — Ekosistem Terpadu Keamanan Bandara (AVSEC)',
         subtitle:
           'Backend terpadu 3 modul AVSEC (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) berbasis Next.js 16, PostgreSQL (avsec_db), Drizzle ORM, Better Auth, dan Docker CI/CD.',
-        period: '2026 – Sekarang (On Develop)',
-        role: 'Software Developer Intern (Backend & DevOps — AVSEC)',
+        period: 'Agustus 2026 – Sekarang (Selesai Februari 2027)',
+        status: 'Sedang Dikembangkan',
+        role: 'Software Developer Intern (Magang Kemenaker — Backend & DevOps)',
+        organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
         summary:
           'Ekosistem terpadu keamanan bandara (AVSEC) dengan 3 modul utama: Portal SSO, APRS Perimeter, serta e-Logbook & Walking Patrol di atas Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, dan Better Auth. Dilengkapi multi-stage Docker, GHCR CI/CD, backup dump PostgreSQL, dan Internal Root CA TLS.',
         problem:

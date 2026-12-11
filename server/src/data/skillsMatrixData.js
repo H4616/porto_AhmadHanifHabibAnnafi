@@ -3,7 +3,7 @@
  * Grounded exclusively in Ahmad Hanif Habib Annafi's verified academic profile
  * (Universitas Pembangunan Nasional "Veteran" Yogyakarta, B.Sc. Informatics 2021 - 2026, GPA 3.6, S.Kom),
  * S.Kom Computer Vision thesis outcomes (YOLOv8m + ViT Weighted Score Fusion + StyleGAN3-ADA),
- * and engineering projects during the InJourney Airports – Kacab YIA internship.
+ * and Kemenaker Internship projects at InJourney Airports – Yogyakarta International Airport (YIA).
  */
 
 export const skillsMatrixData = {
@@ -22,7 +22,7 @@ export const skillsMatrixData = {
         'exp-gateball-upn',
       ],
       summary:
-        'Full-stack production delivery during the InJourney Airports – Kacab YIA internship—spanning SAFIRE (safire.yia.co.id/login), YIA Care (care.yia.co.id), and Nawasena AVSEC Ecosystem (On Develop)—alongside Duwet Village web and Gateball Data Operations.',
+        'Full-stack delivery during the Kemenaker Internship at InJourney Airports – Yogyakarta International Airport (YIA) (August 2026 – Present, Ends February 2027)—spanning YIA-TI/SkyGuard (Nawasena, On Develop), YIA-TI/SkyAPAR (SAFIRE), and YIA-TI/SkyCare (YIA Care)—alongside Duwet Village web and Gateball Data Operations.',
     },
     {
       id: 'nodejs',
@@ -52,7 +52,7 @@ export const skillsMatrixData = {
         'upn-informatics-degree',
       ],
       summary:
-        'Frontend engineering across operational dashboards and modern web applications: SAFIRE (React dashboards at safire.yia.co.id/login), YIA Care (React + Vite SPA at care.yia.co.id), and Nawasena AVSEC (Next.js 16 + React 19 with Tailwind CSS).',
+        'Frontend engineering across operational dashboards and modern web applications: SAFIRE (YIA-TI/SkyAPAR at https://safire.yia.co.id), YIA Care (YIA-TI/SkyCare React + Vite SPA at https://care.yia.co.id), and Nawasena AVSEC (YIA-TI/SkyGuard Next.js 16 + React 19 with Tailwind CSS at https://nawasena.yia.co.id).',
     },
     {
       id: 'ai-ml',
@@ -145,9 +145,9 @@ export const skillsMatrixData = {
       domains: ['software-dev', 'react', 'nodejs', 'data-db', 'ai-ml'],
       highlights: [
         'Completed Bachelor\'s Degree in Informatics (S.Kom, GPA 3.6) at UPN "Veteran" Yogyakarta (2021 - 2026) with thesis on YOLOv8m + ViT Weighted Score Fusion + StyleGAN3-ADA achieving +27.4% mAP@0.5 YOLOv8m, +55.0% mAP@0.5-0.95, +8.49% ViT accuracy, +8.19% ViT F1, and +39.9% mAP@0.5 Fusion.',
-        'Engineered SAFIRE (safire.yia.co.id/login) during Software Developer Internship at InJourney Airports – Kacab YIA (August 2026 - Present): ARFF inspection & monitoring platform using React, Node.js REST APIs, MySQL, geolocation, Nginx, and PM2.',
-        'Built and shipped YIA Care (care.yia.co.id) within the InJourney Airports – Kacab YIA internship (August 2026 - Present): passenger complaint portal powered by React, Vite, and the MySQL yia_complaints schema.',
-        'Developed Nawasena AVSEC Ecosystem (Status: On Develop) as Software Developer Intern (Backend & DevOps — AVSEC) at InJourney Airports – Kacab YIA (August 2026 - Present): Next.js 16 + React 19 / TypeScript backend with PostgreSQL (avsec_db), Drizzle ORM, Better Auth, multi-stage Docker, GitHub Actions CI/CD, and Internal Root CA TLS.',
+        'Engineered SAFIRE (repo: YIA-TI/SkyAPAR, live: https://safire.yia.co.id) during the Kemenaker Internship (Software Developer Intern) at InJourney Airports – Yogyakarta International Airport (YIA) (August 2026 – Present (Ends February 2027)): ARFF inspection & monitoring platform using React, Node.js REST APIs, MySQL, geolocation, Nginx, and PM2.',
+        'Built and shipped YIA Care (repo: YIA-TI/SkyCare, live: https://care.yia.co.id) within the Kemenaker Internship at InJourney Airports – Yogyakarta International Airport (YIA) (August 2026 – Present (Ends February 2027)): passenger complaint portal powered by React, Vite, and the MySQL yia_complaints schema.',
+        'Developed Nawasena AVSEC Ecosystem (repo: YIA-TI/SkyGuard, live: https://nawasena.yia.co.id, Status: On Develop) as Software Developer Intern (Kemenaker Internship — Backend & DevOps, AVSEC) at InJourney Airports – Yogyakarta International Airport (YIA) (August 2026 – Present (Ends February 2027)): Next.js 16 + React 19 / TypeScript backend with PostgreSQL (avsec_db), Drizzle ORM, Better Auth, multi-stage Docker, GitHub Actions CI/CD, and Internal Root CA TLS.',
       ],
     },
   ],
@@ -239,19 +239,21 @@ export const skillsMatrixData = {
   ],
 
   methodologyNote:
-    'Evidence Index (0-100 scale): Competency axis scores reflect documented engineering depth across verified systems built during the InJourney Airports – Kacab YIA internship (SAFIRE, YIA Care, and Nawasena AVSEC Ecosystem [On Develop]), validated S.Kom thesis gains (YOLOv8m + ViT Weighted Score Fusion + StyleGAN3-ADA), Bangkit Academy capstones (TELABATIK & EMPAQ), and operational/organizational execution (KSL, RUVY, KKN Duwet Village 2, and National Gateball Championship DIY Data Operations).',
+    'Evidence Index (0-100 scale): Competency axis scores reflect documented engineering depth across verified systems built during the Kemenaker Internship at InJourney Airports – Yogyakarta International Airport (YIA) (August 2026 – Present (Ends February 2027): YIA-TI/SkyAPAR SAFIRE, YIA-TI/SkyCare YIA Care, and YIA-TI/SkyGuard Nawasena [On Develop]), validated S.Kom thesis gains (YOLOv8m + ViT Weighted Score Fusion + StyleGAN3-ADA), Bangkit Academy capstones (TELABATIK & EMPAQ), and operational/organizational execution (KSL, RUVY, KKN Duwet Village 2, and National Gateball Championship DIY Data Operations).',
 
   evidenceCatalog: {
     'safire-arff-yia': {
       id: 'safire-arff-yia',
       experienceId: 'exp-injourney-yia',
-      organization: 'InJourney Airports – Kacab YIA',
-      title: 'SAFIRE — ARFF Inspection & Monitoring System (safire.yia.co.id/login)',
-      period: 'August 2026 - Present',
-      role: 'Software Developer Intern',
-      status: 'Production',
+      organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+      repoLabel: 'YIA-TI/SkyAPAR',
+      liveUrl: 'https://safire.yia.co.id',
+      title: 'SAFIRE — ARFF Inspection & Monitoring System (YIA-TI/SkyAPAR)',
+      period: 'August 2026 – Present (Ends February 2027)',
+      role: 'Software Developer Intern (Kemenaker Internship)',
+      status: 'Live Production',
       artifacts: [
-        'Live production deployment accessible at https://safire.yia.co.id/login',
+        'Official repository YIA-TI/SkyAPAR with live production deployment at https://safire.yia.co.id',
         'React operational admin and staff dashboards, Node.js & Express.js RESTful APIs, MySQL schema, and geolocation features',
         'Internal Linux server maintenance with Nginx, PM2, and automated Git/GitHub update workflows',
       ],
@@ -259,25 +261,30 @@ export const skillsMatrixData = {
     'yia-care-complaints': {
       id: 'yia-care-complaints',
       experienceId: 'exp-injourney-yia',
-      organization: 'InJourney Airports – Kacab YIA',
-      title: 'YIA Care — Passenger Complaint Management Portal (care.yia.co.id)',
-      period: 'August 2026 - Present',
-      role: 'Software Developer Intern',
-      status: 'Production',
+      organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+      repoLabel: 'YIA-TI/SkyCare',
+      liveUrl: 'https://care.yia.co.id',
+      title: 'YIA Care — Passenger Complaint Management Portal (YIA-TI/SkyCare)',
+      period: 'August 2026 – Present (Ends February 2027)',
+      role: 'Software Developer Intern (Kemenaker Internship)',
+      status: 'Live Production',
       artifacts: [
-        'Live public passenger portal accessible at https://care.yia.co.id/',
+        'Official repository YIA-TI/SkyCare with live public passenger portal at https://care.yia.co.id',
         'React + Vite frontend SPA integrated via REST API with the MySQL yia_complaints schema',
       ],
     },
     'nawasena-avsec-ecosystem': {
       id: 'nawasena-avsec-ecosystem',
       experienceId: 'exp-injourney-yia',
-      organization: 'InJourney Airports – Kacab YIA',
-      title: 'Nawasena — Integrated Airport Security (AVSEC) Ecosystem',
-      period: 'August 2026 - Present',
-      role: 'Software Developer Intern (Backend & DevOps — AVSEC)',
+      organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+      repoLabel: 'YIA-TI/SkyGuard',
+      liveUrl: 'https://nawasena.yia.co.id',
+      title: 'Nawasena — Integrated Airport Security (AVSEC) Ecosystem (YIA-TI/SkyGuard)',
+      period: 'August 2026 – Present (Ends February 2027)',
+      role: 'Software Developer Intern (Kemenaker Internship — Backend & DevOps, AVSEC)',
       status: 'On Develop',
       artifacts: [
+        'Official repository YIA-TI/SkyGuard targeted for deployment at https://nawasena.yia.co.id (Status: On Develop)',
         'Unified Next.js 16 + React 19 / TypeScript architecture backed by PostgreSQL (avsec_db) and Drizzle ORM',
         'Better Auth (scrypt + timingSafeEqual) security across logbook, walking-patrol, perimeter, batch approval, and digital signature workflows',
         'Multi-stage Docker builds (node:22-alpine & node:24-alpine), GitHub Actions CI/CD to GHCR, PostgreSQL dump backups, and Internal Root CA TLS',

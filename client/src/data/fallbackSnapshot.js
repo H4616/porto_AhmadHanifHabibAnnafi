@@ -10,7 +10,7 @@ const PROFILE_EN = {
   whatsappUrl: 'https://wa.me/6282137757978',
   linkedin: 'https://www.linkedin.com/in/habib-annafi',
   github: 'https://github.com/H4616',
-  availability: 'Open to new opportunities',
+  availability: 'Open to new opportunities · Completing YIA internship Feb 2027',
   workMode: 'Onsite · Hybrid · Remote',
   summary:
     'AI / ML Engineer and Software Developer (Node.js & React) holding an S.Kom in Informatics (GPA 3.6) with thesis research on YOLOv8m, Vision Transformer (ViT) Weighted Score Fusion, and StyleGAN3-ADA. Building enterprise aviation systems at InJourney Airports – YIA (SAFIRE & YIA Care) and serving as Backend Engineer & DevOps on the Nawasena AVSEC ecosystem.',
@@ -19,7 +19,7 @@ const PROFILE_EN = {
 const PROFILE_ID = {
   ...PROFILE_EN,
   degree: 'S.Kom — S1 Informatika',
-  availability: 'Terbuka menerima peluang baru',
+  availability: 'Terbuka menerima peluang baru · Selesai magang YIA Feb 2027',
   workMode: 'Onsite · Hybrid · Remote',
   summary:
     'AI / ML Engineer dan Software Developer (Node.js & React) lulusan S1 Informatika (S.Kom, IPK 3,6) dengan riset skripsi YOLOv8m, Vision Transformer (ViT) Weighted Score Fusion, dan StyleGAN3-ADA. Berpengalaman membangun sistem operasional bandara di InJourney Airports – YIA (SAFIRE & YIA Care) serta berperan sebagai Backend Engineer & DevOps pada ekosistem Nawasena AVSEC.',
@@ -159,18 +159,18 @@ const SKILLS_ID = {
 const EXPERIENCES_EN = [
   {
     id: 'exp-injourney-yia',
-    organization: 'InJourney Airports – Kacab YIA',
-    period: 'August 2026 – Present',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
+    period: 'August 2026 – Present (Ends February 2027)',
     status: 'Live Production & On Develop',
-    role: 'Software Developer Intern',
+    role: 'Software Developer Intern (Kemenaker Internship)',
     location: 'Kulon Progo, D.I Yogyakarta',
     domain: 'Full-Stack',
     projectSlug: 'safire-arff-yia',
     projectSlugs: ['nawasena-avsec-ecosystem', 'safire-arff-yia', 'yia-care-complaints'],
     highlights: [
-      'Nawasena (AVSEC Ecosystem — On Develop, Backend & DevOps): Architected unified avsec_db backend (Next.js 16, TypeScript, PostgreSQL, Drizzle ORM, Better Auth scrypt + timingSafeEqual) across Portal SSO, APRS Perimeter, and e-Logbook & Walking Patrol with multi-stage Docker GHCR CI/CD and Internal Root CA TLS.',
-      'SAFIRE (ARFF YIA — Live Production): Delivered https://safire.yia.co.id/login with refactored & tested Node.js/MySQL REST APIs, Staff & Admin React dashboards, geolocation verification, and Linux/Nginx/PM2 deployment.',
-      'YIA Care (Customer Complaint Portal — Live Production): Built https://care.yia.co.id/ with React + Vite frontend and MySQL yia_complaints ticket sequencing, attachments, and status history tracking.',
+      'Nawasena (AVSEC Ecosystem — https://nawasena.yia.co.id, On Develop, Backend & DevOps): Architected unified avsec_db backend (Next.js 16, TypeScript, PostgreSQL, Drizzle ORM, Better Auth scrypt + timingSafeEqual) across Portal SSO, APRS Perimeter, and e-Logbook & Walking Patrol with multi-stage Docker GHCR CI/CD and Internal Root CA TLS.',
+      'SAFIRE (ARFF YIA — https://safire.yia.co.id, Live Production): Delivered refactored & tested Node.js/MySQL REST APIs, Staff & Admin React dashboards, geolocation verification, and Linux/Nginx/PM2 deployment.',
+      'YIA Care (Customer Complaint Portal — https://care.yia.co.id, Live Production): Built React + Vite frontend and MySQL yia_complaints ticket sequencing, attachments, and status history tracking.',
     ],
     techStack: [
       'Node.js',
@@ -246,11 +246,12 @@ const EXPERIENCES_EN = [
 const EXPERIENCES_ID = [
   {
     ...EXPERIENCES_EN[0],
-    period: 'Agustus 2026 – Sekarang',
+    role: 'Software Developer Intern (Magang Kemenaker)',
+    period: 'Agustus 2026 – Sekarang (Selesai Februari 2027)',
     highlights: [
-      'Nawasena (Ekosistem AVSEC — On Develop, Backend & DevOps): Merancang backend terpadu avsec_db (Next.js 16, TypeScript, PostgreSQL, Drizzle ORM, Better Auth scrypt + timingSafeEqual) untuk Portal SSO, APRS Perimeter, dan e-Logbook & Walking Patrol dengan multi-stage Docker GHCR CI/CD serta Internal Root CA TLS.',
-      'SAFIRE (ARFF YIA — Live Production): Mengembangkan https://safire.yia.co.id/login dengan REST API Node.js/MySQL ter-refaktor & teruji, dashboard React Staff & Admin, verifikasi geolokasi, serta deployment Linux/Nginx/PM2.',
-      'YIA Care (Portal Keluhan Pelanggan — Live Production): Membangun https://care.yia.co.id/ dengan frontend React + Vite dan penomoran tiket MySQL yia_complaints, lampiran berkas, serta pelacakan riwayat status.',
+      'Nawasena (Ekosistem AVSEC — https://nawasena.yia.co.id, On Develop, Backend & DevOps): Merancang backend terpadu avsec_db (Next.js 16, TypeScript, PostgreSQL, Drizzle ORM, Better Auth scrypt + timingSafeEqual) untuk Portal SSO, APRS Perimeter, dan e-Logbook & Walking Patrol dengan multi-stage Docker GHCR CI/CD serta Internal Root CA TLS.',
+      'SAFIRE (ARFF YIA — https://safire.yia.co.id, Live Production): Mengembangkan REST API Node.js/MySQL ter-refaktor & teruji, dashboard React Staff & Admin, verifikasi geolokasi, serta deployment Linux/Nginx/PM2.',
+      'YIA Care (Portal Keluhan Pelanggan — https://care.yia.co.id, Live Production): Membangun frontend React + Vite dan penomoran tiket MySQL yia_complaints, lampiran berkas, serta pelacakan riwayat status.',
     ],
   },
   {
@@ -330,7 +331,7 @@ const PROJECTS_EN = [
   {
     id: 'proj-safire-arff-yia',
     slug: 'safire-arff-yia',
-    repoLabel: 'Project_Magang_Kemenaker_YIA',
+    repoLabel: 'YIA-TI/SkyAPAR',
     featured: true,
     status: 'Live Production',
     enterpriseAccess: 'private-internal',
@@ -338,9 +339,9 @@ const PROJECTS_EN = [
     subtitle:
       'ARFF inspection reporting & monitoring system with Staff & Admin dashboards, geolocation verification, and Linux/Nginx/PM2 deployment.',
     category: 'fullstack',
-    period: 'August 2026 – Present',
+    period: 'August 2026 – Present (Ends February 2027)',
     role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Kacab YIA',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     summary:
       'Production ARFF inspection reporting and monitoring platform serving YIA operations. Combines Node.js & MySQL REST APIs with Staff & Admin React dashboards, geolocation verification, and automated Linux/Nginx/PM2 deployment.',
     problem:
@@ -369,13 +370,13 @@ const PROJECTS_EN = [
     techStack: ['Node.js', 'MySQL', 'React', 'Linux', 'Nginx', 'PM2', 'Git/GitHub'],
     scenePreset: 'airport-radar',
     links: {
-      live: 'https://safire.yia.co.id/login',
+      live: 'https://safire.yia.co.id',
     },
   },
   {
     id: 'proj-yia-care-complaints',
     slug: 'yia-care-complaints',
-    repoLabel: 'Customer_Complain_Form',
+    repoLabel: 'YIA-TI/SkyCare',
     featured: true,
     status: 'Live Production',
     enterpriseAccess: 'private-internal',
@@ -383,9 +384,9 @@ const PROJECTS_EN = [
     subtitle:
       'Public passenger complaint portal featuring ticket sequencing, attachments, and status history tracking on React + Vite and MySQL yia_complaints.',
     category: 'fullstack',
-    period: 'August 2026 – Present',
+    period: 'August 2026 – Present (Ends February 2027)',
     role: 'Software Developer Intern',
-    organization: 'InJourney Airports – Kacab YIA',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     summary:
       'Live passenger complaint and aspiration intake portal for YIA. Combines a fast React + Vite interface with REST API persistence into the MySQL yia_complaints schema supporting ticket sequencing, file attachments, and status history tracking.',
     problem:
@@ -414,13 +415,13 @@ const PROJECTS_EN = [
     techStack: ['React', 'Vite', 'MySQL', 'REST API'],
     scenePreset: 'service-ticket',
     links: {
-      live: 'https://care.yia.co.id/',
+      live: 'https://care.yia.co.id',
     },
   },
   {
     id: 'proj-nawasena-avsec',
     slug: 'nawasena-avsec-ecosystem',
-    repoLabel: 'nawasena',
+    repoLabel: 'YIA-TI/SkyGuard',
     featured: true,
     status: 'On Develop',
     enterpriseAccess: 'private-internal',
@@ -428,9 +429,9 @@ const PROJECTS_EN = [
     subtitle:
       'Unified 3-module AVSEC backend (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) on Next.js 16, PostgreSQL (avsec_db), Drizzle ORM, Better Auth, and Docker CI/CD.',
     category: 'fullstack',
-    period: '2026 – Present (On Develop)',
-    role: 'Software Developer Intern (Backend & DevOps — AVSEC)',
-    organization: 'InJourney Airports – Kacab YIA',
+    period: 'August 2026 – Present (Ends February 2027)',
+    role: 'Software Developer Intern (Kemenaker — Backend & DevOps)',
+    organization: 'InJourney Airports – Yogyakarta International Airport (YIA)',
     summary:
       'Integrated 3-module Airport Security (AVSEC) ecosystem uniting Portal SSO, APRS Perimeter, and e-Logbook & Walking Patrol on Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, and Better Auth. Automated via multi-stage Docker builds, GHCR CI/CD, PostgreSQL dump backups, and Internal Root CA TLS.',
     problem:
@@ -468,7 +469,9 @@ const PROJECTS_EN = [
       'GitHub Actions',
     ],
     scenePreset: 'perimeter-security',
-    links: {},
+    links: {
+      live: 'https://nawasena.yia.co.id',
+    },
   },
   {
     id: 'proj-pothole-yolo-vit',
@@ -682,7 +685,7 @@ const PROJECTS_ID = [
     title: 'SAFIRE (ARFF YIA) — Sistem Pelaporan & Monitoring ARFF',
     subtitle:
       'Sistem pelaporan dan monitoring inspeksi ARFF dengan dashboard Staff & Admin, verifikasi geolokasi, serta deployment Linux/Nginx/PM2.',
-    period: 'Agustus 2026 – Sekarang',
+    period: 'Agustus 2026 – Sekarang (Selesai Februari 2027)',
     summary:
       'Platform produksi pelaporan dan monitoring inspeksi ARFF untuk operasional YIA. Menggabungkan REST API Node.js & MySQL dengan dashboard React Staff & Admin, verifikasi geolokasi, dan otomasi deployment Linux/Nginx/PM2.',
     problem:
@@ -714,7 +717,7 @@ const PROJECTS_ID = [
     title: 'YIA Care — Formulir Keluhan & Aspirasi Pelanggan YIA',
     subtitle:
       'Portal publik keluhan pelanggan dengan penomoran tiket, lampiran, dan riwayat status di atas React + Vite dan MySQL yia_complaints.',
-    period: 'Agustus 2026 – Sekarang',
+    period: 'Agustus 2026 – Sekarang (Selesai Februari 2027)',
     summary:
       'Portal aktif penerimaan keluhan dan aspirasi penumpang YIA. Menggabungkan antarmuka React + Vite yang cepat dengan REST API ke skema MySQL yia_complaints untuk penomoran tiket, lampiran berkas, dan pelacakan riwayat status.',
     problem:
@@ -746,7 +749,9 @@ const PROJECTS_ID = [
     title: 'Nawasena — Ekosistem Terpadu Keamanan Bandara (AVSEC)',
     subtitle:
       'Backend terpadu 3 modul AVSEC (Portal SSO, APRS Perimeter, e-Logbook & Walking Patrol) berbasis Next.js 16, PostgreSQL (avsec_db), Drizzle ORM, Better Auth, dan Docker CI/CD.',
-    period: '2026 – Sekarang (On Develop)',
+    status: 'Sedang Dikembangkan',
+    role: 'Software Developer Intern (Magang Kemenaker — Backend & DevOps)',
+    period: 'Agustus 2026 – Sekarang (Selesai Februari 2027)',
     summary:
       'Ekosistem terpadu keamanan bandara (AVSEC) dengan 3 modul utama: Portal SSO, APRS Perimeter, serta e-Logbook & Walking Patrol di atas Next.js 16, TypeScript, PostgreSQL (avsec_db), Drizzle ORM, dan Better Auth. Dilengkapi multi-stage Docker, GHCR CI/CD, backup dump PostgreSQL, dan Internal Root CA TLS.',
     problem:

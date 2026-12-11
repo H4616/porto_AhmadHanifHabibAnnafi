@@ -243,6 +243,22 @@ describe('apiClient', () => {
       expect(bundleRes.data.experiences).toHaveLength(5);
       expect(JSON.stringify(fallbackSnapshot)).not.toMatch(/\b(?:kpps|kpu)\b/i);
 
+      const yiaProjects = fallbackSnapshot.projects.slice(0, 3);
+      expect(yiaProjects.map((p) => p.repoLabel)).toEqual([
+        'YIA-TI/SkyAPAR',
+        'YIA-TI/SkyCare',
+        'YIA-TI/SkyGuard',
+      ]);
+      expect(yiaProjects.map((p) => p.links.live)).toEqual([
+        'https://safire.yia.co.id',
+        'https://care.yia.co.id',
+        'https://nawasena.yia.co.id',
+      ]);
+      for (const proj of yiaProjects) {
+        expect(proj.period).toMatch(/february 2027/i);
+        expect(proj.links.github).toBeUndefined();
+      }
+
       expect(skillsRes.isFallback).toBe(true);
       expect(skillsRes.data).toEqual(fallbackSnapshot.skillsMatrix);
 

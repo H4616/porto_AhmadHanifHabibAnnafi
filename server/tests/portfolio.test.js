@@ -51,9 +51,11 @@ describe('Portfolio & Showcase Endpoints', () => {
     assert.equal(profile.phone, '082137757978');
     assert.equal(profile.linkedin, 'https://www.linkedin.com/in/habib-annafi');
     assert.equal(profile.github, 'https://github.com/H4616');
-    assert.equal(profile.availability, 'Open to new opportunities');
+    assert.equal(profile.availability, 'Open to new opportunities · Completing YIA internship Feb 2027');
     assert.equal(profile.workMode, 'Onsite · Hybrid · Remote');
     assert.equal(profile.whatsappUrl, 'https://wa.me/6282137757978');
+    assert.match(profile.summary, /InJourney Airports – Yogyakarta International Airport \(YIA\)/);
+    assert.match(profile.summary, /Kemenaker/i);
 
     assert.equal(education.length, 2);
     assert.match(education[0].institution, /Universitas Pembangunan Nasional/i);
@@ -145,9 +147,9 @@ describe('Portfolio & Showcase Endpoints', () => {
 
     const yiaExp = experiences[0];
     assert.equal(yiaExp.id, 'exp-injourney-yia');
-    assert.equal(yiaExp.organization, 'InJourney Airports – Kacab YIA');
-    assert.equal(yiaExp.role, 'Software Developer Intern');
-    assert.equal(yiaExp.period, 'August 2026 – Present');
+    assert.equal(yiaExp.organization, 'InJourney Airports – Yogyakarta International Airport (YIA)');
+    assert.equal(yiaExp.role, 'Software Developer Intern (Kemenaker Internship)');
+    assert.equal(yiaExp.period, 'August 2026 – Present (Ends February 2027)');
     assert.match(yiaExp.status, /On Develop/);
     assert.equal(yiaExp.projectSlug, 'safire-arff-yia');
     assert.deepEqual(yiaExp.projectSlugs, [
@@ -160,8 +162,9 @@ describe('Portfolio & Showcase Endpoints', () => {
     assert.match(yiaExpJson, /Nawasena/);
     assert.match(yiaExpJson, /SAFIRE/);
     assert.match(yiaExpJson, /YIA Care/);
-    assert.match(yiaExpJson, /safire\.yia\.co\.id/);
-    assert.match(yiaExpJson, /care\.yia\.co\.id/);
+    assert.match(yiaExpJson, /https:\/\/nawasena\.yia\.co\.id/);
+    assert.match(yiaExpJson, /https:\/\/safire\.yia\.co\.id/);
+    assert.match(yiaExpJson, /https:\/\/care\.yia\.co\.id/);
     assert.match(yiaExpJson, /Portal SSO/);
     assert.match(yiaExpJson, /APRS Perimeter/);
     assert.match(yiaExpJson, /e-Logbook & Walking Patrol/);
@@ -197,9 +200,21 @@ describe('Portfolio & Showcase Endpoints', () => {
     assert.equal(res.body.success, true);
 
     const { profile, experiences, organizations } = res.body.data;
-    assert.equal(profile.availability, 'Terbuka menerima peluang baru');
+    assert.equal(profile.availability, 'Terbuka menerima peluang baru · Selesai magang YIA Feb 2027');
     assert.equal(profile.workMode, 'Onsite · Hybrid · Remote');
     assert.equal(profile.whatsappUrl, 'https://wa.me/6282137757978');
+    assert.equal(
+      experiences[0].organization,
+      'InJourney Airports – Yogyakarta International Airport (YIA)'
+    );
+    assert.equal(
+      experiences[0].role,
+      'Software Developer Intern (Magang Kemenaker)'
+    );
+    assert.equal(
+      experiences[0].period,
+      'Agustus 2026 – Sekarang (Selesai Februari 2027)'
+    );
     assert.equal(
       experiences.find((e) => e.id === 'exp-bangkit-2023-md').period,
       'Agustus 2023 – Januari 2024'
@@ -291,31 +306,38 @@ describe('Portfolio & Showcase Endpoints', () => {
     for (const airportSlug of ['safire-arff-yia', 'yia-care-complaints', 'nawasena-avsec-ecosystem']) {
       assert.equal(
         bySlug[airportSlug].organization,
-        'InJourney Airports – Kacab YIA'
+        'InJourney Airports – Yogyakarta International Airport (YIA)'
+      );
+      assert.equal(
+        bySlug[airportSlug].period,
+        'August 2026 – Present (Ends February 2027)'
       );
       assert.equal(bySlug[airportSlug].enterpriseAccess, 'private-internal');
     }
 
     assert.equal(bySlug['safire-arff-yia'].category, 'fullstack');
     assert.equal(bySlug['safire-arff-yia'].scenePreset, 'airport-radar');
+    assert.equal(bySlug['safire-arff-yia'].repoLabel, 'YIA-TI/SkyAPAR');
     assert.equal(bySlug['safire-arff-yia'].status, 'Live Production');
-    assert.equal(bySlug['safire-arff-yia'].links.live, 'https://safire.yia.co.id/login');
+    assert.equal(bySlug['safire-arff-yia'].links.live, 'https://safire.yia.co.id');
 
     assert.equal(bySlug['yia-care-complaints'].category, 'fullstack');
     assert.equal(bySlug['yia-care-complaints'].scenePreset, 'service-ticket');
+    assert.equal(bySlug['yia-care-complaints'].repoLabel, 'YIA-TI/SkyCare');
     assert.equal(bySlug['yia-care-complaints'].status, 'Live Production');
     assert.equal(bySlug['yia-care-complaints'].title, 'YIA Care — Customer Complaint & Aspiration Portal');
-    assert.equal(bySlug['yia-care-complaints'].links.live, 'https://care.yia.co.id/');
+    assert.equal(bySlug['yia-care-complaints'].links.live, 'https://care.yia.co.id');
     assert.deepEqual(bySlug['yia-care-complaints'].techStack, ['React', 'Vite', 'MySQL', 'REST API']);
 
     assert.equal(bySlug['nawasena-avsec-ecosystem'].category, 'fullstack');
     assert.equal(bySlug['nawasena-avsec-ecosystem'].scenePreset, 'perimeter-security');
+    assert.equal(bySlug['nawasena-avsec-ecosystem'].repoLabel, 'YIA-TI/SkyGuard');
     assert.equal(
       bySlug['nawasena-avsec-ecosystem'].role,
-      'Software Developer Intern (Backend & DevOps — AVSEC)'
+      'Software Developer Intern (Kemenaker — Backend & DevOps)'
     );
     assert.equal(bySlug['nawasena-avsec-ecosystem'].status, 'On Develop');
-    assert.deepEqual(bySlug['nawasena-avsec-ecosystem'].links, {});
+    assert.equal(bySlug['nawasena-avsec-ecosystem'].links.live, 'https://nawasena.yia.co.id');
 
     const thesisProj = bySlug['pothole-yolo-vit-stylegan3'];
     assert.equal(thesisProj.category, 'ai-cv');
@@ -341,10 +363,14 @@ describe('Portfolio & Showcase Endpoints', () => {
 
     const listRes = await request(app).get('/api/projects?lang=id');
     assert.equal(listRes.status, 200);
+    const safire = listRes.body.data.find((p) => p.slug === 'safire-arff-yia');
     const yiaCare = listRes.body.data.find((p) => p.slug === 'yia-care-complaints');
     const nawasena = listRes.body.data.find((p) => p.slug === 'nawasena-avsec-ecosystem');
-    assert.equal(yiaCare.organization, 'InJourney Airports – Kacab YIA');
-    assert.equal(nawasena.organization, 'InJourney Airports – Kacab YIA');
+    for (const p of [safire, yiaCare, nawasena]) {
+      assert.equal(p.organization, 'InJourney Airports – Yogyakarta International Airport (YIA)');
+      assert.equal(p.period, 'Agustus 2026 – Sekarang (Selesai Februari 2027)');
+    }
+    assert.equal(nawasena.status, 'Sedang Dikembangkan');
     assert.match(yiaCare.title, /Keluhan & Aspirasi/i);
     assert.doesNotMatch(JSON.stringify(listRes.body.data), /"translations"\s*:/);
 
@@ -396,7 +422,7 @@ describe('Portfolio & Showcase Endpoints', () => {
     assert.equal(aliasRes.status, 200);
     assert.equal(aliasRes.body.success, true);
     assert.equal(aliasRes.body.data.slug, 'safire-arff-yia');
-    assert.equal(aliasRes.body.data.links.live, 'https://safire.yia.co.id/login');
+    assert.equal(aliasRes.body.data.links.live, 'https://safire.yia.co.id');
 
     const notFoundRes = await request(app).get('/api/projects/non-existent-slug');
     assert.equal(notFoundRes.status, 404);

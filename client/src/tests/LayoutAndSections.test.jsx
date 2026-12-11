@@ -97,7 +97,9 @@ describe('Layout and Independent Sections (Wave S2)', () => {
       expect(orgTab).toHaveAttribute('aria-selected', 'false');
       expect(within(workTab).getByText('5')).toBeInTheDocument();
 
-      expect(screen.getByText('InJourney Airports – Kacab YIA')).toBeInTheDocument();
+      expect(
+        screen.getByText('InJourney Airports – Yogyakarta International Airport (YIA)')
+      ).toBeInTheDocument();
       expect(screen.getByText(/national gateball championship/i)).toBeInTheDocument();
       expect(container.textContent).not.toMatch(/\b(?:kpps|kpu)\b/i);
 
